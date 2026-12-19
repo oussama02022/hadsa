@@ -27,7 +27,9 @@ object LevelParser {
                 hints = t.getJSONArray("hints").toStringList(),
                 aha = t.getString("aha"),
             ),
+            coins = o.getJSONObject("reward").getInt("coins"),
             touch = if (type == LevelType.TOUCH) parseTouch(o.getJSONObject("touch")) else null,
+            drag = if (type == LevelType.DRAG) parseDrag(o.getJSONObject("drag")) else null,
         )
     }
 
@@ -37,6 +39,21 @@ object LevelParser {
         return TouchSpec(
             target = Circle(tg.getDouble("x"), tg.getDouble("y"), tg.getDouble("radius")),
             warm = WarmRadii(w.getDouble("near"), w.getDouble("close")),
+        )
+    }
+
+    private fun parseDrag(o: JSONObject): DragSpec {
+        val items = o.getJSONArray("items")
+        val slots = o.getJSONArray("slots")
+        return DragSpec(
+            items = List(items.length()) {
+                val i = items.getJSONObject(it)
+                DragItem(i.getString("id"), i.getDouble("startX"), i.getDouble("startY"))
+            },
+            slots = List(slots.length()) {
+                val s = slots.getJSONObject(it)
+                DragSlot(s.getString("id"), Circle(s.getDouble("x"), s.getDouble("y"), s.getDouble("radius")), s.getString("accepts"))
+            },
         )
     }
 

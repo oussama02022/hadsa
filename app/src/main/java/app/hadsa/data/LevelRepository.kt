@@ -9,8 +9,8 @@ import app.hadsa.domain.LevelType
 
 class LevelRepository(private val context: Context) {
 
-    /** مراحل «المس» في الحزمة، مرتبة. الأنواع الأخرى تُتجاهل حتى تُبنى شاشاتها. */
-    fun loadTouchLevels(packId: String, language: AppLanguage): List<Level> {
+    /** مراحل الحزمة المدعومة، مرتبة. الأنواع التي لم تُبنَ شاشتها بعد تُتجاهل. */
+    fun loadLevels(packId: String, language: AppLanguage): List<Level> {
         val dir = "levels/$packId"
         val files = context.assets.list(dir).orEmpty().filter { it.endsWith(".json") }
         return files.mapNotNull { name ->
@@ -18,10 +18,11 @@ class LevelRepository(private val context: Context) {
                 val json = context.assets.open("$dir/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
                 LevelParser.parse(json, language.tag)
             }.onFailure { Log.w(TAG, "تعذّر قراءة المرحلة $name", it) }.getOrNull()
-        }.filter { it.type == LevelType.TOUCH }.sortedBy { it.order }
+        }.filter { it.type in SUPPORTED }.sortedBy { it.order }
     }
 
     private companion object {
+        val SUPPORTED = setOf(LevelType.TOUCH, LevelType.DRAG)
         const val TAG = "LevelRepository"
     }
 }

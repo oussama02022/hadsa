@@ -16,4 +16,5 @@
     <string name="feedback_near">Getting warmer</string>
     <string name="feedback_close">Very close!</string>
     <string name="feedback_found">Found it!</string>
+    <string name="coins_label">Coins: %1$d</string>
 </resources>
