@@ -31,10 +31,11 @@ import app.hadsa.data.ProgressRepository
 import app.hadsa.domain.Level
 import app.hadsa.domain.LevelProgress
 import app.hadsa.domain.Progress
+import app.hadsa.ui.LevelMapScreen
 import app.hadsa.ui.PlayScreen
 import kotlinx.coroutines.launch
 
-private enum class Screen { PICKER, HOME, PLAY }
+private enum class Screen { PICKER, HOME, MAP, PLAY }
 
 class MainActivity : AppCompatActivity() {
 
@@ -75,7 +76,21 @@ class MainActivity : AppCompatActivity() {
                                 startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
                                 screen = Screen.PLAY
                             },
+                            onLevels = {
+                                val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                                levels = levelRepository.loadLevels("pack01", language)
+                                screen = Screen.MAP
+                            },
                             onChangeLanguage = { screen = Screen.PICKER },
+                        )
+                        Screen.MAP -> LevelMapScreen(
+                            levels = levels,
+                            progress = progress ?: Progress(),
+                            onOpen = { index ->
+                                startIndex = index
+                                screen = Screen.PLAY
+                            },
+                            onBack = { screen = Screen.HOME },
                         )
                         Screen.PLAY -> PlayScreen(
                             levels = levels,
@@ -123,7 +138,7 @@ private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
 }
 
 @Composable
-private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onChangeLanguage: () -> Unit) {
+private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, onChangeLanguage: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -147,6 +162,10 @@ private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onChangeLanguage: () -> 
                 .fillMaxWidth()
                 .height(64.dp),
         ) { Text(stringResource(R.string.play), style = MaterialTheme.typography.titleLarge) }
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = onLevels, enabled = coins != null) {
+            Text(stringResource(R.string.levels_button))
+        }
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onChangeLanguage) {
             Text(stringResource(R.string.home_change_language))

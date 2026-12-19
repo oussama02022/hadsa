@@ -20,4 +20,6 @@
     <string name="doubt_nudge_generic">The obvious answer isn\'t it. Look elsewhere.</string>
     <string name="doubt_nudge_close_to_camera">Just closer to the camera. Is it really the biggest?</string>
     <string name="doubt_miss">Not here. Look again.</string>
+    <string name="levels_button">Levels</string>
+    <string name="levels_title">Levels</string>
 </resources>
