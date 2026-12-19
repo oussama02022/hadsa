@@ -5,6 +5,15 @@
     <string name="language_arabic">العربية</string>
     <string name="language_english">English</string>
     <string name="home_welcome">Welcome to Hadsa</string>
-    <string name="home_coming_soon">The first puzzles are on their way.</string>
     <string name="home_change_language">Change language</string>
+    <string name="play">Play</string>
+    <string name="back">Back</string>
+    <string name="next_level">Next</string>
+    <string name="all_done_back">Back to home</string>
+    <string name="no_levels">No puzzles found.</string>
+    <string name="hint_button">Hint (%1$d/%2$d)</string>
+    <string name="feedback_far">Cold</string>
+    <string name="feedback_near">Getting warmer</string>
+    <string name="feedback_close">Very close!</string>
+    <string name="feedback_found">Found it!</string>
 </resources>
