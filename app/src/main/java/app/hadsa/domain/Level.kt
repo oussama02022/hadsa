@@ -15,6 +15,11 @@ data class DragSlot(val id: String, val circle: Circle, val accepts: String)
 
 data class DragSpec(val items: List<DragItem>, val slots: List<DragSlot>)
 
+/** الجواب الظاهر الخاطئ؛ الضغط عليه يعطي تلميحاً [nudge] (مفتاح) لا عقوبة. */
+data class Decoy(val circle: Circle, val nudge: String)
+
+data class DoubtSpec(val decoys: List<Decoy>, val answer: Circle)
+
 data class LevelText(
     val title: String,
     val instruction: String,
@@ -37,4 +42,6 @@ data class Level(
     val touch: TouchSpec?,
     /** غير null فقط عندما يكون type == DRAG. */
     val drag: DragSpec? = null,
+    /** غير null فقط عندما يكون type == DOUBT. */
+    val doubt: DoubtSpec? = null,
 )

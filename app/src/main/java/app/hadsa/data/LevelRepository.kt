@@ -22,7 +22,7 @@ class LevelRepository(private val context: Context) {
     }
 
     private companion object {
-        val SUPPORTED = setOf(LevelType.TOUCH, LevelType.DRAG)
+        val SUPPORTED = setOf(LevelType.TOUCH, LevelType.DRAG, LevelType.DOUBT)
         const val TAG = "LevelRepository"
     }
 }

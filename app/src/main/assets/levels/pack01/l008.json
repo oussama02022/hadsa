@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l008",
+  "packId": "p01",
+  "order": 8,
+  "type": "drag",
+  "difficulty": "hard",
+  "asset": "images/pack01/l008.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الساعة المعطلة",
+      "instruction": "اضبط العقارب حسب الرسالة.",
+      "hints": [
+        "ابحث عن رسالة قرب الساعة.",
+        "اقرأ الوقت جيداً: ليس الثالثة تماماً."
+      ],
+      "aha": "الرسالة قالت الثالثة إلا ربعاً."
+    },
+    "en": {
+      "title": "The broken clock",
+      "instruction": "Set the clock hands according to the message.",
+      "hints": [
+        "Look for a message near the clock.",
+        "Read the time carefully: it is not exactly three."
+      ],
+      "aha": "The message said a quarter to three."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "hour",
+        "startX": 0.3,
+        "startY": 0.88
+      },
+      {
+        "id": "minute",
+        "startX": 0.7,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "hour_slot",
+        "x": 0.678,
+        "y": 0.377,
+        "radius": 0.08,
+        "accepts": "hour"
+      },
+      {
+        "id": "minute_slot",
+        "x": 0.2,
+        "y": 0.4,
+        "radius": 0.08,
+        "accepts": "minute"
+      }
+    ]
+  }
+}
