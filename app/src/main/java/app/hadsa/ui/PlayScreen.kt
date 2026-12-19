@@ -44,6 +44,6 @@ fun PlayScreen(
     when (level.type) {
         LevelType.TOUCH -> TouchPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
         LevelType.DRAG -> DragPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
-        LevelType.DOUBT -> Unit // يُضاف في الخطوة 6؛ المستودع لا يحمّل هذا النوع بعد.
+        LevelType.DOUBT -> DoubtPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
     }
 }

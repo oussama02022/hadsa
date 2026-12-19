@@ -30,6 +30,7 @@ object LevelParser {
             coins = o.getJSONObject("reward").getInt("coins"),
             touch = if (type == LevelType.TOUCH) parseTouch(o.getJSONObject("touch")) else null,
             drag = if (type == LevelType.DRAG) parseDrag(o.getJSONObject("drag")) else null,
+            doubt = if (type == LevelType.DOUBT) parseDoubt(o.getJSONObject("doubt")) else null,
         )
     }
 
@@ -54,6 +55,18 @@ object LevelParser {
                 val s = slots.getJSONObject(it)
                 DragSlot(s.getString("id"), Circle(s.getDouble("x"), s.getDouble("y"), s.getDouble("radius")), s.getString("accepts"))
             },
+        )
+    }
+
+    private fun parseDoubt(o: JSONObject): DoubtSpec {
+        val decoys = o.getJSONArray("decoys")
+        val a = o.getJSONObject("answer")
+        return DoubtSpec(
+            decoys = List(decoys.length()) {
+                val d = decoys.getJSONObject(it)
+                Decoy(Circle(d.getDouble("x"), d.getDouble("y"), d.getDouble("radius")), d.getString("nudge"))
+            },
+            answer = Circle(a.getDouble("x"), a.getDouble("y"), a.getDouble("radius")),
         )
     }
 
