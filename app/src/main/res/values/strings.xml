@@ -22,4 +22,6 @@
     <string name="doubt_miss">Not here. Look again.</string>
     <string name="levels_button">Levels</string>
     <string name="levels_title">Levels</string>
+    <string name="doubt_nudge_switch_dead">It doesn\'t respond. Is that really the light\'s source?</string>
+    <string name="doubt_nudge_all_wrong">Every option here is wrong. Look beyond them.</string>
 </resources>

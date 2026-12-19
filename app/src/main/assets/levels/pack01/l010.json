@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l010",
+  "packId": "p01",
+  "order": 10,
+  "type": "doubt",
+  "difficulty": "hard",
+  "asset": "images/pack01/l010.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الجواب الصحيح",
+      "instruction": "اضغط على الجواب الصحيح.",
+      "hints": [
+        "اقرأ كل الخيارات جيداً.",
+        "هل الحل بين الخيارات فعلاً؟"
+      ],
+      "aha": "أحياناً الحل ليس بين الخيارات."
+    },
+    "en": {
+      "title": "The right answer",
+      "instruction": "Touch the right answer.",
+      "hints": [
+        "Read every option carefully.",
+        "Is the answer really among the options?"
+      ],
+      "aha": "Sometimes the answer isn't among the options."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.45,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.45,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.45,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.5,
+      "y": 0.82,
+      "radius": 0.09
+    }
+  }
+}

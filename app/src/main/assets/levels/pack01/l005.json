@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l005",
+  "packId": "p01",
+  "order": 5,
+  "type": "drag",
+  "difficulty": "medium",
+  "asset": "images/pack01/l005.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "المائدة",
+      "instruction": "ضع كل صحن أمام ضيفه.",
+      "hints": [
+        "الأسماء مكتوبة في مكان ما حول المائدة."
+      ],
+      "aha": "الأسماء كانت على الكراسي."
+    },
+    "en": {
+      "title": "The table",
+      "instruction": "Put each plate in front of its guest.",
+      "hints": [
+        "The names are written somewhere around the table."
+      ],
+      "aha": "The names were on the chairs."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "plate1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "plate2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "plate3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "guest1",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "plate1"
+      },
+      {
+        "id": "guest2",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "plate2"
+      },
+      {
+        "id": "guest3",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "plate3"
+      }
+    ]
+  }
+}
