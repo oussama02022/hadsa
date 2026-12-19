@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l003",
+  "packId": "p01",
+  "order": 3,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l003.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "اضغط على الأكبر",
+      "instruction": "المس الأكبر حجماً.",
+      "hints": [
+        "الأكبر في الصورة ليس بالضرورة الأكبر فعلاً."
+      ],
+      "aha": "القرب يخدع العين."
+    },
+    "en": {
+      "title": "Touch the biggest",
+      "instruction": "Touch the biggest one.",
+      "hints": [
+        "The biggest in the picture may not be the biggest in reality."
+      ],
+      "aha": "Being close fools the eye."
+    }
+  },
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.3,
+        "y": 0.6,
+        "radius": 0.14,
+        "nudge": "close_to_camera"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.78,
+      "y": 0.32,
+      "radius": 0.08
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1
+}

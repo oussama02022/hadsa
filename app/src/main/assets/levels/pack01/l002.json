@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l002",
+  "packId": "p01",
+  "order": 2,
+  "type": "drag",
+  "difficulty": "easy",
+  "asset": "images/pack01/l002.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "مفاتيح الجار",
+      "instruction": "ضع كل مفتاح على الباب الذي يطابق رقمه.",
+      "hints": [
+        "انظر إلى الرقم المكتوب على كل مفتاح."
+      ],
+      "aha": "الرقم على الميدالية هو الدليل."
+    },
+    "en": {
+      "title": "The neighbor's keys",
+      "instruction": "Put each key on the door that matches its number.",
+      "hints": [
+        "Look at the number written on each key."
+      ],
+      "aha": "The number on the tag was the clue."
+    }
+  },
+  "drag": {
+    "items": [
+      {
+        "id": "key1",
+        "startX": 0.25,
+        "startY": 0.85
+      },
+      {
+        "id": "key2",
+        "startX": 0.75,
+        "startY": 0.85
+      }
+    ],
+    "slots": [
+      {
+        "id": "door1",
+        "x": 0.3,
+        "y": 0.3,
+        "radius": 0.1,
+        "accepts": "key1"
+      },
+      {
+        "id": "door2",
+        "x": 0.7,
+        "y": 0.3,
+        "radius": 0.1,
+        "accepts": "key2"
+      }
+    ]
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1
+}
