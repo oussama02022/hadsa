@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l004",
+  "packId": "p01",
+  "order": 4,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l004.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "حبل الغسيل",
+      "instruction": "أين القطة بين الملابس؟",
+      "hints": [
+        "ابحث عن شيء ليس قماشاً.",
+        "انظر بين القميصين."
+      ],
+      "aha": "ذيلها ظهر بين القميصين."
+    },
+    "en": {
+      "title": "The clothesline",
+      "instruction": "Where is the cat among the clothes?",
+      "hints": [
+        "Look for something that isn't cloth.",
+        "Look between the two shirts."
+      ],
+      "aha": "Its tail showed between the two shirts."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.55,
+      "y": 0.38,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}
