@@ -17,4 +17,7 @@
     <string name="feedback_close">قريب جداً!</string>
     <string name="feedback_found">أحسنت!</string>
     <string name="coins_label">العملات: %1$d</string>
+    <string name="doubt_nudge_generic">الجواب الظاهر ليس هو. ابحث في مكان آخر.</string>
+    <string name="doubt_nudge_close_to_camera">هو فقط أقرب إلى الكاميرا. هل هو فعلاً الأكبر؟</string>
+    <string name="doubt_miss">ليس هنا. انظر مرة أخرى.</string>
 </resources>

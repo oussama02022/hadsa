@@ -17,4 +17,7 @@
     <string name="feedback_close">Very close!</string>
     <string name="feedback_found">Found it!</string>
     <string name="coins_label">Coins: %1$d</string>
+    <string name="doubt_nudge_generic">The obvious answer isn\'t it. Look elsewhere.</string>
+    <string name="doubt_nudge_close_to_camera">Just closer to the camera. Is it really the biggest?</string>
+    <string name="doubt_miss">Not here. Look again.</string>
 </resources>
