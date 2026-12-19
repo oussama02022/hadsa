@@ -26,6 +26,7 @@ data class Level(
     /** عرض ÷ ارتفاع. */
     val aspect: Double,
     val text: LevelText,
+    val coins: Int,
     /** غير null فقط عندما يكون type == TOUCH. */
     val touch: TouchSpec?,
 )

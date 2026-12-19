@@ -16,7 +16,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,8 +27,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
+import app.hadsa.data.ProgressRepository
 import app.hadsa.domain.Level
+import app.hadsa.domain.LevelProgress
+import app.hadsa.domain.Progress
 import app.hadsa.ui.PlayScreen
+import kotlinx.coroutines.launch
 
 private enum class Screen { PICKER, HOME, PLAY }
 
@@ -34,11 +40,13 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var languageStore: LanguageStore
     private lateinit var levelRepository: LevelRepository
+    private lateinit var progressRepository: ProgressRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
+        progressRepository = ProgressRepository(this)
 
         setContent {
             MaterialTheme {
@@ -47,6 +55,9 @@ class MainActivity : AppCompatActivity() {
                         mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
                     }
                     var levels by remember { mutableStateOf<List<Level>>(emptyList()) }
+                    var startIndex by remember { mutableStateOf(0) }
+                    val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
+                    val scope = rememberCoroutineScope()
 
                     when (screen) {
                         Screen.PICKER -> LanguagePickerScreen(
@@ -56,14 +67,24 @@ class MainActivity : AppCompatActivity() {
                             },
                         )
                         Screen.HOME -> HomeScreen(
+                            coins = progress?.coins,
                             onPlay = {
+                                val current = progress ?: return@HomeScreen
                                 val language = languageStore.chosen() ?: AppLanguage.ENGLISH
                                 levels = levelRepository.loadTouchLevels("pack01", language)
+                                startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
                                 screen = Screen.PLAY
                             },
                             onChangeLanguage = { screen = Screen.PICKER },
                         )
-                        Screen.PLAY -> PlayScreen(levels = levels, onExit = { screen = Screen.HOME })
+                        Screen.PLAY -> PlayScreen(
+                            levels = levels,
+                            startIndex = startIndex,
+                            onLevelSolved = { level ->
+                                scope.launch { progressRepository.complete(level.id, level.coins) }
+                            },
+                            onExit = { screen = Screen.HOME },
+                        )
                     }
                 }
             }
@@ -102,7 +123,7 @@ private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
 }
 
 @Composable
-private fun HomeScreen(onPlay: () -> Unit, onChangeLanguage: () -> Unit) {
+private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onChangeLanguage: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -114,9 +135,14 @@ private fun HomeScreen(onPlay: () -> Unit, onChangeLanguage: () -> Unit) {
             text = stringResource(R.string.home_welcome),
             style = MaterialTheme.typography.headlineMedium,
         )
+        if (coins != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.coins_label, coins), style = MaterialTheme.typography.titleMedium)
+        }
         Spacer(Modifier.height(32.dp))
         Button(
             onClick = onPlay,
+            enabled = coins != null,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(64.dp),

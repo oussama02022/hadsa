@@ -27,6 +27,7 @@ object LevelParser {
                 hints = t.getJSONArray("hints").toStringList(),
                 aha = t.getString("aha"),
             ),
+            coins = o.getJSONObject("reward").getInt("coins"),
             touch = if (type == LevelType.TOUCH) parseTouch(o.getJSONObject("touch")) else null,
         )
     }

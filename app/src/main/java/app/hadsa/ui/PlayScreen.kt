@@ -18,9 +18,14 @@ import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
 
-/** يعرض مراحل «المس» بالتتابع. حفظ التقدم الدائم يأتي في الخطوة 4. */
+/** يعرض المراحل بالتتابع بدءاً من [startIndex]. النجاح يُبلَّغ عنه عبر [onLevelSolved] ويُحفظ هناك. */
 @Composable
-fun PlayScreen(levels: List<Level>, onExit: () -> Unit) {
+fun PlayScreen(
+    levels: List<Level>,
+    startIndex: Int,
+    onLevelSolved: (Level) -> Unit,
+    onExit: () -> Unit,
+) {
     if (levels.isEmpty()) {
         Column(
             modifier = Modifier.fillMaxSize().padding(24.dp),
@@ -32,11 +37,12 @@ fun PlayScreen(levels: List<Level>, onExit: () -> Unit) {
         }
         return
     }
-    var index by remember { mutableIntStateOf(0) }
+    var index by remember(startIndex) { mutableIntStateOf(startIndex.coerceIn(0, levels.lastIndex)) }
     val level = levels[index]
     TouchPuzzleScreen(
         level = level,
         isLast = index == levels.lastIndex,
+        onSolved = { onLevelSolved(level) },
         onNext = { index += 1 },
         onExit = onExit,
     )

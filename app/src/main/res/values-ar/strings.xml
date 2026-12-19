@@ -16,4 +16,5 @@
     <string name="feedback_near">بدأت تدفأ</string>
     <string name="feedback_close">قريب جداً!</string>
     <string name="feedback_found">أحسنت!</string>
+    <string name="coins_label">العملات: %1$d</string>
 </resources>

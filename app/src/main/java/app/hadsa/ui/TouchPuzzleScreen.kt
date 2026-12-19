@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,12 +49,15 @@ import app.hadsa.domain.revealHint
 fun TouchPuzzleScreen(
     level: Level,
     isLast: Boolean,
+    onSolved: () -> Unit,
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
     val context = LocalContext.current
     var state by remember(level.id) { mutableStateOf(TouchPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
+
+    LaunchedEffect(level.id, state.solved) { if (state.solved) onSolved() }
 
     val image = remember(level.asset) {
         runCatching {
