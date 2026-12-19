@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hadsa</string>
+    <string name="choose_language">Choose your language</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="home_welcome">Welcome to Hadsa</string>
+    <string name="home_coming_soon">The first puzzles are on their way.</string>
+    <string name="home_change_language">Change language</string>
+</resources>

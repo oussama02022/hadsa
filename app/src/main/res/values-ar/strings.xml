@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">حدسة</string>
+    <string name="choose_language">اختر لغتك</string>
+    <string name="language_arabic">العربية</string>
+    <string name="language_english">English</string>
+    <string name="home_welcome">أهلاً بك في حدسة</string>
+    <string name="home_coming_soon">الألغاز الأولى في الطريق إليك.</string>
+    <string name="home_change_language">تغيير اللغة</string>
+</resources>
