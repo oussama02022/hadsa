@@ -71,7 +71,7 @@ class MainActivity : AppCompatActivity() {
                             onPlay = {
                                 val current = progress ?: return@HomeScreen
                                 val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                levels = levelRepository.loadTouchLevels("pack01", language)
+                                levels = levelRepository.loadLevels("pack01", language)
                                 startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
                                 screen = Screen.PLAY
                             },

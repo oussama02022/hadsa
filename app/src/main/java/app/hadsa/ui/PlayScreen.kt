@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
+import app.hadsa.domain.LevelType
 
 /** يعرض المراحل بالتتابع بدءاً من [startIndex]. النجاح يُبلَّغ عنه عبر [onLevelSolved] ويُحفظ هناك. */
 @Composable
@@ -39,11 +40,10 @@ fun PlayScreen(
     }
     var index by remember(startIndex) { mutableIntStateOf(startIndex.coerceIn(0, levels.lastIndex)) }
     val level = levels[index]
-    TouchPuzzleScreen(
-        level = level,
-        isLast = index == levels.lastIndex,
-        onSolved = { onLevelSolved(level) },
-        onNext = { index += 1 },
-        onExit = onExit,
-    )
+    val isLast = index == levels.lastIndex
+    when (level.type) {
+        LevelType.TOUCH -> TouchPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
+        LevelType.DRAG -> DragPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
+        LevelType.DOUBT -> Unit // يُضاف في الخطوة 6؛ المستودع لا يحمّل هذا النوع بعد.
+    }
 }

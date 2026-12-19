@@ -9,6 +9,12 @@ data class WarmRadii(val near: Double, val close: Double)
 
 data class TouchSpec(val target: Circle, val warm: WarmRadii)
 
+data class DragItem(val id: String, val startX: Double, val startY: Double)
+
+data class DragSlot(val id: String, val circle: Circle, val accepts: String)
+
+data class DragSpec(val items: List<DragItem>, val slots: List<DragSlot>)
+
 data class LevelText(
     val title: String,
     val instruction: String,
@@ -29,4 +35,6 @@ data class Level(
     val coins: Int,
     /** غير null فقط عندما يكون type == TOUCH. */
     val touch: TouchSpec?,
+    /** غير null فقط عندما يكون type == DRAG. */
+    val drag: DragSpec? = null,
 )
