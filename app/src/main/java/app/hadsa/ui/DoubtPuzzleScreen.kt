@@ -32,6 +32,8 @@ import app.hadsa.domain.revealHint
 
 private fun nudgeText(key: String): Int = when (key) {
     "close_to_camera" -> R.string.doubt_nudge_close_to_camera
+    "switch_dead" -> R.string.doubt_nudge_switch_dead
+    "all_wrong" -> R.string.doubt_nudge_all_wrong
     else -> R.string.doubt_nudge_generic
 }
 

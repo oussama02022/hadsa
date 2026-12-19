@@ -20,4 +20,8 @@
     <string name="doubt_nudge_generic">الجواب الظاهر ليس هو. ابحث في مكان آخر.</string>
     <string name="doubt_nudge_close_to_camera">هو فقط أقرب إلى الكاميرا. هل هو فعلاً الأكبر؟</string>
     <string name="doubt_miss">ليس هنا. انظر مرة أخرى.</string>
+    <string name="levels_button">المراحل</string>
+    <string name="levels_title">المراحل</string>
+    <string name="doubt_nudge_switch_dead">لا يستجيب. هل هذا فعلاً مصدر الضوء؟</string>
+    <string name="doubt_nudge_all_wrong">كل الخيارات هنا خاطئة. ابحث خارجها.</string>
 </resources>

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l006",
+  "packId": "p01",
+  "order": 6,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l006.webp",
+  "imageAspectRatio": 1.0,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "المصباح",
+      "instruction": "أطفئ الضوء.",
+      "hints": [
+        "الزر لا يستجيب. ما مصدر الضوء فعلاً؟"
+      ],
+      "aha": "الشمس مصدر الضوء، أغلق الستارة."
+    },
+    "en": {
+      "title": "The lamp",
+      "instruction": "Turn off the light.",
+      "hints": [
+        "The switch doesn't respond. What is the light really coming from?"
+      ],
+      "aha": "The sun is the light source. Close the curtain."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.5,
+        "radius": 0.08,
+        "nudge": "switch_dead"
+      },
+      {
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "switch_dead"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.8,
+      "y": 0.35,
+      "radius": 0.1
+    }
+  }
+}
