@@ -30,7 +30,7 @@ class LevelMapTest {
         assertEquals(ids.map { LevelStatus.COMPLETED }, LevelProgress.statuses(ids, p))
     }
 
-    @Test fun emptyList() {
+    @Test fun noLevelsGivesNoStatuses() {
         assertEquals(emptyList<LevelStatus>(), LevelProgress.statuses(emptyList(), Progress()))
     }
 }
