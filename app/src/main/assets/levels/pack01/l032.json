@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l032",
+  "packId": "p01",
+  "order": 32,
+  "type": "drag",
+  "difficulty": "easy",
+  "asset": "images/pack01/l032.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "عدّ النجوم",
+      "instruction": "ضع كل رقم تحت عدد النجوم المطابق.",
+      "hints": [
+        "عدّ النجوم في كل دائرة.",
+        "العدد هو رقم الزر.",
+        "نجمة واحدة تعني الأول."
+      ],
+      "aha": "عدد النجوم هو الرقم."
+    },
+    "en": {
+      "title": "Count the stars",
+      "instruction": "Put each number under the matching count of stars.",
+      "hints": [
+        "Count the stars in each circle.",
+        "The count is the token's number.",
+        "One star means the first."
+      ],
+      "aha": "The star count was the number."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l039",
+  "packId": "p01",
+  "order": 39,
+  "type": "touch",
+  "difficulty": "medium",
+  "asset": "images/pack01/l039.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الخط المقطوع",
+      "instruction": "أين انقطع الخط؟",
+      "hints": [
+        "كل الخطوط تبدو متصلة.",
+        "انظر إلى المنتصف.",
+        "ابحث عن ثغرة صغيرة."
+      ],
+      "aha": "كان في خط ثغرة صغيرة."
+    },
+    "en": {
+      "title": "The broken line",
+      "instruction": "Where is the line broken?",
+      "hints": [
+        "All lines seem connected.",
+        "Look near the middle.",
+        "Find a tiny gap."
+      ],
+      "aha": "One line had a small gap."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.5,
+      "y": 0.731,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

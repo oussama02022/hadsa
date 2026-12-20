@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l034",
+  "packId": "p01",
+  "order": 34,
+  "type": "doubt",
+  "difficulty": "hard",
+  "asset": "images/pack01/l034.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "المفتاح المتخفّي",
+      "instruction": "اضغط على المفتاح.",
+      "hints": [
+        "الأقفال كلها بلا مفاتيح.",
+        "المفتاح بلون الجدار تقريباً.",
+        "حدّق في المساحة الفارغة."
+      ],
+      "aha": "المفتاح كان بلون الجدار تقريباً."
+    },
+    "en": {
+      "title": "The camouflaged key",
+      "instruction": "Touch the key.",
+      "hints": [
+        "The locks all lack keys.",
+        "The key is almost the wall's color.",
+        "Stare at the empty space."
+      ],
+      "aha": "The key was almost the wall's color."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.25,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.25,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.25,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.3,
+      "y": 0.8,
+      "radius": 0.08
+    }
+  }
+}

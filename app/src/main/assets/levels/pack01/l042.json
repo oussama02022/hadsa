@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l042",
+  "packId": "p01",
+  "order": 42,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l042.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "أعلى نقطة",
+      "instruction": "اضغط على أعلى نقطة في الصورة.",
+      "hints": [
+        "الجبال الثلاثة ليست الأعلى.",
+        "ما يرتفع فوقها صغير.",
+        "ابحث عن راية."
+      ],
+      "aha": "أعلى نقطة كانت راية فوق كل شيء."
+    },
+    "en": {
+      "title": "The highest point",
+      "instruction": "Touch the highest point in the picture.",
+      "hints": [
+        "The three hills aren't the highest.",
+        "What rises above them is small.",
+        "Look for a flag."
+      ],
+      "aha": "The highest point was a flag above everything."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.6,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.45,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.78,
+        "y": 0.65,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.11,
+      "y": 0.16,
+      "radius": 0.07
+    }
+  }
+}

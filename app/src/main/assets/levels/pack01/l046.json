@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l046",
+  "packId": "p01",
+  "order": 46,
+  "type": "doubt",
+  "difficulty": "hard",
+  "asset": "images/pack01/l046.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الأصغر",
+      "instruction": "اضغط على أصغر رقم.",
+      "hints": [
+        "الأرقام الكبيرة موجبة.",
+        "هل يوجد ما هو أقل من الصفر؟",
+        "ابحث عن علامة ناقص."
+      ],
+      "aha": "الأصغر كان الرقم السالب الصغير."
+    },
+    "en": {
+      "title": "The smallest",
+      "instruction": "Touch the smallest number.",
+      "hints": [
+        "The big numbers are positive.",
+        "Is anything below zero?",
+        "Look for a minus sign."
+      ],
+      "aha": "The smallest was the small negative number."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.58,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.88,
+      "y": 0.9,
+      "radius": 0.07
+    }
+  }
+}
