@@ -1,6 +1,7 @@
 package app.hadsa.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -13,8 +14,9 @@ import kotlinx.coroutines.flow.map
 private val Context.progressDataStore by preferencesDataStore(name = "hadsa_progress")
 
 /** يحفظ التقدم محلياً. كل تغيير يُكتب فوراً وبشكل ذرّي داخل edit. */
-class ProgressRepository(context: Context) {
-    private val store = context.applicationContext.progressDataStore
+class ProgressRepository(private val store: DataStore<Preferences>) {
+    // T-105: المنشئ الأول يسمح باختبار الكتابة والقراءة على JVM بملف مؤقت.
+    constructor(context: Context) : this(context.applicationContext.progressDataStore)
 
     val progress: Flow<Progress> = store.data.map { it.toProgress() }
 
