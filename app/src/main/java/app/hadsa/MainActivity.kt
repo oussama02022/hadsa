@@ -2,6 +2,7 @@ package app.hadsa
 
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
 import app.hadsa.data.ProgressRepository
+import app.hadsa.ui.theme.HadsaTheme
 import app.hadsa.data.SettingsRepository
 import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
@@ -67,7 +68,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
         // والمحتوى يُزاح لتفادي تداخله مع الأشرطة والقصّات.
-        enableEdgeToEdge()
+        // خلفية اللعبة داكنة دائماً، فأيقونات الأشرطة فاتحة بصرف النظر عن وضع النظام.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
@@ -75,8 +80,8 @@ class MainActivity : AppCompatActivity() {
         settingsRepository = SettingsRepository(this)
 
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
+            HadsaTheme {
+                run {
                     // T-111: الشاشة والفهرس يبقيان بعد إعادة إنشاء النشاط أو قتل العملية.
                     var screen by rememberSaveable {
                         mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
@@ -238,7 +243,8 @@ private fun HomeScreen(
     ) {
         Text(
             text = stringResource(R.string.home_welcome),
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.displaySmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+            color = MaterialTheme.colorScheme.primary,
             // ضغطة مطولة على العنوان تفتح لوحة المعايرة، في debug فقط.
             modifier = if (BuildConfig.DEBUG) {
                 Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onTuning() }) }
@@ -259,15 +265,15 @@ private fun HomeScreen(
                 .height(64.dp),
         ) { Text(stringResource(R.string.play), style = MaterialTheme.typography.titleLarge) }
         Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onLevels, enabled = coins != null) {
+        OutlinedButton(onClick = onLevels, enabled = coins != null, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text(stringResource(R.string.levels_button))
         }
         Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onSettings) {
+        OutlinedButton(onClick = onSettings, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text(stringResource(R.string.settings_button))
         }
         Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onChangeLanguage) {
+        OutlinedButton(onClick = onChangeLanguage, modifier = Modifier.fillMaxWidth().height(52.dp)) {
             Text(stringResource(R.string.home_change_language))
         }
     }
