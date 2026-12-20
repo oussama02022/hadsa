@@ -15,6 +15,7 @@ import app.hadsa.domain.revealHint
 import app.hadsa.domain.startDrag
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -103,5 +104,32 @@ class DragPuzzleStateTest {
         var s = fresh()
         repeat(5) { s = s.revealHint(level) }
         assertEquals(2, s.hintsShown)
+    }
+
+    // T-122: لا ردّ قرب قديم بعد إرجاع العنصر أو عند بدء سحب جديد.
+    @Test fun wrongDropClearsStaleProximity() {
+        val dragging = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.32, 0.55)
+        assertNotNull(dragging.proximity)
+        val dropped = dragging.moveTo(level, 0.70, 0.30).drop(level)
+        assertFalse("key1" in dropped.placed)
+        assertNull(dropped.proximity)
+    }
+
+    @Test fun farDropAlsoClearsProximity() {
+        val s = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.9, 0.1).drop(level)
+        assertNull(s.proximity)
+    }
+
+    @Test fun correctDropKeepsHitUntilNextDragStarts() {
+        val placed = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.30).drop(level)
+        assertEquals(Proximity.HIT, placed.proximity)
+        val next = placed.startDrag(level, 0.75, 0.85)
+        assertEquals("key2", next.dragging)
+        assertNull(next.proximity)
+    }
+
+    @Test fun touchingEmptySpaceKeepsTheCurrentFeedback() {
+        val placed = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.30).drop(level)
+        assertSame(placed, placed.startDrag(level, 0.5, 0.5))
     }
 }
