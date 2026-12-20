@@ -13,8 +13,9 @@
       "title": "الحارة ليلاً",
       "instruction": "أين النافذة المضاءة الوحيدة؟",
       "hints": [
+        "ابحث عن أي أثر للضوء في العتمة.",
         "انظر إلى الطوابق العليا.",
-        "النور خفيف جداً."
+        "النور خفيف جداً، في الطابق الأخير."
       ],
       "aha": "نورها خفيف في الطابق الأخير."
     },
@@ -22,8 +23,9 @@
       "title": "The alley at night",
       "instruction": "Where is the only lit window?",
       "hints": [
+        "Look for any trace of light in the dark.",
         "Look at the upper floors.",
-        "The light is very faint."
+        "The light is very faint, on the top floor."
       ],
       "aha": "Its light was faint, on the top floor."
     }
@@ -31,7 +33,7 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "touch": {
     "target": {
       "shape": "circle",

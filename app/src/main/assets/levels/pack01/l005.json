@@ -13,7 +13,9 @@
       "title": "المائدة",
       "instruction": "ضع كل صحن أمام ضيفه.",
       "hints": [
-        "الأسماء مكتوبة في مكان ما حول المائدة."
+        "الأسماء مكتوبة في مكان ما حول المائدة.",
+        "انظر إلى ما يجلس عليه الضيوف.",
+        "اقرأ الاسم المكتوب على كل كرسي."
       ],
       "aha": "الأسماء كانت على الكراسي."
     },
@@ -21,7 +23,9 @@
       "title": "The table",
       "instruction": "Put each plate in front of its guest.",
       "hints": [
-        "The names are written somewhere around the table."
+        "The names are written somewhere around the table.",
+        "Look at what the guests sit on.",
+        "Read the name written on each chair."
       ],
       "aha": "The names were on the chairs."
     }
@@ -29,7 +33,7 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "drag": {
     "items": [
       {
