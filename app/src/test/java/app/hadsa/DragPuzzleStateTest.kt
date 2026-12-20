@@ -104,4 +104,40 @@ class DragPuzzleStateTest {
         repeat(5) { s = s.revealHint(level) }
         assertEquals(2, s.hintsShown)
     }
+
+    // --- T-122: لا ردّ قرب قديم بعد الإرجاع ---
+
+    @Test fun wrongDropClearsStaleProximity() {
+        val dragging = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.31)
+        assertEquals(Proximity.CLOSE, dragging.proximity) // كان سيبقى عالقاً بعد الإفلات
+        val s = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.70, 0.30).drop(level)
+        assertNull(s.proximity)
+        assertFalse("key1" in s.placed)
+    }
+
+    @Test fun dropFarAwayClearsProximityToo() {
+        val s = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.9, 0.1).drop(level)
+        assertNull(s.proximity)
+    }
+
+    @Test fun startingNewDragClearsProximity() {
+        val placed = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.30).drop(level)
+        assertEquals(Proximity.HIT, placed.proximity)
+        val next = placed.startDrag(level, 0.75, 0.85)
+        assertEquals("key2", next.dragging)
+        assertNull(next.proximity)
+    }
+
+    @Test fun correctPlacementKeepsHitUntilNextDragStarts() {
+        val placed = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.30).drop(level)
+        assertEquals(Proximity.HIT, placed.proximity)
+        // لمس فراغ لا يبدأ سحباً: تبقى HIT كما هي
+        assertEquals(Proximity.HIT, placed.startDrag(level, 0.5, 0.5).proximity)
+    }
+
+    @Test fun movingAfterNewDragStartShowsFreshProximity() {
+        val placed = fresh().startDrag(level, 0.25, 0.85).moveTo(level, 0.30, 0.30).drop(level)
+        val s = placed.startDrag(level, 0.75, 0.85).moveTo(level, 0.9, 0.9)
+        assertEquals(Proximity.FAR, s.proximity)
+    }
 }
