@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l021",
+  "packId": "p01",
+  "order": 21,
+  "type": "touch",
+  "difficulty": "medium",
+  "asset": "images/pack01/l021.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "بتلة زائدة",
+      "instruction": "أيّ زهرة لها بتلات أكثر؟",
+      "hints": [
+        "عدّ البتلات في زهرة واحدة.",
+        "كلها ستّ إلا واحدة.",
+        "ابحث عن زهرة أكثر ازدحاماً."
+      ],
+      "aha": "كان لها سبع بتلات."
+    },
+    "en": {
+      "title": "Extra petal",
+      "instruction": "Which flower has more petals?",
+      "hints": [
+        "Count the petals on one flower.",
+        "All have six but one.",
+        "Look for the more crowded flower."
+      ],
+      "aha": "It had seven petals."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.209,
+      "y": 0.656,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

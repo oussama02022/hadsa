@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l026",
+  "packId": "p01",
+  "order": 26,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l026.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "ثقب في المنتصف",
+      "instruction": "أيّ دائرة لها ثقب؟",
+      "hints": [
+        "الكل ممتلئ إلا واحدة.",
+        "انظر إلى مراكز الدوائر.",
+        "ابحث عن حلقة بين الأقراص."
+      ],
+      "aha": "كانت حلقة لا قرصاً."
+    },
+    "en": {
+      "title": "A hole in the middle",
+      "instruction": "Which circle has a hole?",
+      "hints": [
+        "All are solid but one.",
+        "Look at the centers.",
+        "Find a ring among the discs."
+      ],
+      "aha": "It was a ring, not a disc."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.209,
+      "y": 0.5,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l024",
+  "packId": "p01",
+  "order": 24,
+  "type": "touch",
+  "difficulty": "hard",
+  "asset": "images/pack01/l024.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "ظل مخالف",
+      "instruction": "أيّ كرة ظلّها في الجهة الخاطئة؟",
+      "hints": [
+        "الضوء يأتي من جهة واحدة.",
+        "الظل يسقط بعيداً عن الضوء.",
+        "انظر إلى جهة الظل في كل كرة."
+      ],
+      "aha": "ظلها سقط نحو الضوء."
+    },
+    "en": {
+      "title": "Wrong shadow",
+      "instruction": "Which ball's shadow falls the wrong way?",
+      "hints": [
+        "The light comes from one side.",
+        "Shadows fall away from the light.",
+        "Check each ball's shadow side."
+      ],
+      "aha": "Its shadow fell toward the light."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.242,
+      "y": 0.344,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

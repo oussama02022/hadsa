@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l011",
+  "packId": "p01",
+  "order": 11,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l011.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "لون شارد",
+      "instruction": "أيّ دائرة لونها مختلف قليلاً؟",
+      "hints": [
+        "لا تنظر إلى الشكل، انظر إلى اللون.",
+        "الفرق نحو الأخضر.",
+        "ابحث عن دائرة أقل زرقة."
+      ],
+      "aha": "كانت أميل إلى الأخضر."
+    },
+    "en": {
+      "title": "Odd shade",
+      "instruction": "Which circle is a slightly different color?",
+      "hints": [
+        "Ignore the shape; look at the color.",
+        "The difference leans toward green.",
+        "Look for the one that is less blue."
+      ],
+      "aha": "It leaned a little toward green."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.209,
+      "y": 0.656,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l022",
+  "packId": "p01",
+  "order": 22,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l022.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الباب المفتوح",
+      "instruction": "أيّ باب مفتوح؟",
+      "hints": [
+        "الظلام يسكن خلف واحد.",
+        "لا مقبض في المفتوح.",
+        "ابحث عن الباب الأسود."
+      ],
+      "aha": "كان مفتوحاً على الظلام."
+    },
+    "en": {
+      "title": "The open door",
+      "instruction": "Which door is open?",
+      "hints": [
+        "Darkness lives behind one.",
+        "The open one shows no knob.",
+        "Look for the black door."
+      ],
+      "aha": "It was open onto the dark."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.597,
+      "y": 0.207,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

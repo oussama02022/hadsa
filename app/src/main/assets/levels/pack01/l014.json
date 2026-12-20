@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l014",
+  "packId": "p01",
+  "order": 14,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l014.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "النجمة الغائبة",
+      "instruction": "أين النقطة الناقصة؟",
+      "hints": [
+        "الصف الكامل يخدعك.",
+        "ابحث عن فراغ في النمط.",
+        "كل شيء منتظم إلا مكاناً واحداً."
+      ],
+      "aha": "كان هناك فراغ في النمط."
+    },
+    "en": {
+      "title": "The missing dot",
+      "instruction": "Where is the missing dot?",
+      "hints": [
+        "A full row can fool you.",
+        "Look for a gap in the pattern.",
+        "Everything is regular except one spot."
+      ],
+      "aha": "There was a gap in the pattern."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.345,
+      "y": 0.565,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

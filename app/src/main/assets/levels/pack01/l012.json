@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l012",
+  "packId": "p01",
+  "order": 12,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l012.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "شكل غريب",
+      "instruction": "أيّ شكل ليس مربعاً؟",
+      "hints": [
+        "عدّ الزوايا.",
+        "واحد فقط له ثلاث زوايا.",
+        "ابحث عن القمة المدببة."
+      ],
+      "aha": "كان المثلث بين المربعات."
+    },
+    "en": {
+      "title": "Odd shape",
+      "instruction": "Which shape is not a square?",
+      "hints": [
+        "Count the corners.",
+        "Only one has three corners.",
+        "Look for the pointed top."
+      ],
+      "aha": "The triangle was among the squares."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.791,
+      "y": 0.188,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}
