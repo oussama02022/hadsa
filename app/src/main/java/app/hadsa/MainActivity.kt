@@ -2,15 +2,18 @@ package app.hadsa
 
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -49,6 +52,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressRepository: ProgressRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
+        // والمحتوى يُزاح لتفادي تداخله مع الأشرطة والقصّات.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
@@ -87,42 +93,45 @@ class MainActivity : AppCompatActivity() {
                         backDestination?.let { screen = it }
                     }
 
-                    when (screen) {
-                        Screen.PICKER -> LanguagePickerScreen(
-                            onChoose = { language ->
-                                languageStore.choose(language)
-                                screen = Screen.HOME
-                            },
-                        )
-                        Screen.HOME -> HomeScreen(
-                            coins = progress?.coins,
-                            onPlay = {
-                                startIndex = RESUME
-                                screen = Screen.PLAY
-                            },
-                            onLevels = { screen = Screen.MAP },
-                            onChangeLanguage = { screen = Screen.PICKER },
-                        )
-                        Screen.MAP -> LevelMapScreen(
-                            levels = levels,
-                            progress = progress ?: Progress(),
-                            onOpen = { index ->
-                                startIndex = index
-                                screen = Screen.PLAY
-                            },
-                            onBack = { screen = Screen.HOME },
-                        )
-                        Screen.PLAY -> {
-                            // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
-                            if (startIndex != RESUME && levels.isNotEmpty()) {
-                                PlayScreen(
-                                    levels = levels,
-                                    startIndex = startIndex,
-                                    onLevelSolved = { level ->
-                                        scope.launch { progressRepository.complete(level.id, level.coins) }
-                                    },
-                                    onExit = { screen = Screen.HOME },
-                                )
+                    // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
+                    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                        when (screen) {
+                            Screen.PICKER -> LanguagePickerScreen(
+                                onChoose = { language ->
+                                    languageStore.choose(language)
+                                    screen = Screen.HOME
+                                },
+                            )
+                            Screen.HOME -> HomeScreen(
+                                coins = progress?.coins,
+                                onPlay = {
+                                    startIndex = RESUME
+                                    screen = Screen.PLAY
+                                },
+                                onLevels = { screen = Screen.MAP },
+                                onChangeLanguage = { screen = Screen.PICKER },
+                            )
+                            Screen.MAP -> LevelMapScreen(
+                                levels = levels,
+                                progress = progress ?: Progress(),
+                                onOpen = { index ->
+                                    startIndex = index
+                                    screen = Screen.PLAY
+                                },
+                                onBack = { screen = Screen.HOME },
+                            )
+                            Screen.PLAY -> {
+                                // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
+                                if (startIndex != RESUME && levels.isNotEmpty()) {
+                                    PlayScreen(
+                                        levels = levels,
+                                        startIndex = startIndex,
+                                        onLevelSolved = { level ->
+                                            scope.launch { progressRepository.complete(level.id, level.coins) }
+                                        },
+                                        onExit = { screen = Screen.HOME },
+                                    )
+                                }
                             }
                         }
                     }
