@@ -4,41 +4,41 @@
   "packId": "p01",
   "order": 17,
   "type": "touch",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "asset": "images/pack01/l017.webp",
   "imageAspectRatio": 0.8,
-  "languageDependent": true,
+  "languageDependent": false,
   "text": {
     "ar": {
-      "title": "حرف في المرآة",
-      "instruction": "أيّ حرف معكوس كأنه في مرآة؟",
+      "title": "النجمة الغائبة",
+      "instruction": "أين النقطة الناقصة؟",
       "hints": [
-        "انظر إلى اتجاه البطن.",
-        "الساق تبقى مكانها والبطن ينقلب.",
-        "ابحث عن حرف يشير للجهة الأخرى."
+        "الصف الكامل يخدعك.",
+        "ابحث عن فراغ في النمط.",
+        "كل شيء منتظم إلا مكاناً واحداً."
       ],
-      "aha": "كان الحرف معكوساً أفقياً."
+      "aha": "كان هناك فراغ في النمط."
     },
     "en": {
-      "title": "Mirror letter",
-      "instruction": "Which letter is mirrored?",
+      "title": "The missing dot",
+      "instruction": "Where is the missing dot?",
       "hints": [
-        "Look at which way the bowl faces.",
-        "The leg stays; the bowl flips.",
-        "Find the letter facing the other way."
+        "A full row can fool you.",
+        "Look for a gap in the pattern.",
+        "Everything is regular except one spot."
       ],
-      "aha": "It was flipped horizontally."
+      "aha": "There was a gap in the pattern."
     }
   },
   "reward": {
-    "coins": 8
+    "coins": 5
   },
   "contentVersion": 1,
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.209,
-      "y": 0.812,
+      "x": 0.81,
+      "y": 0.825,
       "radius": 0.07
     },
     "warmRadii": {

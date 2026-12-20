@@ -10,24 +10,24 @@
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "عكس الاتجاه",
-      "instruction": "أيّ سهم يشير عكس البقية؟",
+      "title": "شكل غريب",
+      "instruction": "أيّ شكل ليس مربعاً؟",
       "hints": [
-        "كلها تتجه معاً إلا واحداً.",
-        "انظر إلى رؤوس الأسهم.",
-        "ابحث عن السهم الذي يعاند."
+        "عدّ الزوايا.",
+        "واحد فقط له ثلاث زوايا.",
+        "ابحث عن القمة المدببة."
       ],
-      "aha": "كان يشير إلى الجهة المعاكسة."
+      "aha": "كان المثلث بين المربعات."
     },
     "en": {
-      "title": "Against the flow",
-      "instruction": "Which arrow points the opposite way?",
+      "title": "Odd shape",
+      "instruction": "Which shape is not a square?",
       "hints": [
-        "All go one way except one.",
-        "Look at the arrowheads.",
-        "Find the arrow that disagrees."
+        "Count the corners.",
+        "Only one has three corners.",
+        "Look for the pointed top."
       ],
-      "aha": "It pointed the other way."
+      "aha": "The triangle was among the squares."
     }
   },
   "reward": {

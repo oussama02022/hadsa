@@ -3,47 +3,63 @@
   "id": "p01_l014",
   "packId": "p01",
   "order": 14,
-  "type": "touch",
-  "difficulty": "easy",
+  "type": "doubt",
+  "difficulty": "medium",
   "asset": "images/pack01/l014.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "النجمة الغائبة",
-      "instruction": "أين النقطة الناقصة؟",
+      "title": "الزر الأحمر",
+      "instruction": "اضغط الزر الأحمر.",
       "hints": [
-        "الصف الكامل يخدعك.",
-        "ابحث عن فراغ في النمط.",
-        "كل شيء منتظم إلا مكاناً واحداً."
+        "الأزرار الكبيرة ليست حمراء.",
+        "هل نظرتَ إلى الزوايا؟",
+        "الأحمر صغير جداً."
       ],
-      "aha": "كان هناك فراغ في النمط."
+      "aha": "الزر الأحمر كان صغيراً في الزاوية."
     },
     "en": {
-      "title": "The missing dot",
-      "instruction": "Where is the missing dot?",
+      "title": "The red button",
+      "instruction": "Press the red button.",
       "hints": [
-        "A full row can fool you.",
-        "Look for a gap in the pattern.",
-        "Everything is regular except one spot."
+        "The big buttons aren't red.",
+        "Did you look at the corners?",
+        "The red one is very small."
       ],
-      "aha": "There was a gap in the pattern."
+      "aha": "The red button was tiny, in a corner."
     }
   },
   "reward": {
-    "coins": 5
+    "coins": 8
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.3,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.7,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.6,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
       "shape": "circle",
-      "x": 0.345,
-      "y": 0.565,
+      "x": 0.12,
+      "y": 0.92,
       "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
     }
   }
 }

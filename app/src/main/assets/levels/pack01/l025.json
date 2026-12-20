@@ -4,41 +4,41 @@
   "packId": "p01",
   "order": 25,
   "type": "touch",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "asset": "images/pack01/l025.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "الخط المقطوع",
-      "instruction": "أين انقطع الخط؟",
+      "title": "وجه حزين",
+      "instruction": "أيّ وجه لا يبتسم؟",
       "hints": [
-        "كل الخطوط تبدو متصلة.",
-        "انظر إلى المنتصف.",
-        "ابحث عن ثغرة صغيرة."
+        "ابحث عن الفم.",
+        "قوسه ينحني للأسفل.",
+        "واحد فقط يعبس."
       ],
-      "aha": "كان في خط ثغرة صغيرة."
+      "aha": "كان فمه ينحني للأسفل."
     },
     "en": {
-      "title": "The broken line",
-      "instruction": "Where is the line broken?",
+      "title": "The sad one",
+      "instruction": "Which face is not smiling?",
       "hints": [
-        "All lines seem connected.",
-        "Look near the middle.",
-        "Find a tiny gap."
+        "Look at the mouth.",
+        "Its curve bends downward.",
+        "Only one is frowning."
       ],
-      "aha": "One line had a small gap."
+      "aha": "Its mouth curved downward."
     }
   },
   "reward": {
-    "coins": 8
+    "coins": 5
   },
   "contentVersion": 1,
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.5,
-      "y": 0.361,
+      "x": 0.597,
+      "y": 0.344,
       "radius": 0.07
     },
     "warmRadii": {

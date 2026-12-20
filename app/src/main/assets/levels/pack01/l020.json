@@ -3,47 +3,77 @@
   "id": "p01_l020",
   "packId": "p01",
   "order": 20,
-  "type": "touch",
-  "difficulty": "easy",
+  "type": "drag",
+  "difficulty": "medium",
   "asset": "images/pack01/l020.webp",
   "imageAspectRatio": 0.8,
-  "languageDependent": false,
+  "languageDependent": true,
   "text": {
     "ar": {
-      "title": "سمكة عنيدة",
-      "instruction": "أيّ سمكة تسبح عكس التيار؟",
+      "title": "أرقام الرومان",
+      "instruction": "ضع كل رقم في الخانة المكتوبة بالرومانية.",
       "hints": [
-        "الأذناب تدلّ على الاتجاه.",
-        "كلها إلى جهة واحدة إلا واحدة.",
-        "انظر أين العيون."
+        "هذه الرموز ليست أرقامنا المعتادة.",
+        "عدّ الخطوط.",
+        "كل خط يساوي واحداً."
       ],
-      "aha": "كانت تسبح إلى الجهة الأخرى."
+      "aha": "عدد الخطوط هو الرقم."
     },
     "en": {
-      "title": "Stubborn fish",
-      "instruction": "Which fish swims against the current?",
+      "title": "Roman numerals",
+      "instruction": "Put each number in the slot written in Roman numerals.",
       "hints": [
-        "The tails show the direction.",
-        "All face one way but one.",
-        "Look where the eyes are."
+        "These symbols aren't our usual digits.",
+        "Count the strokes.",
+        "Each stroke is one."
       ],
-      "aha": "It swam the other way."
+      "aha": "The stroke count was the number."
     }
   },
   "reward": {
-    "coins": 5
+    "coins": 8
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
-      "shape": "circle",
-      "x": 0.758,
-      "y": 0.344,
-      "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
-    }
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
   }
 }

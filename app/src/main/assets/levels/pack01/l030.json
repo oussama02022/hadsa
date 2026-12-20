@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l030",
+  "packId": "p01",
+  "order": 30,
+  "type": "doubt",
+  "difficulty": "hard",
+  "asset": "images/pack01/l030.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الزوجي الوحيد",
+      "instruction": "اضغط على الرقم الزوجي.",
+      "hints": [
+        "الأرقام الكبيرة كلها فردية.",
+        "ابحث عن رقم صغير.",
+        "هل تذكر 8؟"
+      ],
+      "aha": "الرقم الزوجي كان صغيراً في الزاوية."
+    },
+    "en": {
+      "title": "The only even",
+      "instruction": "Touch the even number.",
+      "hints": [
+        "The big numbers are all odd.",
+        "Look for a small number.",
+        "Do you remember 8?"
+      ],
+      "aha": "The even number was small, in a corner."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.25,
+        "y": 0.6,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.6,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.12,
+      "y": 0.9,
+      "radius": 0.07
+    }
+  }
+}

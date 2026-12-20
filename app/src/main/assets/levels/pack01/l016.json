@@ -3,47 +3,77 @@
   "id": "p01_l016",
   "packId": "p01",
   "order": 16,
-  "type": "touch",
+  "type": "drag",
   "difficulty": "easy",
   "asset": "images/pack01/l016.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "النافذة المضاءة",
-      "instruction": "أيّ نافذة مضاءة؟",
+      "title": "نقاط النرد",
+      "instruction": "ضع كل رقم تحت العدد المطابق من النقاط.",
       "hints": [
-        "معظم الليل مظلم.",
-        "ابحث عن الدفء بين البرودة.",
-        "نور واحد فقط."
+        "عدّ النقاط في كل خانة.",
+        "العدد هو رقم الزر.",
+        "نقطة واحدة هي الأولى."
       ],
-      "aha": "كانت الوحيدة المضاءة."
+      "aha": "عدد النقاط هو الرقم."
     },
     "en": {
-      "title": "The lit window",
-      "instruction": "Which window is lit?",
+      "title": "Dice dots",
+      "instruction": "Put each number under the matching count of dots.",
       "hints": [
-        "Most of the night is dark.",
-        "Look for warmth among the cold.",
-        "Only one light."
+        "Count the dots in each slot.",
+        "The count is the token's number.",
+        "One dot means the first."
       ],
-      "aha": "It was the only lit one."
+      "aha": "The dot count was the number."
     }
   },
   "reward": {
     "coins": 5
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
-      "shape": "circle",
-      "x": 0.584,
-      "y": 0.558,
-      "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
-    }
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      }
+    ]
   }
 }

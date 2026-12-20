@@ -256,9 +256,135 @@ def cracked_tile(rng):
     return img, norm(*g[tj][ti]), "medium", T("بلاطة متشققة", "أيّ بلاطة فيها شقّ؟", ["الشق رفيع.", "كلها سليمة إلا واحدة.", "ابحث عن خط متعرّج."], "كان فيها شق متعرّج."), T("Cracked tile", "Which tile has a crack?", ["The crack is thin.", "All are intact but one.", "Look for a jagged line."], "It had a jagged crack.")
 
 
-IDEAS = [odd_color, odd_shape, arrow_flip, missing_dot, smallest, brightest_window, mirrored_letter, sad_face,
-         clock_odd, fish_turn, flower_petals, open_door, six_nine, shadow_side, broken_line, hidden_ring,
-         stripe_flip, tiny_star, cracked_tile]
+# ---------- ألغاز «اسحب»: الخانة ترسم ما يساوي رقم العنصر (العناصر تُرقَّم 1..3 في التطبيق) ----------
+DRAG_X = (0.2, 0.5, 0.8)
+
+
+def drag_scene(rng, bg, draw_slot, tray=(225, 225, 230)):
+    """draw_slot(d, cx, cy, value) يرسم تمثيل الرقم value (1..3) داخل الخانة. يُرجع الصورة وقائمة القيم."""
+    img, d = canvas(bg)
+    d.rounded_rectangle([40, 810, 760, 960], radius=40, fill=tray)
+    vals = [1, 2, 3]
+    rng.shuffle(vals)
+    for x, v in zip(DRAG_X, vals):
+        cx, cy = x * W, 0.3 * H
+        d.ellipse([cx - 95, cy - 95, cx + 95, cy + 95], fill=(255, 255, 255), outline=(120, 120, 140), width=6)
+        draw_slot(d, cx, cy, v)
+    return img, vals
+
+
+def drag_spec(vals):
+    return {"type": "drag", "items": [{"id": f"i{k}", "startX": DRAG_X[k - 1], "startY": 0.88} for k in (1, 2, 3)],
+            "slots": [{"id": f"s{k}", "x": DRAG_X[k], "y": 0.3, "radius": 0.09, "accepts": f"i{v}"} for k, v in enumerate(vals)]}
+
+
+def drag_arith(rng):
+    exprs = {1: ["2-1", "0+1"], 2: ["1+1", "4-2"], 3: ["1+2", "5-2"]}
+    def slot(d, cx, cy, v): d.text((cx, cy), rng.choice(exprs[v]), fill=(40, 40, 70), anchor="mm", font=FONT)
+    img, vals = drag_scene(rng, (240, 245, 255), slot)
+    return img, drag_spec(vals), "easy", T("حساب سريع", "ضع كل رقم في الخانة التي تساوي نتيجتها.", ["حلّ العملية في رأسك.", "الأرقام على الأزرار هي النتائج.", "ابدأ بالعملية الأسهل."], "كل رقم كان نتيجة عملية."), T("Quick math", "Put each number in the slot whose result equals it.", ["Solve each sum in your head.", "The numbers on the tokens are results.", "Start with the easiest one."], "Each number was a result.")
+
+
+def drag_dice(rng):
+    pos = {1: [(0, 0)], 2: [(-30, -30), (30, 30)], 3: [(-34, -34), (0, 0), (34, 34)]}
+    def slot(d, cx, cy, v):
+        for dx, dy in pos[v]: d.ellipse([cx + dx - 13, cy + dy - 13, cx + dx + 13, cy + dy + 13], fill=(40, 40, 70))
+    img, vals = drag_scene(rng, (250, 240, 235), slot)
+    return img, drag_spec(vals), "easy", T("نقاط النرد", "ضع كل رقم تحت العدد المطابق من النقاط.", ["عدّ النقاط في كل خانة.", "العدد هو رقم الزر.", "نقطة واحدة هي الأولى."], "عدد النقاط هو الرقم."), T("Dice dots", "Put each number under the matching count of dots.", ["Count the dots in each slot.", "The count is the token's number.", "One dot means the first."], "The dot count was the number.")
+
+
+def drag_roman(rng):
+    names = {1: "I", 2: "II", 3: "III"}
+    def slot(d, cx, cy, v): d.text((cx, cy), names[v], fill=(120, 40, 40), anchor="mm", font=FONT)
+    img, vals = drag_scene(rng, (245, 238, 225), slot)
+    return img, drag_spec(vals), "medium", T("أرقام الرومان", "ضع كل رقم في الخانة المكتوبة بالرومانية.", ["هذه الرموز ليست أرقامنا المعتادة.", "عدّ الخطوط.", "كل خط يساوي واحداً."], "عدد الخطوط هو الرقم."), T("Roman numerals", "Put each number in the slot written in Roman numerals.", ["These symbols aren't our usual digits.", "Count the strokes.", "Each stroke is one."], "The stroke count was the number.")
+
+
+def drag_bars(rng):
+    def slot(d, cx, cy, v):
+        h = 30 * v
+        d.rectangle([cx - 28, cy + 50 - h, cx + 28, cy + 50], fill=(70, 140, 110))
+    img, vals = drag_scene(rng, (232, 245, 238), slot)
+    return img, drag_spec(vals), "medium", T("الأعمدة", "رتّب الأرقام: الأقصر أولاً.", ["قارن ارتفاع الأعمدة.", "الأقصر هو الأول.", "الأطول هو الثالث."], "ترتيب الارتفاع هو الرقم."), T("The bars", "Order the numbers: shortest first.", ["Compare the bar heights.", "The shortest is first.", "The tallest is third."], "Height rank was the number.")
+
+
+def drag_letters(rng):
+    names = {1: "A", 2: "B", 3: "C"}
+    def slot(d, cx, cy, v): d.text((cx, cy), names[v], fill=(50, 70, 130), anchor="mm", font=FONT)
+    img, vals = drag_scene(rng, (238, 238, 252), slot)
+    return img, drag_spec(vals), "medium", T("الأبجدية", "ضع كل رقم تحت الحرف الذي ترتيبه مثله.", ["فكّر في ترتيب الحروف.", "الحرف الأول هو الأول.", "A ثم B ثم C."], "ترتيب الحرف في الأبجدية هو الرقم."), T("The alphabet", "Put each number under the letter in the same position.", ["Think about letter order.", "The first letter is first.", "A, then B, then C."], "The letter's position was the number.")
+
+
+# ---------- ألغاز «اشكّ»: الخيارات الظاهرة كلها خاطئة والجواب في مكان غير متوقع ----------
+def doubt_scene(bg, decoys, answer_pos, draw_answer, draw_decoy):
+    img, d = canvas(bg)
+    for (x, y) in decoys: draw_decoy(d, x * W, y * H)
+    draw_answer(d, answer_pos[0] * W, answer_pos[1] * H)
+    return img
+
+
+def doubt_spec(decoys, ans, r_decoy=0.1, r_ans=0.07):
+    return {"type": "doubt", "decoys": [{"x": x, "y": y, "radius": r_decoy, "nudge": "all_wrong"} for x, y in decoys],
+            "answer": {"shape": "circle", "x": ans[0], "y": ans[1], "radius": r_ans}}
+
+
+def doubt_red_button(rng):
+    ans = rng.choice([(0.88, 0.1), (0.12, 0.92), (0.9, 0.9)])
+    decoys = [(0.3, 0.3), (0.7, 0.3), (0.5, 0.6)]
+    img = doubt_scene((235, 235, 240), decoys, ans,
+                      lambda d, x, y: d.ellipse([x - 24, y - 24, x + 24, y + 24], fill=(220, 40, 40)),
+                      lambda d, x, y: d.ellipse([x - 90, y - 90, x + 90, y + 90], fill=(90, 100, 120)))
+    return img, doubt_spec(decoys, ans), "medium", T("الزر الأحمر", "اضغط الزر الأحمر.", ["الأزرار الكبيرة ليست حمراء.", "هل نظرتَ إلى الزوايا؟", "الأحمر صغير جداً."], "الزر الأحمر كان صغيراً في الزاوية."), T("The red button", "Press the red button.", ["The big buttons aren't red.", "Did you look at the corners?", "The red one is very small."], "The red button was tiny, in a corner.")
+
+
+def doubt_sun(rng):
+    ans = rng.choice([(0.9, 0.9), (0.1, 0.92)])
+    decoys = [(0.5, 0.35)]
+    img = doubt_scene((15, 20, 50), decoys, ans,
+                      lambda d, x, y: (d.ellipse([x - 30, y - 30, x + 30, y + 30], fill=(255, 200, 40))),
+                      lambda d, x, y: d.ellipse([x - 120, y - 120, x + 120, y + 120], fill=(235, 235, 220)))
+    return img, doubt_spec(decoys, ans, 0.15), "medium", T("أين الشمس؟", "اضغط على الشمس.", ["هذا القرص الكبير ليس هي.", "الليل يخفي الدفء.", "ابحث عن لون ذهبي صغير."], "الشمس كانت صغيرة عند الحافة، والقرص الكبير قمر."), T("Where is the sun?", "Touch the sun.", ["That big disc isn't it.", "Night hides the warmth.", "Look for a small golden color."], "The sun was small at the edge; the big disc was the moon.")
+
+
+def doubt_exit(rng):
+    ans = rng.choice([(0.9, 0.08), (0.1, 0.08)])
+    decoys = [(0.25, 0.55), (0.5, 0.55), (0.75, 0.55)]
+    def door(d, x, y):
+        d.rectangle([x - 70, y - 130, x + 70, y + 130], fill=(150, 100, 60), outline=(60, 40, 25), width=6)
+        d.rectangle([x - 20, y - 15, x + 20, y + 15], fill=(60, 60, 60))
+    def sign(d, x, y):
+        d.rectangle([x - 45, y - 28, x + 45, y + 28], fill=(40, 170, 90))
+        d.polygon([(x - 15, y - 14), (x + 20, y), (x - 15, y + 14)], fill=(255, 255, 255))
+    img = doubt_scene((235, 228, 215), decoys, ans, sign, door)
+    return img, doubt_spec(decoys, ans, 0.1, 0.07), "medium", T("المخرج", "اضغط على المخرج.", ["الأبواب كلها مقفلة.", "ابحث عن لافتة.", "اللافتة أعلى الجدار."], "المخرج كان لافتة خضراء في الأعلى."), T("The exit", "Touch the exit.", ["The doors are all locked.", "Look for a sign.", "The sign is high on the wall."], "The exit was a green sign up high.")
+
+
+def doubt_green(rng):
+    ans = rng.choice([(0.88, 0.9), (0.1, 0.1)])
+    decoys = [(0.3, 0.3), (0.7, 0.3), (0.3, 0.65), (0.7, 0.65)]
+    cols = [(220, 60, 60), (70, 110, 220)]
+    img = doubt_scene((250, 245, 235), decoys, ans,
+                      lambda d, x, y: d.ellipse([x - 22, y - 22, x + 22, y + 22], fill=(40, 180, 80)),
+                      lambda d, x, y: d.ellipse([x - 75, y - 75, x + 75, y + 75], fill=rng.choice(cols)))
+    return img, doubt_spec(decoys, ans, 0.09), "easy", T("النقطة الخضراء", "اضغط على الدائرة الخضراء.", ["الدوائر الكبيرة ليست خضراء.", "الأخضر صغير.", "انظر إلى الأطراف."], "الدائرة الخضراء كانت صغيرة عند الطرف."), T("The green dot", "Touch the green circle.", ["The big circles aren't green.", "The green one is small.", "Look at the edges."], "The green circle was small, at the edge.")
+
+
+def doubt_even(rng):
+    ans = rng.choice([(0.88, 0.9), (0.12, 0.9)])
+    decoys = [(0.25, 0.3), (0.75, 0.3), (0.25, 0.6), (0.75, 0.6)]
+    nums = iter(["1", "3", "5", "7"])
+    img = doubt_scene((240, 240, 250), decoys, ans,
+                      lambda d, x, y: d.text((x, y), "8", fill=(200, 60, 60), anchor="mm", font=ImageFont.load_default(size=44)),
+                      lambda d, x, y: d.text((x, y), next(nums), fill=(60, 60, 110), anchor="mm", font=ImageFont.load_default(size=150)))
+    return img, doubt_spec(decoys, ans, 0.1), "hard", T("الزوجي الوحيد", "اضغط على الرقم الزوجي.", ["الأرقام الكبيرة كلها فردية.", "ابحث عن رقم صغير.", "هل تذكر 8؟"], "الرقم الزوجي كان صغيراً في الزاوية."), T("The only even", "Touch the even number.", ["The big numbers are all odd.", "Look for a small number.", "Do you remember 8?"], "The even number was small, in a corner.")
+
+
+# ترتيب الدفعة 1 (المراحل 11–30): لمس/سحب/شكّ بالتناوب كي لا يتجاور نوعان متشابهان.
+IDEAS = [odd_color, drag_arith, odd_shape, doubt_red_button, arrow_flip, drag_dice, missing_dot, doubt_sun,
+         smallest, drag_roman, brightest_window, doubt_exit, mirrored_letter, drag_bars, sad_face, doubt_green,
+         clock_odd, drag_letters, fish_turn, doubt_even]
+# أفكار «المس» جاهزة للدفعة التالية (تحتاج أفكار سحب/شكّ تفصل بينها):
+POOL_TOUCH_NEXT = [flower_petals, open_door, six_nine, shadow_side, broken_line, hidden_ring, stripe_flip, tiny_star, cracked_tile]
 
 
 def build(root, start):
@@ -267,15 +393,25 @@ def build(root, start):
     for k, idea in enumerate(IDEAS):
         n = start + k
         rng = random.Random(n * 7919)
-        img, (x, y), diff, ar, en = idea(rng)
-        radius = 0.07
+        img, spec, diff, ar, en = idea(rng)
+        if not isinstance(spec, dict):
+            x, y = spec
+            spec = {"type": "touch", "x": x, "y": y}
+        kind = spec["type"]
         lvl = {
-            "schemaVersion": 1, "id": f"p01_l{n:03d}", "packId": "p01", "order": n, "type": "touch",
+            "schemaVersion": 1, "id": f"p01_l{n:03d}", "packId": "p01", "order": n, "type": kind,
             "difficulty": diff, "asset": f"images/pack01/l{n:03d}.webp", "imageAspectRatio": ASPECT,
-            "languageDependent": idea in (mirrored_letter, six_nine), "text": {"ar": ar, "en": en},
+            "languageDependent": idea in (mirrored_letter, six_nine, drag_arith, drag_roman, drag_letters),
+            "text": {"ar": ar, "en": en},
             "reward": {"coins": 5 if diff == "easy" else 8 if diff == "medium" else 12}, "contentVersion": 1,
-            "touch": {"target": {"shape": "circle", "x": x, "y": y, "radius": radius}, "warmRadii": {"near": 0.3, "close": 0.15}},
         }
+        if kind == "touch":
+            lvl["touch"] = {"target": {"shape": "circle", "x": spec["x"], "y": spec["y"], "radius": 0.07},
+                            "warmRadii": {"near": 0.3, "close": 0.15}}
+        elif kind == "drag":
+            lvl["drag"] = {"items": spec["items"], "slots": spec["slots"]}
+        else:
+            lvl["doubt"] = {"decoys": spec["decoys"], "answer": spec["answer"]}
         (root / "levels/pack01" / f"l{n:03d}.json").write_text(json.dumps(lvl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         img.save(root / lvl["asset"], "WEBP", quality=70)
         out.append(lvl["id"])

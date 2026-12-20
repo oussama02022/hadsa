@@ -10,24 +10,24 @@
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "الصغيرة",
-      "instruction": "أيّ دائرة أصغر من البقية؟",
+      "title": "عكس الاتجاه",
+      "instruction": "أيّ سهم يشير عكس البقية؟",
       "hints": [
-        "قارن الأحجام.",
-        "واحدة فقط أنحف.",
-        "ابحث عن الدائرة التي تترك فراغاً أكبر حولها."
+        "كلها تتجه معاً إلا واحداً.",
+        "انظر إلى رؤوس الأسهم.",
+        "ابحث عن السهم الذي يعاند."
       ],
-      "aha": "كانت أصغر بقليل."
+      "aha": "كان يشير إلى الجهة المعاكسة."
     },
     "en": {
-      "title": "The small one",
-      "instruction": "Which circle is smaller than the rest?",
+      "title": "Against the flow",
+      "instruction": "Which arrow points the opposite way?",
       "hints": [
-        "Compare the sizes.",
-        "Only one is a bit thinner.",
-        "Find the one with more space around it."
+        "All go one way except one.",
+        "Look at the arrowheads.",
+        "Find the arrow that disagrees."
       ],
-      "aha": "It was slightly smaller."
+      "aha": "It pointed the other way."
     }
   },
   "reward": {

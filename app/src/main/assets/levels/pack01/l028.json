@@ -3,47 +3,77 @@
   "id": "p01_l028",
   "packId": "p01",
   "order": 28,
-  "type": "touch",
+  "type": "drag",
   "difficulty": "medium",
   "asset": "images/pack01/l028.webp",
   "imageAspectRatio": 0.8,
-  "languageDependent": false,
+  "languageDependent": true,
   "text": {
     "ar": {
-      "title": "النجمة الذهبية",
-      "instruction": "أين النجمة الذهبية؟",
+      "title": "الأبجدية",
+      "instruction": "ضع كل رقم تحت الحرف الذي ترتيبه مثله.",
       "hints": [
-        "الكل نقاط إلا واحدة.",
-        "ابحث عن لون دافئ.",
-        "لها خمس رؤوس."
+        "فكّر في ترتيب الحروف.",
+        "الحرف الأول هو الأول.",
+        "A ثم B ثم C."
       ],
-      "aha": "كانت ذات خمسة رؤوس ذهبية."
+      "aha": "ترتيب الحرف في الأبجدية هو الرقم."
     },
     "en": {
-      "title": "The gold star",
-      "instruction": "Where is the golden star?",
+      "title": "The alphabet",
+      "instruction": "Put each number under the letter in the same position.",
       "hints": [
-        "All are dots but one.",
-        "Look for a warm color.",
-        "It has five points."
+        "Think about letter order.",
+        "The first letter is first.",
+        "A, then B, then C."
       ],
-      "aha": "It had five golden points."
+      "aha": "The letter's position was the number."
     }
   },
   "reward": {
     "coins": 8
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
-      "shape": "circle",
-      "x": 0.3,
-      "y": 0.3,
-      "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
-    }
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
   }
 }

@@ -4,40 +4,40 @@
   "packId": "p01",
   "order": 29,
   "type": "touch",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "asset": "images/pack01/l029.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "بلاطة متشققة",
-      "instruction": "أيّ بلاطة فيها شقّ؟",
+      "title": "سمكة عنيدة",
+      "instruction": "أيّ سمكة تسبح عكس التيار؟",
       "hints": [
-        "الشق رفيع.",
-        "كلها سليمة إلا واحدة.",
-        "ابحث عن خط متعرّج."
+        "الأذناب تدلّ على الاتجاه.",
+        "كلها إلى جهة واحدة إلا واحدة.",
+        "انظر أين العيون."
       ],
-      "aha": "كان فيها شق متعرّج."
+      "aha": "كانت تسبح إلى الجهة الأخرى."
     },
     "en": {
-      "title": "Cracked tile",
-      "instruction": "Which tile has a crack?",
+      "title": "Stubborn fish",
+      "instruction": "Which fish swims against the current?",
       "hints": [
-        "The crack is thin.",
-        "All are intact but one.",
-        "Look for a jagged line."
+        "The tails show the direction.",
+        "All face one way but one.",
+        "Look where the eyes are."
       ],
-      "aha": "It had a jagged crack."
+      "aha": "It swam the other way."
     }
   },
   "reward": {
-    "coins": 8
+    "coins": 5
   },
   "contentVersion": 1,
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.597,
+      "x": 0.5,
       "y": 0.5,
       "radius": 0.07
     },

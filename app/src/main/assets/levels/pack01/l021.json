@@ -4,41 +4,41 @@
   "packId": "p01",
   "order": 21,
   "type": "touch",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "asset": "images/pack01/l021.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "بتلة زائدة",
-      "instruction": "أيّ زهرة لها بتلات أكثر؟",
+      "title": "النافذة المضاءة",
+      "instruction": "أيّ نافذة مضاءة؟",
       "hints": [
-        "عدّ البتلات في زهرة واحدة.",
-        "كلها ستّ إلا واحدة.",
-        "ابحث عن زهرة أكثر ازدحاماً."
+        "معظم الليل مظلم.",
+        "ابحث عن الدفء بين البرودة.",
+        "نور واحد فقط."
       ],
-      "aha": "كان لها سبع بتلات."
+      "aha": "كانت الوحيدة المضاءة."
     },
     "en": {
-      "title": "Extra petal",
-      "instruction": "Which flower has more petals?",
+      "title": "The lit window",
+      "instruction": "Which window is lit?",
       "hints": [
-        "Count the petals on one flower.",
-        "All have six but one.",
-        "Look for the more crowded flower."
+        "Most of the night is dark.",
+        "Look for warmth among the cold.",
+        "Only one light."
       ],
-      "aha": "It had seven petals."
+      "aha": "It was the only lit one."
     }
   },
   "reward": {
-    "coins": 8
+    "coins": 5
   },
   "contentVersion": 1,
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.209,
-      "y": 0.656,
+      "x": 0.247,
+      "y": 0.558,
       "radius": 0.07
     },
     "warmRadii": {

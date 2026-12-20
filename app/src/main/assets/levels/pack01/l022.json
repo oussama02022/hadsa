@@ -3,47 +3,63 @@
   "id": "p01_l022",
   "packId": "p01",
   "order": 22,
-  "type": "touch",
-  "difficulty": "easy",
+  "type": "doubt",
+  "difficulty": "medium",
   "asset": "images/pack01/l022.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "الباب المفتوح",
-      "instruction": "أيّ باب مفتوح؟",
+      "title": "المخرج",
+      "instruction": "اضغط على المخرج.",
       "hints": [
-        "الظلام يسكن خلف واحد.",
-        "لا مقبض في المفتوح.",
-        "ابحث عن الباب الأسود."
+        "الأبواب كلها مقفلة.",
+        "ابحث عن لافتة.",
+        "اللافتة أعلى الجدار."
       ],
-      "aha": "كان مفتوحاً على الظلام."
+      "aha": "المخرج كان لافتة خضراء في الأعلى."
     },
     "en": {
-      "title": "The open door",
-      "instruction": "Which door is open?",
+      "title": "The exit",
+      "instruction": "Touch the exit.",
       "hints": [
-        "Darkness lives behind one.",
-        "The open one shows no knob.",
-        "Look for the black door."
+        "The doors are all locked.",
+        "Look for a sign.",
+        "The sign is high on the wall."
       ],
-      "aha": "It was open onto the dark."
+      "aha": "The exit was a green sign up high."
     }
   },
   "reward": {
-    "coins": 5
+    "coins": 8
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
       "shape": "circle",
-      "x": 0.597,
-      "y": 0.207,
+      "x": 0.9,
+      "y": 0.08,
       "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
     }
   }
 }

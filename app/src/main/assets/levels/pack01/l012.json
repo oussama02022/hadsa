@@ -3,47 +3,77 @@
   "id": "p01_l012",
   "packId": "p01",
   "order": 12,
-  "type": "touch",
+  "type": "drag",
   "difficulty": "easy",
   "asset": "images/pack01/l012.webp",
   "imageAspectRatio": 0.8,
-  "languageDependent": false,
+  "languageDependent": true,
   "text": {
     "ar": {
-      "title": "شكل غريب",
-      "instruction": "أيّ شكل ليس مربعاً؟",
+      "title": "حساب سريع",
+      "instruction": "ضع كل رقم في الخانة التي تساوي نتيجتها.",
       "hints": [
-        "عدّ الزوايا.",
-        "واحد فقط له ثلاث زوايا.",
-        "ابحث عن القمة المدببة."
+        "حلّ العملية في رأسك.",
+        "الأرقام على الأزرار هي النتائج.",
+        "ابدأ بالعملية الأسهل."
       ],
-      "aha": "كان المثلث بين المربعات."
+      "aha": "كل رقم كان نتيجة عملية."
     },
     "en": {
-      "title": "Odd shape",
-      "instruction": "Which shape is not a square?",
+      "title": "Quick math",
+      "instruction": "Put each number in the slot whose result equals it.",
       "hints": [
-        "Count the corners.",
-        "Only one has three corners.",
-        "Look for the pointed top."
+        "Solve each sum in your head.",
+        "The numbers on the tokens are results.",
+        "Start with the easiest one."
       ],
-      "aha": "The triangle was among the squares."
+      "aha": "Each number was a result."
     }
   },
   "reward": {
     "coins": 5
   },
   "contentVersion": 1,
-  "touch": {
-    "target": {
-      "shape": "circle",
-      "x": 0.791,
-      "y": 0.188,
-      "radius": 0.07
-    },
-    "warmRadii": {
-      "near": 0.3,
-      "close": 0.15
-    }
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
   }
 }

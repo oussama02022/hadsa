@@ -4,41 +4,41 @@
   "packId": "p01",
   "order": 19,
   "type": "touch",
-  "difficulty": "medium",
+  "difficulty": "easy",
   "asset": "images/pack01/l019.webp",
   "imageAspectRatio": 0.8,
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "ساعة شاردة",
-      "instruction": "أيّ ساعة تشير إلى وقت مختلف؟",
+      "title": "الصغيرة",
+      "instruction": "أيّ دائرة أصغر من البقية؟",
       "hints": [
-        "العقرب الطويل هو المفتاح.",
-        "كلها متشابهة إلا في اتجاه عقرب.",
-        "انظر إلى العقرب الأحمر."
+        "قارن الأحجام.",
+        "واحدة فقط أنحف.",
+        "ابحث عن الدائرة التي تترك فراغاً أكبر حولها."
       ],
-      "aha": "عقربها الأحمر كان مائلاً."
+      "aha": "كانت أصغر بقليل."
     },
     "en": {
-      "title": "Odd clock",
-      "instruction": "Which clock shows a different time?",
+      "title": "The small one",
+      "instruction": "Which circle is smaller than the rest?",
       "hints": [
-        "The long hand is the key.",
-        "All match except for one hand.",
-        "Watch the red hand."
+        "Compare the sizes.",
+        "Only one is a bit thinner.",
+        "Find the one with more space around it."
       ],
-      "aha": "Its red hand was tilted."
+      "aha": "It was slightly smaller."
     }
   },
   "reward": {
-    "coins": 8
+    "coins": 5
   },
   "contentVersion": 1,
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.242,
-      "y": 0.598,
+      "x": 0.209,
+      "y": 0.5,
       "radius": 0.07
     },
     "warmRadii": {

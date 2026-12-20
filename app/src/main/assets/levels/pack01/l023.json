@@ -10,24 +10,24 @@
   "languageDependent": true,
   "text": {
     "ar": {
-      "title": "ستة وتسعة",
-      "instruction": "أيّ رقم ليس ستة؟",
+      "title": "حرف في المرآة",
+      "instruction": "أيّ حرف معكوس كأنه في مرآة؟",
       "hints": [
-        "انظر إلى الدائرة الصغيرة.",
-        "الدائرة في الأعلى لا في الأسفل.",
-        "اقلب الصفحة بعينيك."
+        "انظر إلى اتجاه البطن.",
+        "الساق تبقى مكانها والبطن ينقلب.",
+        "ابحث عن حرف يشير للجهة الأخرى."
       ],
-      "aha": "كان تسعة بين الستات."
+      "aha": "كان الحرف معكوساً أفقياً."
     },
     "en": {
-      "title": "Six and nine",
-      "instruction": "Which number is not a six?",
+      "title": "Mirror letter",
+      "instruction": "Which letter is mirrored?",
       "hints": [
-        "Look at the small loop.",
-        "The loop is on top, not at the bottom.",
-        "Turn the page upside down in your mind."
+        "Look at which way the bowl faces.",
+        "The leg stays; the bowl flips.",
+        "Find the letter facing the other way."
       ],
-      "aha": "It was a nine among the sixes."
+      "aha": "It was flipped horizontally."
     }
   },
   "reward": {

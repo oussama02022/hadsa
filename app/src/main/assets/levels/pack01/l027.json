@@ -10,24 +10,24 @@
   "languageDependent": false,
   "text": {
     "ar": {
-      "title": "خطوط مقلوبة",
-      "instruction": "أيّ مربع خطوطه أفقية؟",
+      "title": "ساعة شاردة",
+      "instruction": "أيّ ساعة تشير إلى وقت مختلف؟",
       "hints": [
-        "الباقي عمودي.",
-        "انظر إلى اتجاه الخطوط.",
-        "واحد يستلقي."
+        "العقرب الطويل هو المفتاح.",
+        "كلها متشابهة إلا في اتجاه عقرب.",
+        "انظر إلى العقرب الأحمر."
       ],
-      "aha": "كانت خطوطه أفقية."
+      "aha": "عقربها الأحمر كان مائلاً."
     },
     "en": {
-      "title": "Flipped stripes",
-      "instruction": "Which square has horizontal stripes?",
+      "title": "Odd clock",
+      "instruction": "Which clock shows a different time?",
       "hints": [
-        "The rest are vertical.",
-        "Look at the stripe direction.",
-        "One lies down."
+        "The long hand is the key.",
+        "All match except for one hand.",
+        "Watch the red hand."
       ],
-      "aha": "Its stripes were horizontal."
+      "aha": "Its red hand was tilted."
     }
   },
   "reward": {
@@ -37,8 +37,8 @@
   "touch": {
     "target": {
       "shape": "circle",
-      "x": 0.791,
-      "y": 0.188,
+      "x": 0.5,
+      "y": 0.207,
       "radius": 0.07
     },
     "warmRadii": {
