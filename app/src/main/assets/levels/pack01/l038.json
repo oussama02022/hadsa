@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l038",
+  "packId": "p01",
+  "order": 38,
+  "type": "doubt",
+  "difficulty": "hard",
+  "asset": "images/pack01/l038.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الأكبر حقاً",
+      "instruction": "اضغط على أكبر دائرة.",
+      "hints": [
+        "الدوائر الظاهرة ليست الأكبر.",
+        "الأكبر لا تتسع لها الصفحة.",
+        "انظر إلى الحافة."
+      ],
+      "aha": "الدائرة الأكبر كانت تخرج من الحافة."
+    },
+    "en": {
+      "title": "Truly biggest",
+      "instruction": "Touch the biggest circle.",
+      "hints": [
+        "The visible circles aren't the biggest.",
+        "The biggest doesn't fit on the page.",
+        "Look at the edge."
+      ],
+      "aha": "The biggest circle ran off the edge."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.3,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.3,
+        "y": 0.8,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.92,
+      "y": 0.5,
+      "radius": 0.06
+    }
+  }
+}

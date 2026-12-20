@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l044",
+  "packId": "p01",
+  "order": 44,
+  "type": "drag",
+  "difficulty": "hard",
+  "asset": "images/pack01/l044.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "اللغة الثنائية",
+      "instruction": "الدوائر المظلمة تعني واحداً. ضع كل رقم في موضعه.",
+      "hints": [
+        "الدائرة اليمنى تساوي 1.",
+        "الدائرة التي تليها تساوي 2.",
+        "اجمع الدوائر المظلمة."
+      ],
+      "aha": "كل دائرة مظلمة لها قيمة، والمجموع هو الرقم."
+    },
+    "en": {
+      "title": "Binary",
+      "instruction": "Dark circles mean one. Put each number in its place.",
+      "hints": [
+        "The right circle is worth 1.",
+        "The next one is worth 2.",
+        "Add up the dark circles."
+      ],
+      "aha": "Each dark circle had a value; the sum was the number."
+    }
+  },
+  "reward": {
+    "coins": 12
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      }
+    ]
+  }
+}

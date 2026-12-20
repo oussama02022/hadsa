@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l048",
+  "packId": "p01",
+  "order": 48,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l048.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الغرفة المظلمة",
+      "instruction": "أضئ الغرفة.",
+      "hints": [
+        "المصابيح لا تستجيب.",
+        "هل يوجد نور من مصدر آخر؟",
+        "ابحث عن ستارة."
+      ],
+      "aha": "النافذة كانت وراء الستارة، فالضوء من خارج الغرفة."
+    },
+    "en": {
+      "title": "The dark room",
+      "instruction": "Light up the room.",
+      "hints": [
+        "The lamps don't respond.",
+        "Is there light from another source?",
+        "Look for a curtain."
+      ],
+      "aha": "The window was behind the curtain: the light came from outside."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.22,
+        "y": 0.65,
+        "radius": 0.11,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.7,
+        "radius": 0.11,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.78,
+        "y": 0.65,
+        "radius": 0.11,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.82,
+      "y": 0.14,
+      "radius": 0.1
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l049",
+  "packId": "p01",
+  "order": 49,
+  "type": "touch",
+  "difficulty": "medium",
+  "asset": "images/pack01/l049.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "مربع مائل",
+      "instruction": "أيّ مربع مائل قليلاً؟",
+      "hints": [
+        "الحواف المستقيمة تخدع العين.",
+        "انظر إلى أضلاع الأعلى.",
+        "واحد فقط ليس مستقيماً."
+      ],
+      "aha": "كان مائلاً بزاوية صغيرة."
+    },
+    "en": {
+      "title": "Tilted square",
+      "instruction": "Which square is tilted a little?",
+      "hints": [
+        "Straight edges can fool the eye.",
+        "Look at the top edges.",
+        "Only one isn't upright."
+      ],
+      "aha": "It was tilted by a small angle."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.597,
+      "y": 0.188,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

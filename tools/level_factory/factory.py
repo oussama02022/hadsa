@@ -1,7 +1,7 @@
 """مصنع مراحل «المس»: كل فكرة دالة ترسم مشهداً حقيقياً بـ PIL وتُرجع موضع الهدف والنصوص.
 
-الاستعمال:  python3 tools/level_factory/factory.py app/src/main/assets 11
-ينشئ المراحل ابتداءً من الرقم المعطى (ملف JSON + صورة WebP لكل مرحلة)، ثم شغّل الفاحص.
+الاستعمال:  python3 tools/level_factory/factory.py app/src/main/assets <رقم الدفعة>
+ينشئ مراحل الدفعة ابتداءً من رقمها الثابت (ملف JSON + صورة WebP لكل مرحلة)، ثم شغّل الفاحص.
 لإضافة فكرة جديدة: اكتب دالة بالتوقيع نفسه وأضفها إلى IDEAS في الأسفل. لا تعدّل ترتيب القائمة الموجودة
 (الترتيب يحدد رقم المرحلة، وتغييره يغيّر مراحل منشورة).
 """
@@ -384,13 +384,148 @@ IDEAS = [odd_color, drag_arith, odd_shape, doubt_red_button, arrow_flip, drag_di
          smallest, drag_roman, brightest_window, doubt_exit, mirrored_letter, drag_bars, sad_face, doubt_green,
          clock_odd, drag_letters, fish_turn, doubt_even]
 # أفكار «المس» جاهزة للدفعة التالية (تحتاج أفكار سحب/شكّ تفصل بينها):
-POOL_TOUCH_NEXT = [flower_petals, open_door, six_nine, shadow_side, broken_line, hidden_ring, stripe_flip, tiny_star, cracked_tile]
 
 
-def build(root, start):
+# ================= الدفعة 2 =================
+def tilted_square(rng):
+    def cell(d, x, y, t, s):
+        ang = math.radians(14 if t else 0)
+        pts = [(x + s * math.hypot(1, 1) * math.cos(ang + math.radians(45 + 90 * k)), y + s * math.hypot(1, 1) * math.sin(ang + math.radians(45 + 90 * k))) for k in range(4)]
+        d.polygon(pts, fill=(90, 150, 120))
+    img, pos = grid_idea(rng, (240, 248, 242), 4, 5, cell)
+    return img, pos, "medium", T("مربع مائل", "أيّ مربع مائل قليلاً؟", ["الحواف المستقيمة تخدع العين.", "انظر إلى أضلاع الأعلى.", "واحد فقط ليس مستقيماً."], "كان مائلاً بزاوية صغيرة."), T("Tilted square", "Which square is tilted a little?", ["Straight edges can fool the eye.", "Look at the top edges.", "Only one isn't upright."], "It was tilted by a small angle.")
+
+
+def dot_count(rng):
+    img, d = canvas((245, 240, 250))
+    g = cells(3, 4, 120, 140)
+    ti, tj = pick(rng, g)
+    for j, row in enumerate(g):
+        for i, (x, y) in enumerate(row):
+            n = 7 if (i, j) == (ti, tj) else 6
+            spots = [(-40, -40), (40, -40), (-40, 0), (40, 0), (-40, 40), (40, 40), (0, 0)][:n] if n == 7 else [(-40, -40), (40, -40), (-40, 0), (40, 0), (-40, 40), (40, 40)]
+            for dx, dy in spots: d.ellipse([x + dx - 12, y + dy - 12, x + dx + 12, y + dy + 12], fill=(140, 80, 190))
+    return img, norm(*g[tj][ti]), "hard", T("نقطة زائدة", "أيّ مجموعة فيها نقاط أكثر؟", ["عدّ نقاط مجموعة واحدة أولاً.", "كل المجموعات ستّ نقاط إلا واحدة.", "ابحث عن نقطة في المنتصف."], "كان في وسطها نقطة زائدة."), T("One extra dot", "Which group has more dots?", ["Count one group first.", "All have six dots but one.", "Look for a dot in the middle."], "It had an extra dot in the middle.")
+
+
+def drag_stars(rng):
+    def star(d, x, y, r=17):
+        pts = []
+        for k in range(10):
+            rr = r if k % 2 == 0 else r * 0.45
+            a = math.radians(-90 + 36 * k)
+            pts.append((x + rr * math.cos(a), y + rr * math.sin(a)))
+        d.polygon(pts, fill=(240, 180, 40))
+    layout = {1: [(0, 0)], 2: [(-30, 0), (30, 0)], 3: [(-34, 20), (34, 20), (0, -30)]}
+    def slot(d, cx, cy, v):
+        for dx, dy in layout[v]: star(d, cx + dx, cy + dy)
+    img, vals = drag_scene(rng, (28, 32, 62), slot, (60, 66, 110))
+    return img, drag_spec(vals), "easy", T("عدّ النجوم", "ضع كل رقم تحت عدد النجوم المطابق.", ["عدّ النجوم في كل دائرة.", "العدد هو رقم الزر.", "نجمة واحدة تعني الأول."], "عدد النجوم هو الرقم."), T("Count the stars", "Put each number under the matching count of stars.", ["Count the stars in each circle.", "The count is the token's number.", "One star means the first."], "The star count was the number.")
+
+
+def drag_clock(rng):
+    def slot(d, cx, cy, v):
+        r = 70
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(60, 60, 60), width=4)
+        for k in range(12):
+            a = math.radians(30 * k)
+            d.line([cx + (r - 10) * math.sin(a), cy - (r - 10) * math.cos(a), cx + r * math.sin(a), cy - r * math.cos(a)], fill=(60, 60, 60), width=3)
+        a = math.radians(30 * v)
+        d.line([cx, cy, cx + r * 0.5 * math.sin(a), cy - r * 0.5 * math.cos(a)], fill=(200, 40, 40), width=8)
+        d.line([cx, cy, cx, cy - r * 0.85], fill=(60, 60, 60), width=5)
+    img, vals = drag_scene(rng, (248, 244, 232), slot)
+    return img, drag_spec(vals), "medium", T("الساعة", "ضع كل رقم تحت الساعة التي تشير إليه.", ["العقرب الأقصر يشير إلى الساعة.", "العقرب الطويل على الاثني عشر.", "الأحمر هو عقرب الساعات."], "العقرب الأحمر كان يشير إلى الرقم."), T("The clock", "Put each number under the clock showing that hour.", ["The short hand shows the hour.", "The long hand points to twelve.", "The red one is the hour hand."], "The red hand pointed to the number.")
+
+
+def drag_pie(rng):
+    def slot(d, cx, cy, v):
+        r = 62
+        for k in range(3):
+            fill = (230, 120, 70) if k < v else (235, 235, 235)
+            d.pieslice([cx - r, cy - r, cx + r, cy + r], -90 + 120 * k, 30 + 120 * k, fill=fill, outline=(90, 60, 40), width=4)
+    img, vals = drag_scene(rng, (252, 240, 232), slot)
+    return img, drag_spec(vals), "easy", T("قطع الفطيرة", "ضع كل رقم تحت عدد القطع الملوّنة.", ["الفطيرة مقسومة إلى ثلاث.", "عدّ القطع البرتقالية.", "قطعة ملوّنة واحدة تعني الأول."], "القطع الملوّنة كانت الرقم."), T("Pie slices", "Put each number under the matching count of colored slices.", ["The pie is split into three.", "Count the orange slices.", "One colored slice means the first."], "The colored slices were the number.")
+
+
+def drag_binary(rng):
+    bits = {1: (0, 0, 1), 2: (0, 1, 0), 3: (0, 1, 1)}
+    def slot(d, cx, cy, v):
+        for k, b in enumerate(bits[v]):
+            x = cx + (k - 1) * 48
+            d.ellipse([x - 17, cy - 17, x + 17, cy + 17], fill=(50, 60, 90) if b else (255, 255, 255), outline=(50, 60, 90), width=4)
+    img, vals = drag_scene(rng, (232, 236, 250), slot)
+    return img, drag_spec(vals), "hard", T("اللغة الثنائية", "الدوائر المظلمة تعني واحداً. ضع كل رقم في موضعه.", ["الدائرة اليمنى تساوي 1.", "الدائرة التي تليها تساوي 2.", "اجمع الدوائر المظلمة."], "كل دائرة مظلمة لها قيمة، والمجموع هو الرقم."), T("Binary", "Dark circles mean one. Put each number in its place.", ["The right circle is worth 1.", "The next one is worth 2.", "Add up the dark circles."], "Each dark circle had a value; the sum was the number.")
+
+
+def doubt_key(rng):
+    ans = rng.choice([(0.5, 0.62), (0.3, 0.8), (0.72, 0.78)])
+    decoys = [(0.25, 0.25), (0.5, 0.25), (0.75, 0.25)]
+    def lock(d, x, y):
+        d.rectangle([x - 60, y - 40, x + 60, y + 60], fill=(70, 70, 90))
+        d.arc([x - 40, y - 100, x + 40, y - 10], 180, 360, fill=(70, 70, 90), width=14)
+    def key(d, x, y):
+        c = (212, 202, 188)
+        d.ellipse([x - 40, y - 18, x - 4, y + 18], outline=c, width=7)
+        d.line([x - 4, y, x + 50, y], fill=c, width=7)
+        d.line([x + 36, y, x + 36, y + 20], fill=c, width=7)
+    img = doubt_scene((222, 212, 198), decoys, ans, key, lock)
+    return img, doubt_spec(decoys, ans, 0.1, 0.08), "hard", T("المفتاح المتخفّي", "اضغط على المفتاح.", ["الأقفال كلها بلا مفاتيح.", "المفتاح بلون الجدار تقريباً.", "حدّق في المساحة الفارغة."], "المفتاح كان بلون الجدار تقريباً."), T("The camouflaged key", "Touch the key.", ["The locks all lack keys.", "The key is almost the wall's color.", "Stare at the empty space."], "The key was almost the wall's color.")
+
+
+def doubt_big_circle(rng):
+    decoys = [(0.25, 0.3), (0.5, 0.55), (0.3, 0.8)]
+    img, d = canvas((235, 245, 240))
+    for x, y in decoys: d.ellipse([x * W - 85, y * H - 85, x * W + 85, y * H + 85], fill=(80, 150, 130))
+    d.ellipse([W - 90, 500 - 380, W + 670, 500 + 380], fill=(60, 110, 170))
+    return img, doubt_spec(decoys, (0.92, 0.5), 0.1, 0.06), "hard", T("الأكبر حقاً", "اضغط على أكبر دائرة.", ["الدوائر الظاهرة ليست الأكبر.", "الأكبر لا تتسع لها الصفحة.", "انظر إلى الحافة."], "الدائرة الأكبر كانت تخرج من الحافة."), T("Truly biggest", "Touch the biggest circle.", ["The visible circles aren't the biggest.", "The biggest doesn't fit on the page.", "Look at the edge."], "The biggest circle ran off the edge.")
+
+
+def doubt_hill_flag(rng):
+    decoys = [(0.25, 0.6), (0.5, 0.45), (0.78, 0.65)]
+    img, d = canvas((200, 225, 245))
+    d.polygon([(0, 1000), (150, 560), (330, 1000)], fill=(110, 160, 100))
+    d.polygon([(250, 1000), (400, 470), (550, 1000)], fill=(95, 145, 90))
+    d.polygon([(480, 1000), (620, 600), (800, 1000)], fill=(110, 160, 100))
+    d.polygon([(0, 1000), (0, 120), (110, 160), (170, 1000)], fill=(110, 160, 100)) if False else None
+    d.line([90, 120, 90, 200], fill=(70, 70, 70), width=5)
+    d.polygon([(90, 120), (140, 140), (90, 160)], fill=(220, 50, 50))
+    return img, doubt_spec(decoys, (0.11, 0.16), 0.1, 0.07), "medium", T("أعلى نقطة", "اضغط على أعلى نقطة في الصورة.", ["الجبال الثلاثة ليست الأعلى.", "ما يرتفع فوقها صغير.", "ابحث عن راية."], "أعلى نقطة كانت راية فوق كل شيء."), T("The highest point", "Touch the highest point in the picture.", ["The three hills aren't the highest.", "What rises above them is small.", "Look for a flag."], "The highest point was a flag above everything.")
+
+
+def doubt_negative(rng):
+    decoys = [(0.25, 0.3), (0.75, 0.3), (0.5, 0.58)]
+    nums = iter(["5", "3", "8"])
+    ans = rng.choice([(0.12, 0.9), (0.88, 0.9)])
+    img = doubt_scene((250, 245, 232), decoys, ans,
+                      lambda d, x, y: d.text((x, y), "-1", fill=(40, 90, 160), anchor="mm", font=ImageFont.load_default(size=50)),
+                      lambda d, x, y: d.text((x, y), next(nums), fill=(120, 60, 50), anchor="mm", font=ImageFont.load_default(size=170)))
+    return img, doubt_spec(decoys, ans, 0.1), "hard", T("الأصغر", "اضغط على أصغر رقم.", ["الأرقام الكبيرة موجبة.", "هل يوجد ما هو أقل من الصفر؟", "ابحث عن علامة ناقص."], "الأصغر كان الرقم السالب الصغير."), T("The smallest", "Touch the smallest number.", ["The big numbers are positive.", "Is anything below zero?", "Look for a minus sign."], "The smallest was the small negative number.")
+
+
+def doubt_window(rng):
+    decoys = [(0.22, 0.65), (0.5, 0.7), (0.78, 0.65)]
+    img, d = canvas((28, 30, 44))
+    for x, y in decoys:
+        d.line([x * W, y * H - 160, x * W, y * H - 40], fill=(120, 120, 130), width=6)
+        d.polygon([(x * W - 60, y * H - 40), (x * W + 60, y * H - 40), (x * W + 35, y * H - 100), (x * W - 35, y * H - 100)], fill=(70, 70, 85))
+        d.rectangle([x * W - 8, y * H - 40, x * W + 8, y * H + 60], fill=(70, 70, 85))
+    wx, wy = 0.82, 0.14
+    d.rectangle([wx * W - 80, wy * H - 90, wx * W + 80, wy * H + 90], fill=(255, 235, 150), outline=(90, 70, 50), width=8)
+    d.rectangle([wx * W - 80, wy * H - 90, wx * W - 25, wy * H + 90], fill=(120, 40, 60))
+    return img, doubt_spec(decoys, (wx, wy), 0.11, 0.1), "medium", T("الغرفة المظلمة", "أضئ الغرفة.", ["المصابيح لا تستجيب.", "هل يوجد نور من مصدر آخر؟", "ابحث عن ستارة."], "النافذة كانت وراء الستارة، فالضوء من خارج الغرفة."), T("The dark room", "Light up the room.", ["The lamps don't respond.", "Is there light from another source?", "Look for a curtain."], "The window was behind the curtain: the light came from outside.")
+
+
+IDEAS_BATCH2 = [flower_petals, drag_stars, open_door, doubt_key, six_nine, drag_clock, shadow_side, doubt_big_circle,
+                broken_line, drag_pie, hidden_ring, doubt_hill_flag, stripe_flip, drag_binary, tiny_star, doubt_negative,
+                cracked_tile, doubt_window, tilted_square]
+POOL_TOUCH_NEXT = [dot_count]
+BATCHES = {"1": (11, IDEAS), "2": (31, IDEAS_BATCH2)}
+
+
+def build(root, start, ideas):
     root = Path(root)
     out = []
-    for k, idea in enumerate(IDEAS):
+    for k, idea in enumerate(ideas):
         n = start + k
         rng = random.Random(n * 7919)
         img, spec, diff, ar, en = idea(rng)
@@ -419,4 +554,6 @@ def build(root, start):
 
 
 if __name__ == "__main__":
-    print("generated", build(sys.argv[1], int(sys.argv[2])))
+    # python3 factory.py app/src/main/assets 2   ← رقم الدفعة؛ كل دفعة تبدأ من رقمها الثابت في BATCHES
+    start, ideas = BATCHES[sys.argv[2]]
+    print("generated", build(sys.argv[1], start, ideas))
