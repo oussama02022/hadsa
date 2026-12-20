@@ -29,4 +29,16 @@
     <string name="vibration_label">الاهتزاز</string>
     <string name="vibration_hint">يشتد الاهتزاز كلما اقتربت.</string>
     <string name="vibration_test">جرّب الاهتزاز</string>
+    <string name="tuning_title">معايرة الاهتزاز (debug)</string>
+    <string name="tuning_amplitude_control">التحكم بالشدة: %1$s</string>
+    <string name="tuning_yes">نعم</string>
+    <string name="tuning_no">لا</string>
+    <string name="tuning_far">بعيد</string>
+    <string name="tuning_near">أقرب</string>
+    <string name="tuning_close">قريب جداً</string>
+    <string name="tuning_duration">المدة: %1$d م.ث</string>
+    <string name="tuning_amplitude">الشدة: %1$d</string>
+    <string name="tuning_try">جرّب</string>
+    <string name="tuning_copy">انسخ القيم</string>
+    <string name="tuning_reset">استعد الافتراضي</string>
 </resources>

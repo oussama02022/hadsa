@@ -1,7 +1,7 @@
 package app.hadsa.domain
 
 /** شاشات التطبيق الرئيسية. */
-enum class Screen { PICKER, HOME, MAP, PLAY, SETTINGS }
+enum class Screen { PICKER, HOME, MAP, PLAY, SETTINGS, TUNING }
 
 /**
  * الشاشة التي يعود إليها زر الرجوع من [from]، أو null إن كان الرجوع يعني الخروج من التطبيق.
@@ -14,6 +14,7 @@ fun backTarget(from: Screen, languageChosen: Boolean): Screen? = when (from) {
     Screen.MAP -> Screen.HOME
     Screen.HOME -> null
     Screen.SETTINGS -> Screen.HOME
+    Screen.TUNING -> Screen.HOME
     Screen.PICKER -> if (languageChosen) Screen.HOME else null
 }
 
@@ -30,3 +31,7 @@ fun Screen.needsLevels(): Boolean = this == Screen.MAP || this == Screen.PLAY
 fun resolveStartIndex(requested: Int, levelIds: List<String>, progress: Progress): Int =
     if (requested >= 0) requested.coerceIn(0, maxOf(levelIds.lastIndex, 0))
     else LevelProgress.firstOpenIndex(levelIds, progress) ?: 0
+
+/** شاشة المعايرة للـ debug فقط؛ لو استُعيدت في بناء release (بعد تبديل البناء مثلاً) نعود للرئيسية. */
+fun sanitizeRestored(screen: Screen, debugBuild: Boolean): Screen =
+    if (screen == Screen.TUNING && !debugBuild) Screen.HOME else screen
