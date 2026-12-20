@@ -5,6 +5,7 @@ import app.hadsa.domain.Level
 import app.hadsa.domain.LevelParser
 import app.hadsa.domain.LevelType
 import app.hadsa.domain.TouchLogic
+import app.hadsa.domain.buildLoadReport
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -22,6 +23,16 @@ class LevelContentTest {
     private fun overlap(a: Circle, b: Circle, aspect: Double) =
         TouchLogic.distance(a.x, a.y, b.x, b.y, aspect) < a.radius + b.radius
 
+    /** T-117: لا مرحلة تسقط بصمت. حذف حقل مطلوب من أي ملف يُفشل هذا الاختبار بدل أن يختفي. */
+    @Test fun everyJsonFileLoadsInBothLanguagesWithNoProblems() {
+        val texts = files.associate { it.name to it.readText(Charsets.UTF_8) }
+        for (tag in listOf("ar", "en")) {
+            val report = buildLoadReport(texts, tag)
+            assertTrue("$tag: ${report.problems}", report.problems.isEmpty())
+            assertEquals("$tag: عدد المراحل المحمّلة يساوي عدد الملفات", files.size, report.levels.size)
+        }
+    }
+
     @Test fun packHasTenLevelsWithConsecutiveOrderAndUniqueIds() {
         val levels = load("en")
         assertEquals(10, levels.size)
@@ -35,6 +46,21 @@ class LevelContentTest {
                 assertTrue("${it.id}/$tag", it.text.title.isNotBlank() && it.text.instruction.isNotBlank() && it.text.aha.isNotBlank())
                 assertTrue("${it.id}/$tag hints", it.text.hints.isNotEmpty())
             }
+        }
+    }
+
+    @Test fun textsFollowTheVoiceRulesOfT108() {
+        val ar = load("ar").associateBy { it.id }
+        val en = load("en").associateBy { it.id }
+        assertEquals(ar.keys, en.keys)
+        for (id in ar.keys) {
+            for ((tag, level) in listOf("ar" to ar.getValue(id), "en" to en.getValue(id))) {
+                assertEquals("$id/$tag: ثلاثة تلميحات متدرجة", 3, level.text.hints.size)
+                assertTrue("$id/$tag: التعليمة أطول من 90 حرفاً", level.text.instruction.length <= 90)
+                assertTrue("$id/$tag: جملة آه أطول من 100 حرف", level.text.aha.length <= 100)
+                assertEquals("$id/$tag: تلميحات مكررة", level.text.hints.size, level.text.hints.toSet().size)
+            }
+            assertEquals("$id: عدد التلميحات بين اللغتين", ar.getValue(id).text.hints.size, en.getValue(id).text.hints.size)
         }
     }
 

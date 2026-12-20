@@ -13,7 +13,9 @@
       "title": "مفاتيح الجار",
       "instruction": "ضع كل مفتاح على الباب الذي يطابق رقمه.",
       "hints": [
-        "انظر إلى الرقم المكتوب على كل مفتاح."
+        "تأمّل المفاتيح بعناية.",
+        "انظر إلى الرقم المكتوب على كل مفتاح.",
+        "طابق الرقم على الميدالية برقم الباب."
       ],
       "aha": "الرقم على الميدالية هو الدليل."
     },
@@ -21,7 +23,9 @@
       "title": "The neighbor's keys",
       "instruction": "Put each key on the door that matches its number.",
       "hints": [
-        "Look at the number written on each key."
+        "Look at the keys carefully.",
+        "Look at the number written on each key.",
+        "Match the number on the tag with the number on the door."
       ],
       "aha": "The number on the tag was the clue."
     }
@@ -59,5 +63,5 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1
+  "contentVersion": 2
 }

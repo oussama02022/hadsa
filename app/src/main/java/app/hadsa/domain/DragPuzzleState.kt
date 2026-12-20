@@ -38,7 +38,8 @@ fun DragPuzzleState.startDrag(level: Level, x: Double, y: Double): DragPuzzleSta
         .filter { it.second <= DRAG_PICK_RADIUS }
         .minByOrNull { it.second }
         ?: return this
-    return copy(dragging = pick.first)
+    // T-122: بداية سحب جديد تمسح أي رد قرب قديم (بما فيه «أحسنت» من الوضع السابق).
+    return copy(dragging = pick.first, proximity = null)
 }
 
 fun DragPuzzleState.moveTo(level: Level, x: Double, y: Double): DragPuzzleState {
@@ -69,9 +70,11 @@ fun DragPuzzleState.drop(level: Level): DragPuzzleState {
         )
     } else {
         val start = spec.items.first { it.id == id }
+        // T-122: الإفلات الخاطئ يعيد العنصر دون ترك نص قرب عالق («قريب جداً!») ولا عقوبة.
         copy(
             positions = positions + (id to (start.startX to start.startY)),
             dragging = null,
+            proximity = null,
         )
     }
 }
