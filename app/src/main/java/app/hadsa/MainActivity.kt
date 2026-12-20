@@ -3,14 +3,17 @@ package app.hadsa
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -45,6 +48,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var progressRepository: ProgressRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
+        // والمحتوى يُزاح لتفادي تداخله مع الأشرطة والقصّات.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
@@ -52,6 +58,7 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             MaterialTheme {
+                // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
                 Surface(modifier = Modifier.fillMaxSize()) {
                     var screen by remember {
                         mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
@@ -67,46 +74,48 @@ class MainActivity : AppCompatActivity() {
                         backDestination?.let { screen = it }
                     }
 
-                    when (screen) {
-                        Screen.PICKER -> LanguagePickerScreen(
-                            onChoose = { language ->
-                                languageStore.choose(language)
-                                screen = Screen.HOME
-                            },
-                        )
-                        Screen.HOME -> HomeScreen(
-                            coins = progress?.coins,
-                            onPlay = {
-                                val current = progress ?: return@HomeScreen
-                                val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                levels = levelRepository.loadLevels("pack01", language)
-                                startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
-                                screen = Screen.PLAY
-                            },
-                            onLevels = {
-                                val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                levels = levelRepository.loadLevels("pack01", language)
-                                screen = Screen.MAP
-                            },
-                            onChangeLanguage = { screen = Screen.PICKER },
-                        )
-                        Screen.MAP -> LevelMapScreen(
-                            levels = levels,
-                            progress = progress ?: Progress(),
-                            onOpen = { index ->
-                                startIndex = index
-                                screen = Screen.PLAY
-                            },
-                            onBack = { screen = Screen.HOME },
-                        )
-                        Screen.PLAY -> PlayScreen(
-                            levels = levels,
-                            startIndex = startIndex,
-                            onLevelSolved = { level ->
-                                scope.launch { progressRepository.complete(level.id, level.coins) }
-                            },
-                            onExit = { screen = Screen.HOME },
-                        )
+                    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                        when (screen) {
+                            Screen.PICKER -> LanguagePickerScreen(
+                                onChoose = { language ->
+                                    languageStore.choose(language)
+                                    screen = Screen.HOME
+                                },
+                            )
+                            Screen.HOME -> HomeScreen(
+                                coins = progress?.coins,
+                                onPlay = {
+                                    val current = progress ?: return@HomeScreen
+                                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                                    levels = levelRepository.loadLevels("pack01", language)
+                                    startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
+                                    screen = Screen.PLAY
+                                },
+                                onLevels = {
+                                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                                    levels = levelRepository.loadLevels("pack01", language)
+                                    screen = Screen.MAP
+                                },
+                                onChangeLanguage = { screen = Screen.PICKER },
+                            )
+                            Screen.MAP -> LevelMapScreen(
+                                levels = levels,
+                                progress = progress ?: Progress(),
+                                onOpen = { index ->
+                                    startIndex = index
+                                    screen = Screen.PLAY
+                                },
+                                onBack = { screen = Screen.HOME },
+                            )
+                            Screen.PLAY -> PlayScreen(
+                                levels = levels,
+                                startIndex = startIndex,
+                                onLevelSolved = { level ->
+                                    scope.launch { progressRepository.complete(level.id, level.coins) }
+                                },
+                                onExit = { screen = Screen.HOME },
+                            )
+                        }
                     }
                 }
             }
