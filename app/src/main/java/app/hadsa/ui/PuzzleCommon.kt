@@ -1,6 +1,7 @@
 package app.hadsa.ui
 
 import android.graphics.BitmapFactory
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -15,16 +16,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
@@ -68,9 +73,19 @@ fun PuzzleScaffold(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(level.text.title, style = MaterialTheme.typography.headlineSmall)
+        Text(
+            level.text.title,
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.primary,
+            textAlign = TextAlign.Center,
+        )
         Spacer(Modifier.height(4.dp))
-        Text(level.text.instruction, style = MaterialTheme.typography.bodyLarge)
+        Text(
+            level.text.instruction,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
         Spacer(Modifier.height(12.dp))
 
         BoxWithConstraints(
@@ -78,21 +93,53 @@ fun PuzzleScaffold(
             contentAlignment = Alignment.Center,
         ) {
             val fit = fitBoard(maxWidth.value, maxHeight.value, level.aspect)
-            board(Modifier.size(fit.width.dp, fit.height.dp))
+            // الإطار المستدير والظل على الجذر نفسه فيبقى اللمس على المستطيل المرسوم (T-118).
+            val frame = MaterialTheme.shapes.medium
+            val frameColor = proximity?.let { glowColor(it).copy(alpha = 0.8f) } ?: MaterialTheme.colorScheme.outline
+            board(
+                Modifier
+                    .size(fit.width.dp, fit.height.dp)
+                    .shadow(10.dp, frame)
+                    .clip(frame)
+                    .border(2.dp, frameColor, frame),
+            )
             if (solved) SolveBurst(Modifier.size(fit.width.dp, fit.height.dp))
         }
 
         Spacer(Modifier.height(12.dp))
         val feedback = message ?: proximity?.let { stringResource(feedbackText(it)) }
-        if (feedback != null) Text(feedback, style = MaterialTheme.typography.titleMedium)
+        if (feedback != null) {
+            val tint = proximity?.let { glowColor(it) } ?: MaterialTheme.colorScheme.primary
+            Surface(shape = MaterialTheme.shapes.large, color = tint.copy(alpha = 0.22f), contentColor = MaterialTheme.colorScheme.onSurface) {
+                Text(
+                    feedback,
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                )
+            }
+        }
 
         level.text.hints.take(hintsShown).forEach {
-            Text("💡 $it", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+            Text(
+                "💡 $it",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
 
         Spacer(Modifier.height(16.dp))
         if (solved) {
-            Text(level.text.aha, style = MaterialTheme.typography.titleMedium)
+            Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
+                Text(
+                    level.text.aha,
+                    style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
             Spacer(Modifier.height(16.dp))
             Button(onClick = if (isLast) onExit else onNext, modifier = Modifier.fillMaxWidth().height(56.dp)) {
                 Text(stringResource(if (isLast) R.string.all_done_back else R.string.next_level))
