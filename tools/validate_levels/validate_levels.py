@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""فاحص ملفات المراحل (LEVEL_SCHEMA v1). بلا اعتماديات خارجية.
+"""فاحص ملفات المراحل (LEVEL_SCHEMA v1، الفاحص v1.1). بلا اعتماديات خارجية.
 
 الاستخدام:  python3 tools/validate_levels/validate_levels.py [مجلد_assets]
 يرجع 0 إذا كل شيء سليم، و1 إذا وُجدت أخطاء.
@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import json
+import re
+import struct
 import sys
 from pathlib import Path
 
@@ -14,6 +16,15 @@ TYPES = {"touch", "drag", "doubt"}
 DIFFICULTIES = {"easy", "medium", "hard"}
 LANGS = ("ar", "en")
 TEXT_FIELDS = ("title", "instruction", "aha")
+# --- حدود الفاحص v1.1 (T-114) ---
+MIN_TARGET_RADIUS = 0.055          # أصغر نصف قطر هدف مقبول (نسبة من عرض الصورة)
+MAX_IMAGE_BYTES = 150 * 1024
+IMAGE_EXTENSIONS = {".webp", ".png", ".jpg", ".jpeg"}
+ASPECT_TOLERANCE = 0.01            # 1%
+MAX_LEN = {"instruction": 90, "hint": 120, "aha": 100}
+LENGTH_RATIO_WARN = 2.5
+ID_RE = re.compile(r"^p\d{2}_l\d{3}$")
+PACK_RE = re.compile(r"^p\d{2}$")
 COMMON_REQUIRED = (
     "schemaVersion", "id", "packId", "order", "type", "difficulty", "asset",
     "imageAspectRatio", "languageDependent", "text", "reward", "contentVersion",
@@ -37,7 +48,163 @@ def _check_circle(obj, where, errs, require_radius=True):
             errs.append(f"{where}.radius: يجب أن يكون رقماً موجباً بين 0 و1")
 
 
-def validate_level(data: dict, assets_root: Path) -> list[str]:
+def _distance(ax, ay, bx, by, aspect) -> float:
+    """نفس مقياس TouchLogic.distance في التطبيق: المسافة بوحدة عرض الصورة."""
+    return (((ax - bx) ** 2) + (((ay - by) / aspect) ** 2)) ** 0.5
+
+
+def _circle_ok(c) -> bool:
+    return (isinstance(c, dict) and _in01(c.get("x")) and _in01(c.get("y"))
+            and _in01(c.get("radius")) and c["radius"] > 0)
+
+
+def _check_inside_image(c, where, aspect, errs):
+    """الدائرة كلها داخل الصورة: x±r ضمن [0,1] وy±r·aspect ضمن [0,1]."""
+    if not _circle_ok(c):
+        return
+    r = c["radius"]
+    if c["x"] - r < 0 or c["x"] + r > 1:
+        errs.append(f"{where}: الدائرة تخرج من الصورة أفقياً (x±radius خارج 0..1)")
+    ry = r * aspect
+    if c["y"] - ry < 0 or c["y"] + ry > 1:
+        errs.append(f"{where}: الدائرة تخرج من الصورة عمودياً (y±radius·aspect خارج 0..1)")
+
+
+def _check_target_size(c, where, errs):
+    if _circle_ok(c) and c["radius"] < MIN_TARGET_RADIUS:
+        errs.append(f"{where}.radius: {c['radius']} أصغر من الحد الأدنى {MIN_TARGET_RADIUS}")
+
+
+def read_image_size(path: Path):
+    """يقرأ (عرض، ارتفاع) من رأس PNG/WebP/JPEG بلا مكتبات. يرجع None إن لم يُتعرَّف على الصيغة."""
+    try:
+        head = path.read_bytes()
+    except OSError:
+        return None
+    if head[:8] == b"\x89PNG\r\n\x1a\n" and len(head) >= 24:
+        return struct.unpack(">II", head[16:24])
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP" and len(head) >= 30:
+        kind = head[12:16]
+        if kind == b"VP8 ":
+            return struct.unpack("<HH", head[26:30])[0] & 0x3FFF, struct.unpack("<HH", head[26:30])[1] & 0x3FFF
+        if kind == b"VP8L":
+            bits = struct.unpack("<I", head[21:25])[0]
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if kind == b"VP8X":
+            w = int.from_bytes(head[24:27], "little") + 1
+            h = int.from_bytes(head[27:30], "little") + 1
+            return w, h
+        return None
+    if head[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(head):
+            if head[i] != 0xFF:
+                i += 1
+                continue
+            marker = head[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                h, w = struct.unpack(">HH", head[i + 5:i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", head[i + 2:i + 4])[0]
+    return None
+
+
+def _check_image_file(data, assets_root: Path, errs):
+    asset = data.get("asset")
+    if not isinstance(asset, str) or not asset.strip():
+        return
+    f = assets_root / asset
+    if not f.is_file():
+        return
+    if f.suffix.lower() not in IMAGE_EXTENSIONS:
+        errs.append(f"asset: صيغة الصورة {f.suffix!r} غير مدعومة (webp/png/jpg فقط)")
+        return
+    size = f.stat().st_size
+    if size > MAX_IMAGE_BYTES:
+        errs.append(f"asset: حجم الصورة {size // 1024}KB يتجاوز {MAX_IMAGE_BYTES // 1024}KB")
+    dims = read_image_size(f)
+    if dims is None:
+        errs.append(f"asset: تعذّر قراءة أبعاد الصورة (رأس الملف غير معروف أو تالف): {asset}")
+        return
+    declared = data.get("imageAspectRatio")
+    if isinstance(declared, (int, float)) and not isinstance(declared, bool) and declared > 0 and dims[1] > 0:
+        actual = dims[0] / dims[1]
+        if abs(actual - declared) / declared > ASPECT_TOLERANCE:
+            errs.append(
+                f"imageAspectRatio: المعلن {declared} لا يطابق الأبعاد الفعلية "
+                f"{dims[0]}×{dims[1]} (= {actual:.4f}) بتسامح 1%"
+            )
+
+
+def _check_ids(data, filename, errs):
+    lid, pack = data.get("id"), data.get("packId")
+    if isinstance(pack, str) and not PACK_RE.match(pack):
+        errs.append(f"packId: {pack!r} لا يطابق النمط p## (مثل p01)")
+    if isinstance(lid, str):
+        if not ID_RE.match(lid):
+            errs.append(f"id: {lid!r} لا يطابق النمط p##_l### (مثل p01_l001)")
+        elif isinstance(pack, str) and not lid.startswith(pack + "_"):
+            errs.append(f"id: {lid!r} لا يبدأ بـ packId ({pack!r})")
+        elif filename is not None and Path(filename).stem != lid.split("_", 1)[1]:
+            errs.append(f"id: {lid!r} لا يطابق اسم الملف {Path(filename).name!r} (المتوقع {lid.split('_', 1)[1]}.json)")
+
+
+def _check_text_lengths(text, errs):
+    for lang in LANGS:
+        t = text.get(lang)
+        if not isinstance(t, dict):
+            continue
+        if isinstance(t.get("instruction"), str) and len(t["instruction"]) > MAX_LEN["instruction"]:
+            errs.append(f"text.{lang}.instruction: {len(t['instruction'])} حرفاً (الحد {MAX_LEN['instruction']})")
+        if isinstance(t.get("aha"), str) and len(t["aha"]) > MAX_LEN["aha"]:
+            errs.append(f"text.{lang}.aha: {len(t['aha'])} حرفاً (الحد {MAX_LEN['aha']})")
+        for i, h in enumerate(t.get("hints") or []):
+            if isinstance(h, str) and len(h) > MAX_LEN["hint"]:
+                errs.append(f"text.{lang}.hints[{i}]: {len(h)} حرفاً (الحد {MAX_LEN['hint']})")
+
+
+def _words(s: str) -> set[str]:
+    out = set()
+    for w in re.findall(r"[\w\u0600-\u06FF]+", s.lower()):
+        if w.startswith("ال") and len(w) > 4:
+            w = w[2:]
+        if len(w) >= 3:
+            out.add(w)
+    return out
+
+
+def level_warnings(data: dict) -> list[str]:
+    """تحذيرات لا تُفشل الفحص: التلميح الأول يكشف الحل، وتباعد طول النصين."""
+    warns: list[str] = []
+    text = data.get("text") if isinstance(data, dict) else None
+    if not isinstance(text, dict):
+        return warns
+    for lang in LANGS:
+        t = text.get(lang)
+        if not isinstance(t, dict):
+            continue
+        hints, aha = t.get("hints"), t.get("aha")
+        if isinstance(hints, list) and hints and isinstance(hints[0], str) and isinstance(aha, str):
+            solution = _words(aha)
+            if solution and solution <= _words(hints[0]):
+                warns.append(f"text.{lang}.hints[0]: يبدو أنه يكشف الحل (كل كلمات جملة «آه» موجودة فيه)")
+    a, e = text.get("ar"), text.get("en")
+    if isinstance(a, dict) and isinstance(e, dict):
+        pairs = [(k, a.get(k), e.get(k)) for k in ("title", "instruction", "aha")]
+        for i, (ha, he) in enumerate(zip(a.get("hints") or [], e.get("hints") or [])):
+            pairs.append((f"hints[{i}]", ha, he))
+        for name, x, y in pairs:
+            if isinstance(x, str) and isinstance(y, str) and x.strip() and y.strip():
+                longer, shorter = max(len(x), len(y)), min(len(x), len(y))
+                if longer >= 20 and longer / shorter > LENGTH_RATIO_WARN:
+                    warns.append(f"text.{name}: طول النصين ar/en متباعد ({len(x)} مقابل {len(y)})")
+    return warns
+
+
+def validate_level(data: dict, assets_root: Path, filename: str | None = None) -> list[str]:
     errs: list[str] = []
     if not isinstance(data, dict):
         return ["الملف ليس كائن JSON"]
@@ -70,11 +237,15 @@ def validate_level(data: dict, assets_root: Path) -> list[str]:
     if not isinstance(data["contentVersion"], int) or data["contentVersion"] < 1:
         errs.append("contentVersion: عدد صحيح >= 1")
 
+    _check_ids(data, filename, errs)
+
     asset = data["asset"]
     if not isinstance(asset, str) or not asset.strip():
         errs.append("asset: نص فارغ")
     elif not (assets_root / asset).is_file():
         errs.append(f"الصورة غير موجودة: {asset}")
+    else:
+        _check_image_file(data, assets_root, errs)
 
     text = data["text"]
     if not isinstance(text, dict):
@@ -96,6 +267,9 @@ def validate_level(data: dict, assets_root: Path) -> list[str]:
         if isinstance(a, dict) and isinstance(e, dict):
             if len(a.get("hints") or []) != len(e.get("hints") or []):
                 errs.append("عدد التلميحات يجب أن يتساوى بين ar وen")
+        _check_text_lengths(text, errs)
+
+    aspect = ar if isinstance(ar, (int, float)) and not isinstance(ar, bool) and ar > 0 else None
 
     t = data["type"]
     if t in TYPES and t not in data:
@@ -112,6 +286,9 @@ def validate_level(data: dict, assets_root: Path) -> list[str]:
         elif isinstance(tg, dict) and _in01(tg.get("radius")):
             if not (w["near"] > w["close"] >= tg["radius"]):
                 errs.append("يجب أن يكون near > close >= target.radius")
+        _check_target_size(tg, "touch.target", errs)
+        if aspect:
+            _check_inside_image(tg, "touch.target", aspect, errs)
 
     elif t == "drag":
         b = data["drag"]
@@ -143,6 +320,17 @@ def validate_level(data: dict, assets_root: Path) -> list[str]:
         for iid in item_ids:
             if iid not in accepts:
                 errs.append(f"العنصر {iid!r} ليس له خانة")
+        for i, sl in enumerate(slots):
+            _check_target_size(sl, f"drag.slots[{i}]", errs)
+            if aspect:
+                _check_inside_image(sl, f"drag.slots[{i}]", aspect, errs)
+        if aspect:
+            for i in range(len(slots)):
+                for j in range(i + 1, len(slots)):
+                    a_, b_ = slots[i], slots[j]
+                    if _circle_ok(a_) and _circle_ok(b_) and _distance(
+                            a_["x"], a_["y"], b_["x"], b_["y"], aspect) < a_["radius"] + b_["radius"]:
+                        errs.append(f"drag.slots[{i}] وdrag.slots[{j}] متداخلتان")
 
     elif t == "doubt":
         b = data["doubt"]
@@ -155,6 +343,15 @@ def validate_level(data: dict, assets_root: Path) -> list[str]:
                 _check_circle(d, f"doubt.decoys[{i}]", errs)
                 if not isinstance(d.get("nudge"), str) or not d["nudge"].strip():
                     errs.append(f"doubt.decoys[{i}].nudge: فارغ")
+        ans = b.get("answer") if isinstance(b, dict) else None
+        _check_target_size(ans, "doubt.answer", errs)
+        if aspect:
+            _check_inside_image(ans, "doubt.answer", aspect, errs)
+            for i, d in enumerate(decoys if isinstance(decoys, list) else []):
+                _check_inside_image(d, f"doubt.decoys[{i}]", aspect, errs)
+                if _circle_ok(ans) and _circle_ok(d) and _distance(
+                        ans["x"], ans["y"], d["x"], d["y"], aspect) < ans["radius"] + d["radius"]:
+                    errs.append(f"doubt.decoys[{i}] يتداخل مع doubt.answer")
 
     return errs
 
@@ -174,7 +371,7 @@ def validate_assets(assets_root: Path) -> dict[str, list[str]]:
         except (json.JSONDecodeError, UnicodeDecodeError) as ex:
             report[rel] = [f"JSON غير صالح: {ex}"]
             continue
-        errs = validate_level(data, assets_root)
+        errs = validate_level(data, assets_root, filename=f.name)
         if isinstance(data, dict):
             lid = data.get("id")
             if isinstance(lid, str):
@@ -187,7 +384,44 @@ def validate_assets(assets_root: Path) -> dict[str, list[str]]:
                     errs.append(f"الترتيب مكرر داخل الحزمة مع {seen_orders[key]}")
                 seen_orders.setdefault(key, rel)
         report[rel] = errs
+    _check_sequential_orders(files, assets_root, report)
     return report
+
+
+def _check_sequential_orders(files, assets_root: Path, report: dict[str, list[str]]) -> None:
+    """order متسلسل بلا فجوات داخل كل حزمة (1..n)."""
+    by_pack: dict[str, list[tuple[int, str]]] = {}
+    for f in files:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        if isinstance(d, dict) and isinstance(d.get("packId"), str) and isinstance(d.get("order"), int) \
+                and not isinstance(d["order"], bool):
+            by_pack.setdefault(d["packId"], []).append((d["order"], str(f.relative_to(assets_root))))
+    for pack, items in by_pack.items():
+        orders = sorted(o for o, _ in items)
+        expected = list(range(1, len(orders) + 1))
+        if len(set(orders)) == len(orders) and orders != expected:
+            missing = sorted(set(range(1, max(orders) + 1)) - set(orders))
+            first = sorted(items)[0][1]
+            report.setdefault(first, []).append(
+                f"order في الحزمة {pack!r} غير متسلسل (يجب أن يكون 1..{len(orders)}؛ الفجوات: {missing})"
+            )
+
+
+def collect_warnings(assets_root: Path) -> dict[str, list[str]]:
+    """تحذيرات (لا تُفشل الفحص) لكل ملف مرحلة."""
+    out: dict[str, list[str]] = {}
+    for f in sorted((assets_root / "levels").rglob("*.json")):
+        try:
+            data = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            continue
+        w = level_warnings(data)
+        if w:
+            out[str(f.relative_to(assets_root))] = w
+    return out
 
 
 def main(argv: list[str]) -> int:
@@ -202,7 +436,12 @@ def main(argv: list[str]) -> int:
                 print(f"   - {e}")
         else:
             print(f"PASS {rel}")
-    print(f"\n{len(report) - bad} سليم، {bad} فيه أخطاء")
+    warns = collect_warnings(root)
+    for rel, ws in warns.items():
+        print(f"WARN {rel}")
+        for w in ws:
+            print(f"   - {w}")
+    print(f"\n{len(report) - bad} سليم، {bad} فيه أخطاء، {sum(len(w) for w in warns.values())} تحذير")
     return 1 if bad else 0
 
 

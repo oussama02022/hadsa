@@ -121,3 +121,205 @@ def test_invalid_json(tmp_path):
 def test_no_levels(tmp_path):
     (tmp_path / "levels").mkdir()
     assert v.validate_assets(tmp_path)["(levels)"]
+
+
+# ---------------------------------------------------------------- الفاحص v1.1 (T-114)
+
+import struct  # noqa: E402
+
+
+def copy_assets(tmp_path):
+    root = tmp_path / "assets"
+    shutil.copytree(ASSETS, root)
+    return root
+
+
+# 1. الدائرة داخل الصورة
+def test_circle_outside_image_horizontally():
+    d = load(1); d["touch"]["target"].update(x=0.97, radius=0.07)
+    assert any("تخرج من الصورة أفقياً" in e for e in errs(d))
+
+
+def test_circle_outside_image_vertically_uses_aspect():
+    d = load(4)  # imageAspectRatio 0.8: الارتفاع الفعلي للنصف قطر = r * 0.8
+    d["touch"]["target"].update(y=0.04, radius=0.06)  # 0.04 - 0.048 < 0
+    assert any("تخرج من الصورة عمودياً" in e for e in errs(d))
+
+
+def test_circle_touching_edges_is_allowed():
+    d = load(1); d["touch"]["target"].update(x=0.93, radius=0.07)  # x + r = 1.0
+    assert not any("تخرج" in e for e in errs(d))
+
+
+def test_doubt_decoy_outside_image():
+    d = load(3); d["doubt"]["decoys"][0].update(x=0.99)
+    assert any("doubt.decoys[0]" in e and "تخرج" in e for e in errs(d))
+
+
+# 2. الحد الأدنى لنصف قطر الهدف
+def test_target_radius_too_small():
+    d = load(1); d["touch"]["target"]["radius"] = 0.05
+    assert any("touch.target.radius" in e and "الحد الأدنى" in e for e in errs(d))
+
+
+def test_target_radius_at_minimum_is_ok():
+    d = load(1); d["touch"]["target"]["radius"] = v.MIN_TARGET_RADIUS
+    assert not any("الحد الأدنى" in e for e in errs(d))
+
+
+def test_drag_slot_radius_too_small():
+    d = load(2); d["drag"]["slots"][0]["radius"] = 0.04
+    assert any("drag.slots[0].radius" in e for e in errs(d))
+
+
+def test_doubt_answer_radius_too_small():
+    d = load(3); d["doubt"]["answer"]["radius"] = 0.03
+    assert any("doubt.answer.radius" in e for e in errs(d))
+
+
+# 3. التداخل
+def test_doubt_decoy_overlaps_answer():
+    d = load(3)
+    d["doubt"]["decoys"][0].update(x=d["doubt"]["answer"]["x"], y=d["doubt"]["answer"]["y"])
+    assert any("يتداخل مع doubt.answer" in e for e in errs(d))
+
+
+def test_drag_slots_overlap():
+    d = load(2)
+    s0 = d["drag"]["slots"][0]
+    d["drag"]["slots"][1].update(x=s0["x"], y=s0["y"])
+    assert any("متداخلتان" in e for e in errs(d))
+
+
+# 4. ملف الصورة
+def test_read_image_size_real_webp():
+    assert v.read_image_size(ASSETS / "images/pack01/l004.webp") == (800, 1000)
+    assert v.read_image_size(ASSETS / "images/pack01/l001.webp") == (1080, 1080)
+
+
+def test_read_image_size_png_and_jpeg(tmp_path):
+    png = tmp_path / "a.png"
+    png.write_bytes(b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", 640, 480) + b"\0" * 20)
+    assert v.read_image_size(png) == (640, 480)
+    jpg = tmp_path / "a.jpg"
+    jpg.write_bytes(b"\xff\xd8\xff\xc0" + struct.pack(">HBHH", 17, 8, 300, 400) + b"\0" * 20)
+    assert v.read_image_size(jpg) == (400, 300)
+    bad = tmp_path / "a.bin"
+    bad.write_bytes(b"not an image at all, just text")
+    assert v.read_image_size(bad) is None
+
+
+def test_aspect_ratio_mismatch(tmp_path):
+    d = load(1); d["imageAspectRatio"] = 1.5
+    assert any("لا يطابق الأبعاد الفعلية" in e for e in errs(d))
+
+
+def test_aspect_ratio_within_tolerance():
+    d = load(1); d["imageAspectRatio"] = 1.005
+    assert not any("imageAspectRatio" in e for e in errs(d))
+
+
+def test_image_too_large(tmp_path):
+    root = copy_assets(tmp_path)
+    img = root / "images/pack01/l001.webp"
+    img.write_bytes(img.read_bytes() + b"\0" * (v.MAX_IMAGE_BYTES + 1))
+    e = v.validate_level(load(1), root)
+    assert any("يتجاوز" in x and "KB" in x for x in e)
+
+
+def test_unsupported_image_format(tmp_path):
+    root = copy_assets(tmp_path)
+    shutil.copy(root / "images/pack01/l001.webp", root / "images/pack01/l001.gif")
+    d = load(1); d["asset"] = "images/pack01/l001.gif"
+    assert any("غير مدعومة" in e for e in v.validate_level(d, root))
+
+
+def test_unreadable_image_header(tmp_path):
+    root = copy_assets(tmp_path)
+    (root / "images/pack01/l001.webp").write_bytes(b"x" * 100)
+    assert any("تعذّر قراءة أبعاد" in e for e in v.validate_level(load(1), root))
+
+
+# 5. نمط المعرّف
+def test_bad_id_pattern():
+    d = load(1); d["id"] = "level-1"
+    assert any("id:" in e and "النمط" in e for e in errs(d))
+
+
+def test_bad_pack_pattern():
+    d = load(1); d["packId"] = "pack1"
+    assert any("packId" in e for e in errs(d))
+
+
+def test_id_must_start_with_pack_id():
+    d = load(1); d["packId"] = "p02"
+    assert any("لا يبدأ بـ packId" in e for e in errs(d))
+
+
+def test_id_must_match_filename():
+    d = load(1)
+    assert v.validate_level(d, ASSETS, filename="l001.json") == []
+    assert any("اسم الملف" in e for e in v.validate_level(d, ASSETS, filename="l002.json"))
+
+
+# 6. order متسلسل
+def test_order_gap_detected(tmp_path):
+    root = copy_assets(tmp_path)
+    (root / "levels/pack01/l005.json").unlink()
+    msgs = " ".join(" ".join(e) for e in v.validate_assets(root).values())
+    assert "غير متسلسل" in msgs and "5" in msgs
+
+
+def test_real_orders_are_sequential():
+    assert not any("غير متسلسل" in " ".join(e) for e in v.validate_assets(ASSETS).values())
+
+
+# 8. حدود الطول
+def test_instruction_too_long():
+    d = load(1); d["text"]["ar"]["instruction"] = "ا" * (v.MAX_LEN["instruction"] + 1)
+    assert any("text.ar.instruction" in e for e in errs(d))
+
+
+def test_hint_too_long():
+    d = load(1); d["text"]["en"]["hints"][0] = "a" * (v.MAX_LEN["hint"] + 1)
+    assert any("text.en.hints[0]" in e for e in errs(d))
+
+
+def test_aha_too_long():
+    d = load(1); d["text"]["en"]["aha"] = "a" * (v.MAX_LEN["aha"] + 1)
+    assert any("text.en.aha" in e for e in errs(d))
+
+
+def test_lengths_at_limit_are_ok():
+    d = load(1)
+    d["text"]["en"]["instruction"] = "a" * v.MAX_LEN["instruction"]
+    d["text"]["en"]["hints"][0] = "a" * v.MAX_LEN["hint"]
+    d["text"]["en"]["aha"] = "a" * v.MAX_LEN["aha"]
+    assert not any("حرفاً" in e for e in errs(d))
+
+
+# 7 و9. التحذيرات (لا تُفشل الفحص)
+def test_real_levels_have_no_warnings():
+    assert v.collect_warnings(ASSETS) == {}
+
+
+def test_first_hint_giving_away_solution_warns():
+    d = load(1)
+    d["text"]["en"]["hints"][0] = d["text"]["en"]["aha"]
+    w = v.level_warnings(d)
+    assert any("text.en.hints[0]" in x and "يكشف الحل" in x for x in w)
+    assert errs(d) == []  # تحذير لا خطأ
+
+
+def test_length_mismatch_between_languages_warns():
+    d = load(1)
+    d["text"]["ar"]["instruction"] = "ا" * 60
+    d["text"]["en"]["instruction"] = "a" * 10
+    assert any("text.instruction" in x and "متباعد" in x for x in v.level_warnings(d))
+
+
+def test_short_texts_do_not_trigger_length_warning():
+    d = load(1)
+    d["text"]["ar"]["title"] = "ا"
+    d["text"]["en"]["title"] = "a" * 15
+    assert not any("text.title" in x for x in v.level_warnings(d))
