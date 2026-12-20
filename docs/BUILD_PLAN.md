@@ -1,6 +1,6 @@
 # خطة البناء
 
-> الخطة الشاملة حتى الإطلاق وما بعده في [`MASTER_PLAN.md`](MASTER_PLAN.md). هذا الملف جدول التنفيذ الحي للخطوات الأولى الأصلية.
+> الخطة الشاملة حتى الإطلاق وما بعده في [`MASTER_PLAN.md`](MASTER_PLAN.md)، والمهام التفصيلية في [`BACKLOG.md`](BACKLOG.md)، وخريطة الوثائق في [`INDEX.md`](INDEX.md). هذا الملف جدول التنفيذ الحي للخطوات الأولى الأصلية.
 
 كل خطوة صغيرة وتُنفَّذ وتُجرَّب قبل التي بعدها. لا تُعتبر خطوة منجزة قبل نجاح البناء فعلياً.
 
@@ -16,18 +16,18 @@
 | 5 | لغز «اسحب» | `DragPuzzleState` + `DragPuzzleScreen` | 🔧 PR #9 وPR #10 مدموجان؛ لم يُجرَّب على هاتف |
 | 6 | لغز «اشكّ» | `DoubtPuzzleState` + `DoubtPuzzleScreen` | 🔧 PR #6 وPR #10 مدموجان؛ لم يُجرَّب على هاتف |
 | 7 | الرئيسية وخريطة المراحل | `LevelMap` + `LevelMapScreen` مع المراحل العشر | 🔧 PR #7 وPR #10 مدموجان؛ لم تُجرَّب على هاتف |
-| 8 | **تجربة على هاتف حقيقي** | **بوابة قرار G1** | ⬜ لم تبدأ — هي المرحلة الحالية، انظر `MASTER_PLAN.md` القسم 5 |
+| 8 | **تجربة على هاتف حقيقي** | **بوابة قرار G1** | ⬜ لم تبدأ — هي المرحلة الحالية. قبلها تُعالَج بنود P1 من [`CODE_AUDIT.md`](CODE_AUDIT.md) (الرجوع، التدوير، الحواف، اللوحة بلا تمرير، مفتاح الاهتزاز، مهلة التلميح) ثم تُنفَّذ [`QA_DEVICE_CHECKLIST.md`](QA_DEVICE_CHECKLIST.md) |
 
 > ملاحظة: حالة CI لآخر تشغيل على `main` لم تُتحقق وقت كتابة هذا التحديث (T-102). لا تفترض نجاحها.
 
 ## ما بعد الخطوة 8
-تتبّع المراحل P2 إلى P9 في [`MASTER_PLAN.md`](MASTER_PLAN.md) والمهام المرقّمة T-xxx في القسم 17 منه. لا تبدأ P2 قبل عبور البوابة G1.
+تتبّع المراحل P2 إلى P9 في [`MASTER_PLAN.md`](MASTER_PLAN.md) والمهام المرقّمة T-xxx في [`BACKLOG.md`](BACKLOG.md). لا تبدأ P2 قبل عبور البوابة G1.
 
-## التقنية
-Kotlin + Jetpack Compose، Android أصلي، بلا محرك ألعاب ولا C++. مراحل JSON منفصلة عن الكود. حفظ محلي (Room أو DataStore). نمط ViewModel + StateFlow.
+## التقنية (كما هي في الكود الآن)
+Kotlin + Jetpack Compose، Android أصلي، بلا محرك ألعاب ولا C++. مراحل JSON منفصلة عن الكود. حفظ التقدم بـ **DataStore Preferences**. حالة الشاشات حالياً متغيرات `remember` داخل `MainActivity`؛ **لا يوجد ViewModel بعد** (يُضاف في P2، انظر [`ARCHITECTURE.md`](ARCHITECTURE.md) القسم 5). المعمارية المستهدفة والانتقال التدريجي إليها في `ARCHITECTURE.md`.
 
 ## البناء والاختبار
-البيئة التي يكتب فيها Claude قد لا تحتوي Android SDK، لذلك يُعتمد **GitHub Actions** لبناء Debug APK وتشغيل الاختبارات عند كل Pull Request، ويصلك الـ APK كـ artifact.
+البيئة التي يكتب فيها Claude قد لا تحتوي Android SDK، لذلك يُعتمد **GitHub Actions** لبناء Debug APK وتشغيل الاختبارات عند كل Pull Request، ويصلك الـ APK كـ artifact. الـ CI يستعمل `gradle` 8.11.1 ولا يوجد `gradlew` في المستودع بعد (T-121).
 
 ## قواعد Git
-`main` للنسخ المستقرة، `feature/<name>` لكل ميزة، `fix/<name>` للإصلاحات، `content/<name>` للمحتوى، `art/<name>` للفن، `docs/<name>` للوثائق، وPR صغير لكل تغيير يستهدف `main` مباشرة (لا PR فوق PR). لا مفاتيح توقيع أو أسرار في المستودع.
+`main` للنسخ المستقرة، `feature/<name>` لكل ميزة، `fix/<name>` للإصلاحات، `content/<name>` للمحتوى، `art/<name>` للفن، `docs/<name>` للوثائق، `chore/<name>` للأدوات والـ CI، وPR صغير لكل تغيير يستهدف `main` مباشرة (لا PR فوق PR). التفاصيل في [`WORKFLOW.md`](WORKFLOW.md). لا مفاتيح توقيع أو أسرار في المستودع.
