@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import app.hadsa.domain.Level
 import app.hadsa.domain.TouchLogic
@@ -31,7 +30,7 @@ fun TouchPuzzleScreen(
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val pulse = rememberHaptics()
     var state by remember(level.id) { mutableStateOf(TouchPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
     val image = rememberLevelImage(level.asset)
@@ -60,7 +59,7 @@ fun TouchPuzzleScreen(
                         val next = state.onTap(level, n.first, n.second)
                         if (next !== state) {
                             state = next
-                            next.proximity?.let { Haptics.pulse(context, it) }
+                            next.proximity?.let { pulse(it) }
                         }
                     }
                 },
