@@ -38,6 +38,21 @@ class LevelContentTest {
         }
     }
 
+    @Test fun textsFollowTheVoiceRulesOfT108() {
+        val ar = load("ar").associateBy { it.id }
+        val en = load("en").associateBy { it.id }
+        assertEquals(ar.keys, en.keys)
+        for (id in ar.keys) {
+            for ((tag, level) in listOf("ar" to ar.getValue(id), "en" to en.getValue(id))) {
+                assertEquals("$id/$tag: ثلاثة تلميحات متدرجة", 3, level.text.hints.size)
+                assertTrue("$id/$tag: التعليمة أطول من 90 حرفاً", level.text.instruction.length <= 90)
+                assertTrue("$id/$tag: جملة آه أطول من 100 حرف", level.text.aha.length <= 100)
+                assertEquals("$id/$tag: تلميحات مكررة", level.text.hints.size, level.text.hints.toSet().size)
+            }
+            assertEquals("$id: عدد التلميحات بين اللغتين", ar.getValue(id).text.hints.size, en.getValue(id).text.hints.size)
+        }
+    }
+
     @Test fun noTwoAdjacentLevelsShareAType() {
         val types = load("en").map { it.type }
         types.zipWithNext().forEachIndexed { i, (a, b) -> assertNotEquals("المرحلتان ${i + 1} و${i + 2}", a, b) }

@@ -14,7 +14,8 @@
       "instruction": "اضبط العقارب حسب الرسالة.",
       "hints": [
         "ابحث عن رسالة قرب الساعة.",
-        "اقرأ الوقت جيداً: ليس الثالثة تماماً."
+        "اقرأ الوقت جيداً: ليس الثالثة تماماً.",
+        "عقرب الدقائق عند التاسعة."
       ],
       "aha": "الرسالة قالت الثالثة إلا ربعاً."
     },
@@ -23,7 +24,8 @@
       "instruction": "Set the clock hands according to the message.",
       "hints": [
         "Look for a message near the clock.",
-        "Read the time carefully: it is not exactly three."
+        "Read the time carefully: it is not exactly three.",
+        "The minute hand points to the nine."
       ],
       "aha": "The message said a quarter to three."
     }
@@ -31,7 +33,7 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "drag": {
     "items": [
       {

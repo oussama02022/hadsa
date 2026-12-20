@@ -14,7 +14,8 @@
       "instruction": "اضغط على الجواب الصحيح.",
       "hints": [
         "اقرأ كل الخيارات جيداً.",
-        "هل الحل بين الخيارات فعلاً؟"
+        "هل الحل بين الخيارات فعلاً؟",
+        "ابحث عن مكان آخر في الصورة."
       ],
       "aha": "أحياناً الحل ليس بين الخيارات."
     },
@@ -23,7 +24,8 @@
       "instruction": "Touch the right answer.",
       "hints": [
         "Read every option carefully.",
-        "Is the answer really among the options?"
+        "Is the answer really among the options?",
+        "Look for another place in the picture."
       ],
       "aha": "Sometimes the answer isn't among the options."
     }
@@ -31,7 +33,7 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

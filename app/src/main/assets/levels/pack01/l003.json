@@ -13,6 +13,8 @@
       "title": "اضغط على الأكبر",
       "instruction": "المس الأكبر حجماً.",
       "hints": [
+        "الصورة قد تخدع العين.",
+        "فكّر في بُعد كل شيء عن الكاميرا.",
         "الأكبر في الصورة ليس بالضرورة الأكبر فعلاً."
       ],
       "aha": "القرب يخدع العين."
@@ -21,6 +23,8 @@
       "title": "Touch the biggest",
       "instruction": "Touch the biggest one.",
       "hints": [
+        "The picture can fool the eye.",
+        "Think about how far each thing is from the camera.",
         "The biggest in the picture may not be the biggest in reality."
       ],
       "aha": "Being close fools the eye."
@@ -45,5 +49,5 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1
+  "contentVersion": 2
 }

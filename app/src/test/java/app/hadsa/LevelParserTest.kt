@@ -18,7 +18,7 @@ class LevelParserTest {
         assertEquals("p01_l001", l.id)
         assertEquals(LevelType.TOUCH, l.type)
         assertEquals("أين كوب الشاي؟", l.text.instruction)
-        assertEquals(2, l.text.hints.size)
+        assertEquals(3, l.text.hints.size)
         assertNotNull(l.touch)
         assertEquals(0.62, l.touch!!.target.x, 1e-9)
     }
@@ -26,7 +26,7 @@ class LevelParserTest {
     @Test fun parsesSameLevelInEnglish() {
         val l = LevelParser.parse(levelJson(1), "en")
         assertEquals("Where is the tea glass?", l.text.instruction)
-        assertEquals(2, l.text.hints.size)
+        assertEquals(3, l.text.hints.size)
     }
 
     @Test fun nonTouchLevelsHaveNoTouchSpec() {
