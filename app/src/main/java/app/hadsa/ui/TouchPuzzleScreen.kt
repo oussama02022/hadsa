@@ -1,5 +1,8 @@
 package app.hadsa.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -34,6 +37,14 @@ fun TouchPuzzleScreen(
     var state by remember(level.id) { mutableStateOf(TouchPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
     val image = rememberLevelImage(level.asset)
+    val pulseScale by rememberGlowPulse()
+    val appear = remember { Animatable(1f) }
+    LaunchedEffect(state.lastTap) {
+        if (state.lastTap != null) {
+            appear.snapTo(0.3f)
+            appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+        }
+    }
 
     LaunchedEffect(level.id, state.solved) { if (state.solved) onSolved() }
 
@@ -73,7 +84,7 @@ fun TouchPuzzleScreen(
                 Canvas(Modifier.fillMaxSize()) {
                     val center = Offset((tap.first * size.width).toFloat(), (tap.second * size.height).toFloat())
                     val base = size.width * 0.06f
-                    drawCircle(color = glowColor(prox).copy(alpha = 0.35f), radius = base * glowScale(prox), center = center)
+                    drawCircle(color = glowColor(prox).copy(alpha = 0.35f), radius = base * glowScale(prox) * appear.value * pulseScale, center = center)
                     drawCircle(color = glowColor(prox), radius = base * 0.35f, center = center)
                 }
             }
