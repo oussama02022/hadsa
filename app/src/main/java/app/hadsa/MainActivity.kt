@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,22 +32,27 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
 import app.hadsa.data.ProgressRepository
 import app.hadsa.data.SettingsRepository
+import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
 import app.hadsa.domain.backTarget
 import app.hadsa.domain.needsLevels
+import app.hadsa.domain.sanitizeRestored
 import app.hadsa.domain.resolveStartIndex
 import app.hadsa.ui.LevelMapScreen
+import app.hadsa.ui.LocalHapticProfile
 import app.hadsa.ui.LocalVibrationEnabled
 import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
+import app.hadsa.ui.debug.TuningScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -93,6 +99,14 @@ class MainActivity : AppCompatActivity() {
                     }
                     val scope = rememberCoroutineScope()
                     val vibrationEnabled by settingsRepository.vibrationEnabled.collectAsState(initial = true)
+                    // T-106: جدول الاهتزاز يُعدَّل من لوحة المعايرة (debug فقط) ويُفقد عند قتل العملية.
+                    var hapticProfile by remember { mutableStateOf(HapticProfile.DEFAULT) }
+
+                    // شاشة المعايرة لا تُستعاد في release.
+                    LaunchedEffect(screen) {
+                        val safe = sanitizeRestored(screen, BuildConfig.DEBUG)
+                        if (safe != screen) screen = safe
+                    }
 
                     // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
                     val backDestination = backTarget(screen, languageChosen = languageStore.chosen() != null)
@@ -101,7 +115,10 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
-                    CompositionLocalProvider(LocalVibrationEnabled provides vibrationEnabled) {
+                    CompositionLocalProvider(
+                        LocalVibrationEnabled provides vibrationEnabled,
+                        LocalHapticProfile provides hapticProfile,
+                    ) {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                             when (screen) {
                                 Screen.PICKER -> LanguagePickerScreen(
@@ -118,6 +135,7 @@ class MainActivity : AppCompatActivity() {
                                     },
                                     onLevels = { screen = Screen.MAP },
                                     onSettings = { screen = Screen.SETTINGS },
+                                    onTuning = { if (BuildConfig.DEBUG) screen = Screen.TUNING },
                                     onChangeLanguage = { screen = Screen.PICKER },
                                 )
                                 Screen.SETTINGS -> SettingsScreen(
@@ -127,6 +145,13 @@ class MainActivity : AppCompatActivity() {
                                     },
                                     onBack = { screen = Screen.HOME },
                                 )
+                                Screen.TUNING -> if (BuildConfig.DEBUG) {
+                                    TuningScreen(
+                                        profile = hapticProfile,
+                                        onProfileChange = { hapticProfile = it },
+                                        onBack = { screen = Screen.HOME },
+                                    )
+                                }
                                 Screen.MAP -> LevelMapScreen(
                                     levels = levels,
                                     progress = progress ?: Progress(),
@@ -194,6 +219,7 @@ private fun HomeScreen(
     onPlay: () -> Unit,
     onLevels: () -> Unit,
     onSettings: () -> Unit,
+    onTuning: () -> Unit,
     onChangeLanguage: () -> Unit,
 ) {
     Column(
@@ -206,6 +232,12 @@ private fun HomeScreen(
         Text(
             text = stringResource(R.string.home_welcome),
             style = MaterialTheme.typography.headlineMedium,
+            // ضغطة مطولة على العنوان تفتح لوحة المعايرة، في debug فقط.
+            modifier = if (BuildConfig.DEBUG) {
+                Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onTuning() }) }
+            } else {
+                Modifier
+            },
         )
         if (coins != null) {
             Spacer(Modifier.height(8.dp))

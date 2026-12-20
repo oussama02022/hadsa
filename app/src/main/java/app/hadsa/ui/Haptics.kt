@@ -8,19 +8,24 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import app.hadsa.domain.HapticPlan
+import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.hapticPlan
 
 /** هل الاهتزاز مفعّل في الإعدادات؟ يوفّره `MainActivity` لكل الشاشات. */
 val LocalVibrationEnabled = compositionLocalOf { true }
 
+/** جدول الاهتزاز الحالي. الافتراضي ثابت، ويتغير فقط من لوحة المعايرة في debug. */
+val LocalHapticProfile = compositionLocalOf { HapticProfile.DEFAULT }
+
 /** دالة تهتز حسب القرب وتحترم الإعداد (لا تفعل شيئاً إن كان مُوقَفاً). */
 @Composable
 fun rememberHaptics(): (Proximity) -> Unit {
     val context = LocalContext.current
     val enabled = LocalVibrationEnabled.current
-    return remember(context, enabled) {
-        { proximity: Proximity -> Haptics.play(context, hapticPlan(enabled, proximity)) }
+    val profile = LocalHapticProfile.current
+    return remember(context, enabled, profile) {
+        { proximity: Proximity -> Haptics.play(context, hapticPlan(enabled, proximity, profile)) }
     }
 }
 

@@ -29,4 +29,16 @@
     <string name="vibration_label">Vibration</string>
     <string name="vibration_hint">Vibration gets stronger as you get closer.</string>
     <string name="vibration_test">Try vibration</string>
+    <string name="tuning_title">Haptics tuning (debug)</string>
+    <string name="tuning_amplitude_control">Amplitude control: %1$s</string>
+    <string name="tuning_yes">yes</string>
+    <string name="tuning_no">no</string>
+    <string name="tuning_far">Far</string>
+    <string name="tuning_near">Near</string>
+    <string name="tuning_close">Very close</string>
+    <string name="tuning_duration">Duration: %1$d ms</string>
+    <string name="tuning_amplitude">Strength: %1$d</string>
+    <string name="tuning_try">Try</string>
+    <string name="tuning_copy">Copy values</string>
+    <string name="tuning_reset">Reset to defaults</string>
 </resources>
