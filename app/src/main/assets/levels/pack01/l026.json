@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l026",
+  "packId": "p01",
+  "order": 26,
+  "type": "doubt",
+  "difficulty": "easy",
+  "asset": "images/pack01/l026.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "النقطة الخضراء",
+      "instruction": "اضغط على الدائرة الخضراء.",
+      "hints": [
+        "الدوائر الكبيرة ليست خضراء.",
+        "الأخضر صغير.",
+        "انظر إلى الأطراف."
+      ],
+      "aha": "الدائرة الخضراء كانت صغيرة عند الطرف."
+    },
+    "en": {
+      "title": "The green dot",
+      "instruction": "Touch the green circle.",
+      "hints": [
+        "The big circles aren't green.",
+        "The green one is small.",
+        "Look at the edges."
+      ],
+      "aha": "The green circle was small, at the edge."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.3,
+        "y": 0.3,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.7,
+        "y": 0.3,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.3,
+        "y": 0.65,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.7,
+        "y": 0.65,
+        "radius": 0.09,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.1,
+      "y": 0.1,
+      "radius": 0.07
+    }
+  }
+}

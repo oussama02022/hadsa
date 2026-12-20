@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l028",
+  "packId": "p01",
+  "order": 28,
+  "type": "drag",
+  "difficulty": "medium",
+  "asset": "images/pack01/l028.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "الأبجدية",
+      "instruction": "ضع كل رقم تحت الحرف الذي ترتيبه مثله.",
+      "hints": [
+        "فكّر في ترتيب الحروف.",
+        "الحرف الأول هو الأول.",
+        "A ثم B ثم C."
+      ],
+      "aha": "ترتيب الحرف في الأبجدية هو الرقم."
+    },
+    "en": {
+      "title": "The alphabet",
+      "instruction": "Put each number under the letter in the same position.",
+      "hints": [
+        "Think about letter order.",
+        "The first letter is first.",
+        "A, then B, then C."
+      ],
+      "aha": "The letter's position was the number."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
+  }
+}

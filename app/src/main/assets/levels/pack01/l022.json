@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l022",
+  "packId": "p01",
+  "order": 22,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l022.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "المخرج",
+      "instruction": "اضغط على المخرج.",
+      "hints": [
+        "الأبواب كلها مقفلة.",
+        "ابحث عن لافتة.",
+        "اللافتة أعلى الجدار."
+      ],
+      "aha": "المخرج كان لافتة خضراء في الأعلى."
+    },
+    "en": {
+      "title": "The exit",
+      "instruction": "Touch the exit.",
+      "hints": [
+        "The doors are all locked.",
+        "Look for a sign.",
+        "The sign is high on the wall."
+      ],
+      "aha": "The exit was a green sign up high."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.25,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.5,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      },
+      {
+        "x": 0.75,
+        "y": 0.55,
+        "radius": 0.1,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.9,
+      "y": 0.08,
+      "radius": 0.07
+    }
+  }
+}

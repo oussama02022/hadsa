@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l024",
+  "packId": "p01",
+  "order": 24,
+  "type": "drag",
+  "difficulty": "medium",
+  "asset": "images/pack01/l024.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "الأعمدة",
+      "instruction": "رتّب الأرقام: الأقصر أولاً.",
+      "hints": [
+        "قارن ارتفاع الأعمدة.",
+        "الأقصر هو الأول.",
+        "الأطول هو الثالث."
+      ],
+      "aha": "ترتيب الارتفاع هو الرقم."
+    },
+    "en": {
+      "title": "The bars",
+      "instruction": "Order the numbers: shortest first.",
+      "hints": [
+        "Compare the bar heights.",
+        "The shortest is first.",
+        "The tallest is third."
+      ],
+      "aha": "Height rank was the number."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "drag": {
+    "items": [
+      {
+        "id": "i1",
+        "startX": 0.2,
+        "startY": 0.88
+      },
+      {
+        "id": "i2",
+        "startX": 0.5,
+        "startY": 0.88
+      },
+      {
+        "id": "i3",
+        "startX": 0.8,
+        "startY": 0.88
+      }
+    ],
+    "slots": [
+      {
+        "id": "s0",
+        "x": 0.2,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i2"
+      },
+      {
+        "id": "s1",
+        "x": 0.5,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i3"
+      },
+      {
+        "id": "s2",
+        "x": 0.8,
+        "y": 0.3,
+        "radius": 0.09,
+        "accepts": "i1"
+      }
+    ]
+  }
+}

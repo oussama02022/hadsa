@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l029",
+  "packId": "p01",
+  "order": 29,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l029.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "سمكة عنيدة",
+      "instruction": "أيّ سمكة تسبح عكس التيار؟",
+      "hints": [
+        "الأذناب تدلّ على الاتجاه.",
+        "كلها إلى جهة واحدة إلا واحدة.",
+        "انظر أين العيون."
+      ],
+      "aha": "كانت تسبح إلى الجهة الأخرى."
+    },
+    "en": {
+      "title": "Stubborn fish",
+      "instruction": "Which fish swims against the current?",
+      "hints": [
+        "The tails show the direction.",
+        "All face one way but one.",
+        "Look where the eyes are."
+      ],
+      "aha": "It swam the other way."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.5,
+      "y": 0.5,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

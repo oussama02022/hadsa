@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l018",
+  "packId": "p01",
+  "order": 18,
+  "type": "doubt",
+  "difficulty": "medium",
+  "asset": "images/pack01/l018.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "أين الشمس؟",
+      "instruction": "اضغط على الشمس.",
+      "hints": [
+        "هذا القرص الكبير ليس هي.",
+        "الليل يخفي الدفء.",
+        "ابحث عن لون ذهبي صغير."
+      ],
+      "aha": "الشمس كانت صغيرة عند الحافة، والقرص الكبير قمر."
+    },
+    "en": {
+      "title": "Where is the sun?",
+      "instruction": "Touch the sun.",
+      "hints": [
+        "That big disc isn't it.",
+        "Night hides the warmth.",
+        "Look for a small golden color."
+      ],
+      "aha": "The sun was small at the edge; the big disc was the moon."
+    }
+  },
+  "reward": {
+    "coins": 8
+  },
+  "contentVersion": 1,
+  "doubt": {
+    "decoys": [
+      {
+        "x": 0.5,
+        "y": 0.35,
+        "radius": 0.15,
+        "nudge": "all_wrong"
+      }
+    ],
+    "answer": {
+      "shape": "circle",
+      "x": 0.1,
+      "y": 0.92,
+      "radius": 0.07
+    }
+  }
+}

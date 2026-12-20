@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l015",
+  "packId": "p01",
+  "order": 15,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l015.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "عكس الاتجاه",
+      "instruction": "أيّ سهم يشير عكس البقية؟",
+      "hints": [
+        "كلها تتجه معاً إلا واحداً.",
+        "انظر إلى رؤوس الأسهم.",
+        "ابحث عن السهم الذي يعاند."
+      ],
+      "aha": "كان يشير إلى الجهة المعاكسة."
+    },
+    "en": {
+      "title": "Against the flow",
+      "instruction": "Which arrow points the opposite way?",
+      "hints": [
+        "All go one way except one.",
+        "Look at the arrowheads.",
+        "Find the arrow that disagrees."
+      ],
+      "aha": "It pointed the other way."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.209,
+      "y": 0.344,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}

@@ -33,10 +33,11 @@ class LevelContentTest {
         }
     }
 
-    @Test fun packHasTenLevelsWithConsecutiveOrderAndUniqueIds() {
+    @Test fun packHasConsecutiveOrderAndUniqueIds() {
         val levels = load("en")
-        assertEquals(10, levels.size)
-        assertEquals((1..10).toList(), levels.map { it.order })
+        // كان العدد ثابتاً (10)؛ الحزمة تنمو بدفعات المصنع، فنشترط تسلسلاً بلا فجوات فقط.
+        assertTrue(levels.size >= 10)
+        assertEquals((1..levels.size).toList(), levels.map { it.order })
         assertEquals(levels.size, levels.map { it.id }.toSet().size)
     }
 

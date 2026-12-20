@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "p01_l021",
+  "packId": "p01",
+  "order": 21,
+  "type": "touch",
+  "difficulty": "easy",
+  "asset": "images/pack01/l021.webp",
+  "imageAspectRatio": 0.8,
+  "languageDependent": false,
+  "text": {
+    "ar": {
+      "title": "النافذة المضاءة",
+      "instruction": "أيّ نافذة مضاءة؟",
+      "hints": [
+        "معظم الليل مظلم.",
+        "ابحث عن الدفء بين البرودة.",
+        "نور واحد فقط."
+      ],
+      "aha": "كانت الوحيدة المضاءة."
+    },
+    "en": {
+      "title": "The lit window",
+      "instruction": "Which window is lit?",
+      "hints": [
+        "Most of the night is dark.",
+        "Look for warmth among the cold.",
+        "Only one light."
+      ],
+      "aha": "It was the only lit one."
+    }
+  },
+  "reward": {
+    "coins": 5
+  },
+  "contentVersion": 1,
+  "touch": {
+    "target": {
+      "shape": "circle",
+      "x": 0.247,
+      "y": 0.558,
+      "radius": 0.07
+    },
+    "warmRadii": {
+      "near": 0.3,
+      "close": 0.15
+    }
+  }
+}
