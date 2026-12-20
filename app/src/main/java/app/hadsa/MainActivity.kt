@@ -1,6 +1,7 @@
 package app.hadsa
 
 import android.os.Bundle
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
@@ -31,11 +32,11 @@ import app.hadsa.data.ProgressRepository
 import app.hadsa.domain.Level
 import app.hadsa.domain.LevelProgress
 import app.hadsa.domain.Progress
+import app.hadsa.domain.Screen
+import app.hadsa.domain.backTarget
 import app.hadsa.ui.LevelMapScreen
 import app.hadsa.ui.PlayScreen
 import kotlinx.coroutines.launch
-
-private enum class Screen { PICKER, HOME, MAP, PLAY }
 
 class MainActivity : AppCompatActivity() {
 
@@ -59,6 +60,12 @@ class MainActivity : AppCompatActivity() {
                     var startIndex by remember { mutableStateOf(0) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
                     val scope = rememberCoroutineScope()
+
+                    // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
+                    val backDestination = backTarget(screen, languageChosen = languageStore.chosen() != null)
+                    BackHandler(enabled = backDestination != null) {
+                        backDestination?.let { screen = it }
+                    }
 
                     when (screen) {
                         Screen.PICKER -> LanguagePickerScreen(
