@@ -15,3 +15,17 @@ fun backTarget(from: Screen, languageChosen: Boolean): Screen? = when (from) {
     Screen.HOME -> null
     Screen.PICKER -> if (languageChosen) Screen.HOME else null
 }
+
+/** قيمة startIndex التي تعني «استأنف من أول مرحلة غير مكتملة» (تُحسب مرة واحدة عند توفر المراحل والتقدم). */
+const val RESUME = -1
+
+/** هل تحتاج هذه الشاشة قائمة المراحل؟ المراحل لا تُحفظ مع الحالة، بل تُحمَّل عند الحاجة (T-111). */
+fun Screen.needsLevels(): Boolean = this == Screen.MAP || this == Screen.PLAY
+
+/**
+ * يحدّد فهرس المرحلة التي يبدأ منها اللعب.
+ * [requested] غير سالب: يُستعمل كما هو (بعد حصره في المدى). [RESUME]: أول مرحلة غير مكتملة، أو 0 إن اكتملت كلها.
+ */
+fun resolveStartIndex(requested: Int, levelIds: List<String>, progress: Progress): Int =
+    if (requested >= 0) requested.coerceIn(0, maxOf(levelIds.lastIndex, 0))
+    else LevelProgress.firstOpenIndex(levelIds, progress) ?: 0
