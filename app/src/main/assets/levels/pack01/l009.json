@@ -39,7 +39,7 @@
       "shape": "circle",
       "x": 0.7,
       "y": 0.12,
-      "radius": 0.05
+      "radius": 0.055
     },
     "warmRadii": {
       "near": 0.3,
