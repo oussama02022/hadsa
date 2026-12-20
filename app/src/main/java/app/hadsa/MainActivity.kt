@@ -2,40 +2,57 @@ package app.hadsa
 
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
 import app.hadsa.data.ProgressRepository
+import app.hadsa.data.SettingsRepository
+import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
-import app.hadsa.domain.LevelProgress
 import app.hadsa.domain.Progress
+import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
 import app.hadsa.domain.backTarget
+import app.hadsa.domain.needsLevels
+import app.hadsa.domain.sanitizeRestored
+import app.hadsa.domain.resolveStartIndex
 import app.hadsa.ui.LevelMapScreen
+import app.hadsa.ui.LocalHapticProfile
+import app.hadsa.ui.LocalVibrationEnabled
 import app.hadsa.ui.PlayScreen
+import app.hadsa.ui.SettingsScreen
+import app.hadsa.ui.debug.TuningScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -43,23 +60,53 @@ class MainActivity : AppCompatActivity() {
     private lateinit var languageStore: LanguageStore
     private lateinit var levelRepository: LevelRepository
     private lateinit var progressRepository: ProgressRepository
+    private lateinit var settingsRepository: SettingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
+        // والمحتوى يُزاح لتفادي تداخله مع الأشرطة والقصّات.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
         progressRepository = ProgressRepository(this)
+        settingsRepository = SettingsRepository(this)
 
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    var screen by remember {
+                    // T-111: الشاشة والفهرس يبقيان بعد إعادة إنشاء النشاط أو قتل العملية.
+                    var screen by rememberSaveable {
                         mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
                     }
-                    var levels by remember { mutableStateOf<List<Level>>(emptyList()) }
-                    var startIndex by remember { mutableStateOf(0) }
+                    var startIndex by rememberSaveable { mutableStateOf(RESUME) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
+
+                    // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
+                    // (القراءة على الخيط الرئيسي مؤقتة حتى T-112.)
+                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                    val needsLevels = screen.needsLevels()
+                    val levels: List<Level> = remember(language, needsLevels) {
+                        if (needsLevels) levelRepository.loadLevels("pack01", language) else emptyList()
+                    }
+
+                    // «استئناف» يُحسب مرة واحدة فقط؛ لو حُسب باستمرار لقفز اللاعب للمرحلة التالية لحظة النجاح.
+                    LaunchedEffect(screen, startIndex, levels, progress) {
+                        val current = progress
+                        if (screen == Screen.PLAY && startIndex == RESUME && levels.isNotEmpty() && current != null) {
+                            startIndex = resolveStartIndex(RESUME, levels.map { it.id }, current)
+                        }
+                    }
                     val scope = rememberCoroutineScope()
+                    val vibrationEnabled by settingsRepository.vibrationEnabled.collectAsState(initial = true)
+                    // T-106: جدول الاهتزاز يُعدَّل من لوحة المعايرة (debug فقط) ويُفقد عند قتل العملية.
+                    var hapticProfile by remember { mutableStateOf(HapticProfile.DEFAULT) }
+
+                    // شاشة المعايرة لا تُستعاد في release.
+                    LaunchedEffect(screen) {
+                        val safe = sanitizeRestored(screen, BuildConfig.DEBUG)
+                        if (safe != screen) screen = safe
+                    }
 
                     // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
                     val backDestination = backTarget(screen, languageChosen = languageStore.chosen() != null)
@@ -67,46 +114,68 @@ class MainActivity : AppCompatActivity() {
                         backDestination?.let { screen = it }
                     }
 
-                    when (screen) {
-                        Screen.PICKER -> LanguagePickerScreen(
-                            onChoose = { language ->
-                                languageStore.choose(language)
-                                screen = Screen.HOME
-                            },
-                        )
-                        Screen.HOME -> HomeScreen(
-                            coins = progress?.coins,
-                            onPlay = {
-                                val current = progress ?: return@HomeScreen
-                                val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                levels = levelRepository.loadLevels("pack01", language)
-                                startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
-                                screen = Screen.PLAY
-                            },
-                            onLevels = {
-                                val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                levels = levelRepository.loadLevels("pack01", language)
-                                screen = Screen.MAP
-                            },
-                            onChangeLanguage = { screen = Screen.PICKER },
-                        )
-                        Screen.MAP -> LevelMapScreen(
-                            levels = levels,
-                            progress = progress ?: Progress(),
-                            onOpen = { index ->
-                                startIndex = index
-                                screen = Screen.PLAY
-                            },
-                            onBack = { screen = Screen.HOME },
-                        )
-                        Screen.PLAY -> PlayScreen(
-                            levels = levels,
-                            startIndex = startIndex,
-                            onLevelSolved = { level ->
-                                scope.launch { progressRepository.complete(level.id, level.coins) }
-                            },
-                            onExit = { screen = Screen.HOME },
-                        )
+                    // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
+                    CompositionLocalProvider(
+                        LocalVibrationEnabled provides vibrationEnabled,
+                        LocalHapticProfile provides hapticProfile,
+                    ) {
+                        Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                            when (screen) {
+                                Screen.PICKER -> LanguagePickerScreen(
+                                    onChoose = { language ->
+                                        languageStore.choose(language)
+                                        screen = Screen.HOME
+                                    },
+                                )
+                                Screen.HOME -> HomeScreen(
+                                    coins = progress?.coins,
+                                    onPlay = {
+                                        startIndex = RESUME
+                                        screen = Screen.PLAY
+                                    },
+                                    onLevels = { screen = Screen.MAP },
+                                    onSettings = { screen = Screen.SETTINGS },
+                                    onTuning = { if (BuildConfig.DEBUG) screen = Screen.TUNING },
+                                    onChangeLanguage = { screen = Screen.PICKER },
+                                )
+                                Screen.SETTINGS -> SettingsScreen(
+                                    vibrationEnabled = vibrationEnabled,
+                                    onVibrationChange = { enabled ->
+                                        scope.launch { settingsRepository.setVibrationEnabled(enabled) }
+                                    },
+                                    onBack = { screen = Screen.HOME },
+                                )
+                                Screen.TUNING -> if (BuildConfig.DEBUG) {
+                                    TuningScreen(
+                                        profile = hapticProfile,
+                                        onProfileChange = { hapticProfile = it },
+                                        onBack = { screen = Screen.HOME },
+                                    )
+                                }
+                                Screen.MAP -> LevelMapScreen(
+                                    levels = levels,
+                                    progress = progress ?: Progress(),
+                                    onOpen = { index ->
+                                        startIndex = index
+                                        screen = Screen.PLAY
+                                    },
+                                    onBack = { screen = Screen.HOME },
+                                )
+                                Screen.PLAY -> {
+                                    // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
+                                    if (startIndex != RESUME && levels.isNotEmpty()) {
+                                        PlayScreen(
+                                            levels = levels,
+                                            startIndex = startIndex,
+                                            onLevelSolved = { level ->
+                                                scope.launch { progressRepository.complete(level.id, level.coins) }
+                                            },
+                                            onExit = { screen = Screen.HOME },
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -145,7 +214,14 @@ private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
 }
 
 @Composable
-private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, onChangeLanguage: () -> Unit) {
+private fun HomeScreen(
+    coins: Int?,
+    onPlay: () -> Unit,
+    onLevels: () -> Unit,
+    onSettings: () -> Unit,
+    onTuning: () -> Unit,
+    onChangeLanguage: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -156,6 +232,12 @@ private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, on
         Text(
             text = stringResource(R.string.home_welcome),
             style = MaterialTheme.typography.headlineMedium,
+            // ضغطة مطولة على العنوان تفتح لوحة المعايرة، في debug فقط.
+            modifier = if (BuildConfig.DEBUG) {
+                Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onTuning() }) }
+            } else {
+                Modifier
+            },
         )
         if (coins != null) {
             Spacer(Modifier.height(8.dp))
@@ -172,6 +254,10 @@ private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, on
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onLevels, enabled = coins != null) {
             Text(stringResource(R.string.levels_button))
+        }
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = onSettings) {
+            Text(stringResource(R.string.settings_button))
         }
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onChangeLanguage) {

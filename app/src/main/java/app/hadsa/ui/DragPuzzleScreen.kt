@@ -5,9 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +19,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import app.hadsa.domain.DRAG_PICK_RADIUS
 import app.hadsa.domain.DragPuzzleState
@@ -43,7 +40,7 @@ fun DragPuzzleScreen(
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val pulse = rememberHaptics()
     val spec = requireNotNull(level.drag)
     var state by remember(level.id) { mutableStateOf(DragPuzzleState.initial(level)) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
@@ -52,7 +49,7 @@ fun DragPuzzleScreen(
     LaunchedEffect(level.id, state.solved) { if (state.solved) onSolved() }
 
     fun update(next: DragPuzzleState) {
-        if (next.proximity != state.proximity) next.proximity?.let { Haptics.pulse(context, it) }
+        if (next.proximity != state.proximity) next.proximity?.let { pulse(it) }
         state = next
     }
 
@@ -66,11 +63,9 @@ fun DragPuzzleScreen(
         onRevealHint = { state = state.revealHint(level) },
         onNext = onNext,
         onExit = onExit,
-    ) {
+    ) { boardModifier ->
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(level.aspect.toFloat())
+            modifier = boardModifier
                 .onSizeChanged { boxSize = it }
                 .pointerInput(level.id) {
                     fun norm(o: Offset) = TouchLogic.normalizedTouch(

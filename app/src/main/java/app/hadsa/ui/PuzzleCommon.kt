@@ -2,15 +2,16 @@ package app.hadsa.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
 import app.hadsa.domain.Proximity
+import app.hadsa.domain.fitBoard
 
 @Composable
 fun rememberLevelImage(asset: String): ImageBitmap? {
@@ -42,6 +44,9 @@ fun rememberLevelImage(asset: String): ImageBitmap? {
 /**
  * الإطار المشترك لكل الألغاز: العنوان والتعليمة، ثم اللوحة ([board])،
  * ثم رد الفعل والتلميحات وأزرار الرجوع/التلميح/التالي.
+ * T-118: بلا تمرير. اللوحة تأخذ ما تبقى من الارتفاع وتُعرض بأكبر مقاس بنسبة الصورة يتسع فيها،
+ * و[board] يستلم [Modifier] بهذا المقاس ويجب أن يستعمله على عنصره الجذري كما هو
+ * (فيعمل اللمس على المستطيل نفسه الذي يُرسم).
  * [message] نص مخصص يحلّ محل نص القرب (مثلاً تلميح الفخ في لغز «اشكّ»).
  */
 @Composable
@@ -55,12 +60,11 @@ fun PuzzleScaffold(
     onRevealHint: () -> Unit,
     onNext: () -> Unit,
     onExit: () -> Unit,
-    board: @Composable () -> Unit,
+    board: @Composable (Modifier) -> Unit,
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -69,7 +73,13 @@ fun PuzzleScaffold(
         Text(level.text.instruction, style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(12.dp))
 
-        board()
+        BoxWithConstraints(
+            modifier = Modifier.weight(1f).fillMaxWidth().heightIn(min = 160.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            val fit = fitBoard(maxWidth.value, maxHeight.value, level.aspect)
+            board(Modifier.size(fit.width.dp, fit.height.dp))
+        }
 
         Spacer(Modifier.height(12.dp))
         val feedback = message ?: proximity?.let { stringResource(feedbackText(it)) }

@@ -4,9 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import app.hadsa.domain.Level
 import app.hadsa.domain.TouchLogic
@@ -33,7 +30,7 @@ fun TouchPuzzleScreen(
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val pulse = rememberHaptics()
     var state by remember(level.id) { mutableStateOf(TouchPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
     val image = rememberLevelImage(level.asset)
@@ -50,11 +47,9 @@ fun TouchPuzzleScreen(
         onRevealHint = { state = state.revealHint(level) },
         onNext = onNext,
         onExit = onExit,
-    ) {
+    ) { boardModifier ->
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(level.aspect.toFloat())
+            modifier = boardModifier
                 .onSizeChanged { boxSize = it }
                 .pointerInput(level.id) {
                     detectTapGestures { offset ->
@@ -64,7 +59,7 @@ fun TouchPuzzleScreen(
                         val next = state.onTap(level, n.first, n.second)
                         if (next !== state) {
                             state = next
-                            next.proximity?.let { Haptics.pulse(context, it) }
+                            next.proximity?.let { pulse(it) }
                         }
                     }
                 },
