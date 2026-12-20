@@ -24,4 +24,9 @@
     <string name="levels_title">Levels</string>
     <string name="doubt_nudge_switch_dead">It doesn\'t respond. Is that really the light\'s source?</string>
     <string name="doubt_nudge_all_wrong">Every option here is wrong. Look beyond them.</string>
+    <string name="settings_button">Settings</string>
+    <string name="settings_title">Settings</string>
+    <string name="vibration_label">Vibration</string>
+    <string name="vibration_hint">Vibration gets stronger as you get closer.</string>
+    <string name="vibration_test">Try vibration</string>
 </resources>

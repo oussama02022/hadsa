@@ -24,4 +24,9 @@
     <string name="levels_title">المراحل</string>
     <string name="doubt_nudge_switch_dead">لا يستجيب. هل هذا فعلاً مصدر الضوء؟</string>
     <string name="doubt_nudge_all_wrong">كل الخيارات هنا خاطئة. ابحث خارجها.</string>
+    <string name="settings_button">الإعدادات</string>
+    <string name="settings_title">الإعدادات</string>
+    <string name="vibration_label">الاهتزاز</string>
+    <string name="vibration_hint">يشتد الاهتزاز كلما اقتربت.</string>
+    <string name="vibration_test">جرّب الاهتزاز</string>
 </resources>

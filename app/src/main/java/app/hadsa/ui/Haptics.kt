@@ -3,18 +3,36 @@ package app.hadsa.ui
 import android.content.Context
 import android.os.VibrationEffect
 import android.os.Vibrator
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import app.hadsa.domain.HapticPlan
 import app.hadsa.domain.Proximity
+import app.hadsa.domain.hapticPlan
 
-/** اهتزاز يشتد كلما اقترب اللاعب. لا يفعل شيئاً إن لم يوجد اهتزاز في الجهاز. */
+/** هل الاهتزاز مفعّل في الإعدادات؟ يوفّره `MainActivity` لكل الشاشات. */
+val LocalVibrationEnabled = compositionLocalOf { true }
+
+/** دالة تهتز حسب القرب وتحترم الإعداد (لا تفعل شيئاً إن كان مُوقَفاً). */
+@Composable
+fun rememberHaptics(): (Proximity) -> Unit {
+    val context = LocalContext.current
+    val enabled = LocalVibrationEnabled.current
+    return remember(context, enabled) {
+        { proximity: Proximity -> Haptics.play(context, hapticPlan(enabled, proximity)) }
+    }
+}
+
+/** ينفّذ خطة الاهتزاز على الجهاز. لا يفعل شيئاً إن كانت null أو لا يوجد اهتزاز في الجهاز. */
 object Haptics {
-    fun pulse(context: Context, proximity: Proximity) {
+    fun play(context: Context, plan: HapticPlan?) {
+        plan ?: return
         val vibrator = context.getSystemService(Vibrator::class.java) ?: return
         if (!vibrator.hasVibrator()) return
-        val effect = when (proximity) {
-            Proximity.FAR -> VibrationEffect.createOneShot(15, 40)
-            Proximity.NEAR -> VibrationEffect.createOneShot(30, 110)
-            Proximity.CLOSE -> VibrationEffect.createOneShot(55, 190)
-            Proximity.HIT -> VibrationEffect.createWaveform(longArrayOf(0, 40, 60, 80), -1)
+        val effect = when (plan) {
+            is HapticPlan.OneShot -> VibrationEffect.createOneShot(plan.durationMs, plan.amplitude)
+            is HapticPlan.Waveform -> VibrationEffect.createWaveform(plan.timings.toLongArray(), -1)
         }
         vibrator.vibrate(effect)
     }

@@ -16,7 +16,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import app.hadsa.R
@@ -43,7 +42,7 @@ fun DoubtPuzzleScreen(
     onNext: () -> Unit,
     onExit: () -> Unit,
 ) {
-    val context = LocalContext.current
+    val pulse = rememberHaptics()
     var state by remember(level.id) { mutableStateOf(DoubtPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
     val image = rememberLevelImage(level.asset)
@@ -81,7 +80,7 @@ fun DoubtPuzzleScreen(
                         if (next !== state) {
                             state = next
                             // اهتزاز نجاح فقط؛ الفخ والخطأ لا يهتزان حتى لا يبدوان عقوبة.
-                            if (next.solved) Haptics.pulse(context, Proximity.HIT)
+                            if (next.solved) pulse(Proximity.HIT)
                         }
                     }
                 },

@@ -20,6 +20,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -34,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
 import app.hadsa.data.ProgressRepository
+import app.hadsa.data.SettingsRepository
 import app.hadsa.domain.Level
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
@@ -42,7 +44,9 @@ import app.hadsa.domain.backTarget
 import app.hadsa.domain.needsLevels
 import app.hadsa.domain.resolveStartIndex
 import app.hadsa.ui.LevelMapScreen
+import app.hadsa.ui.LocalVibrationEnabled
 import app.hadsa.ui.PlayScreen
+import app.hadsa.ui.SettingsScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -50,6 +54,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var languageStore: LanguageStore
     private lateinit var levelRepository: LevelRepository
     private lateinit var progressRepository: ProgressRepository
+    private lateinit var settingsRepository: SettingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
@@ -59,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         languageStore = LanguageStore(this)
         levelRepository = LevelRepository(this)
         progressRepository = ProgressRepository(this)
+        settingsRepository = SettingsRepository(this)
 
         setContent {
             MaterialTheme {
@@ -86,6 +92,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                     val scope = rememberCoroutineScope()
+                    val vibrationEnabled by settingsRepository.vibrationEnabled.collectAsState(initial = true)
 
                     // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
                     val backDestination = backTarget(screen, languageChosen = languageStore.chosen() != null)
@@ -94,43 +101,53 @@ class MainActivity : AppCompatActivity() {
                     }
 
                     // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
-                    Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-                        when (screen) {
-                            Screen.PICKER -> LanguagePickerScreen(
-                                onChoose = { language ->
-                                    languageStore.choose(language)
-                                    screen = Screen.HOME
-                                },
-                            )
-                            Screen.HOME -> HomeScreen(
-                                coins = progress?.coins,
-                                onPlay = {
-                                    startIndex = RESUME
-                                    screen = Screen.PLAY
-                                },
-                                onLevels = { screen = Screen.MAP },
-                                onChangeLanguage = { screen = Screen.PICKER },
-                            )
-                            Screen.MAP -> LevelMapScreen(
-                                levels = levels,
-                                progress = progress ?: Progress(),
-                                onOpen = { index ->
-                                    startIndex = index
-                                    screen = Screen.PLAY
-                                },
-                                onBack = { screen = Screen.HOME },
-                            )
-                            Screen.PLAY -> {
-                                // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
-                                if (startIndex != RESUME && levels.isNotEmpty()) {
-                                    PlayScreen(
-                                        levels = levels,
-                                        startIndex = startIndex,
-                                        onLevelSolved = { level ->
-                                            scope.launch { progressRepository.complete(level.id, level.coins) }
-                                        },
-                                        onExit = { screen = Screen.HOME },
-                                    )
+                    CompositionLocalProvider(LocalVibrationEnabled provides vibrationEnabled) {
+                        Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+                            when (screen) {
+                                Screen.PICKER -> LanguagePickerScreen(
+                                    onChoose = { language ->
+                                        languageStore.choose(language)
+                                        screen = Screen.HOME
+                                    },
+                                )
+                                Screen.HOME -> HomeScreen(
+                                    coins = progress?.coins,
+                                    onPlay = {
+                                        startIndex = RESUME
+                                        screen = Screen.PLAY
+                                    },
+                                    onLevels = { screen = Screen.MAP },
+                                    onSettings = { screen = Screen.SETTINGS },
+                                    onChangeLanguage = { screen = Screen.PICKER },
+                                )
+                                Screen.SETTINGS -> SettingsScreen(
+                                    vibrationEnabled = vibrationEnabled,
+                                    onVibrationChange = { enabled ->
+                                        scope.launch { settingsRepository.setVibrationEnabled(enabled) }
+                                    },
+                                    onBack = { screen = Screen.HOME },
+                                )
+                                Screen.MAP -> LevelMapScreen(
+                                    levels = levels,
+                                    progress = progress ?: Progress(),
+                                    onOpen = { index ->
+                                        startIndex = index
+                                        screen = Screen.PLAY
+                                    },
+                                    onBack = { screen = Screen.HOME },
+                                )
+                                Screen.PLAY -> {
+                                    // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
+                                    if (startIndex != RESUME && levels.isNotEmpty()) {
+                                        PlayScreen(
+                                            levels = levels,
+                                            startIndex = startIndex,
+                                            onLevelSolved = { level ->
+                                                scope.launch { progressRepository.complete(level.id, level.coins) }
+                                            },
+                                            onExit = { screen = Screen.HOME },
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -172,7 +189,13 @@ private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
 }
 
 @Composable
-private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, onChangeLanguage: () -> Unit) {
+private fun HomeScreen(
+    coins: Int?,
+    onPlay: () -> Unit,
+    onLevels: () -> Unit,
+    onSettings: () -> Unit,
+    onChangeLanguage: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -199,6 +222,10 @@ private fun HomeScreen(coins: Int?, onPlay: () -> Unit, onLevels: () -> Unit, on
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onLevels, enabled = coins != null) {
             Text(stringResource(R.string.levels_button))
+        }
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = onSettings) {
+            Text(stringResource(R.string.settings_button))
         }
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = onChangeLanguage) {
