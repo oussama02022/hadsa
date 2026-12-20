@@ -2,8 +2,8 @@ package app.hadsa
 
 import android.os.Bundle
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,11 +20,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,10 +35,12 @@ import androidx.compose.ui.unit.dp
 import app.hadsa.data.LevelRepository
 import app.hadsa.data.ProgressRepository
 import app.hadsa.domain.Level
-import app.hadsa.domain.LevelProgress
 import app.hadsa.domain.Progress
+import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
 import app.hadsa.domain.backTarget
+import app.hadsa.domain.needsLevels
+import app.hadsa.domain.resolveStartIndex
 import app.hadsa.ui.LevelMapScreen
 import app.hadsa.ui.PlayScreen
 import kotlinx.coroutines.launch
@@ -58,14 +62,29 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             MaterialTheme {
-                // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    var screen by remember {
+                    // T-111: الشاشة والفهرس يبقيان بعد إعادة إنشاء النشاط أو قتل العملية.
+                    var screen by rememberSaveable {
                         mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
                     }
-                    var levels by remember { mutableStateOf<List<Level>>(emptyList()) }
-                    var startIndex by remember { mutableStateOf(0) }
+                    var startIndex by rememberSaveable { mutableStateOf(RESUME) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
+
+                    // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
+                    // (القراءة على الخيط الرئيسي مؤقتة حتى T-112.)
+                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                    val needsLevels = screen.needsLevels()
+                    val levels: List<Level> = remember(language, needsLevels) {
+                        if (needsLevels) levelRepository.loadLevels("pack01", language) else emptyList()
+                    }
+
+                    // «استئناف» يُحسب مرة واحدة فقط؛ لو حُسب باستمرار لقفز اللاعب للمرحلة التالية لحظة النجاح.
+                    LaunchedEffect(screen, startIndex, levels, progress) {
+                        val current = progress
+                        if (screen == Screen.PLAY && startIndex == RESUME && levels.isNotEmpty() && current != null) {
+                            startIndex = resolveStartIndex(RESUME, levels.map { it.id }, current)
+                        }
+                    }
                     val scope = rememberCoroutineScope()
 
                     // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
@@ -74,6 +93,7 @@ class MainActivity : AppCompatActivity() {
                         backDestination?.let { screen = it }
                     }
 
+                    // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
                     Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                         when (screen) {
                             Screen.PICKER -> LanguagePickerScreen(
@@ -85,17 +105,10 @@ class MainActivity : AppCompatActivity() {
                             Screen.HOME -> HomeScreen(
                                 coins = progress?.coins,
                                 onPlay = {
-                                    val current = progress ?: return@HomeScreen
-                                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                    levels = levelRepository.loadLevels("pack01", language)
-                                    startIndex = LevelProgress.firstOpenIndex(levels.map { it.id }, current) ?: 0
+                                    startIndex = RESUME
                                     screen = Screen.PLAY
                                 },
-                                onLevels = {
-                                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
-                                    levels = levelRepository.loadLevels("pack01", language)
-                                    screen = Screen.MAP
-                                },
+                                onLevels = { screen = Screen.MAP },
                                 onChangeLanguage = { screen = Screen.PICKER },
                             )
                             Screen.MAP -> LevelMapScreen(
@@ -107,14 +120,19 @@ class MainActivity : AppCompatActivity() {
                                 },
                                 onBack = { screen = Screen.HOME },
                             )
-                            Screen.PLAY -> PlayScreen(
-                                levels = levels,
-                                startIndex = startIndex,
-                                onLevelSolved = { level ->
-                                    scope.launch { progressRepository.complete(level.id, level.coins) }
-                                },
-                                onExit = { screen = Screen.HOME },
-                            )
+                            Screen.PLAY -> {
+                                // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
+                                if (startIndex != RESUME && levels.isNotEmpty()) {
+                                    PlayScreen(
+                                        levels = levels,
+                                        startIndex = startIndex,
+                                        onLevelSolved = { level ->
+                                            scope.launch { progressRepository.complete(level.id, level.coins) }
+                                        },
+                                        onExit = { screen = Screen.HOME },
+                                    )
+                                }
+                            }
                         }
                     }
                 }

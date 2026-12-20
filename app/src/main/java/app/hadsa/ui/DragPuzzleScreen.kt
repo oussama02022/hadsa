@@ -5,9 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -66,11 +64,9 @@ fun DragPuzzleScreen(
         onRevealHint = { state = state.revealHint(level) },
         onNext = onNext,
         onExit = onExit,
-    ) {
+    ) { boardModifier ->
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(level.aspect.toFloat())
+            modifier = boardModifier
                 .onSizeChanged { boxSize = it }
                 .pointerInput(level.id) {
                     fun norm(o: Offset) = TouchLogic.normalizedTouch(
