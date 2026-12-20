@@ -79,6 +79,7 @@ fun PuzzleScaffold(
         ) {
             val fit = fitBoard(maxWidth.value, maxHeight.value, level.aspect)
             board(Modifier.size(fit.width.dp, fit.height.dp))
+            if (solved) SolveBurst(Modifier.size(fit.width.dp, fit.height.dp))
         }
 
         Spacer(Modifier.height(12.dp))
