@@ -52,6 +52,12 @@ fun rememberLevelImage(asset: String): ImageBitmap? {
     return state.value
 }
 
+/** T-112: يسخّن الذاكرة المؤقتة بصورة المرحلة التالية بنفس مقاس [rememberLevelImage]. */
+suspend fun prefetchLevelImage(context: android.content.Context, asset: String) {
+    val widthPx = context.resources.displayMetrics.widthPixels
+    sharedImageLoader(context.applicationContext).load(asset, widthPx, widthPx)
+}
+
 private var imageLoaderInstance: ImageLoader? = null
 
 private fun sharedImageLoader(appContext: android.content.Context): ImageLoader =

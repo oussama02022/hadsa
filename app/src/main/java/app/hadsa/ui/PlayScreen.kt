@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
@@ -41,6 +43,10 @@ fun PlayScreen(
     var index by remember(startIndex) { mutableIntStateOf(startIndex.coerceIn(0, levels.lastIndex)) }
     val level = levels[index]
     val isLast = index == levels.lastIndex
+    val context = LocalContext.current
+    LaunchedEffect(index, levels) {
+        levels.getOrNull(index + 1)?.let { prefetchLevelImage(context, it.asset) }
+    }
     when (level.type) {
         LevelType.TOUCH -> TouchPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
         LevelType.DRAG -> DragPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
