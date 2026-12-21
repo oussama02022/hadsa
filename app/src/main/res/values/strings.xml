@@ -22,6 +22,11 @@
     <string name="doubt_miss">Not here. Look again.</string>
     <string name="levels_button">Levels</string>
     <string name="levels_title">Levels</string>
+    <string name="level_n">Level %1$d</string>
+    <string name="level_state_completed">Completed</string>
+    <string name="level_state_open">Available</string>
+    <string name="level_state_locked">Locked</string>
+    <string name="level_locked_message">Finish the previous level first.</string>
     <string name="settings_button">Settings</string>
     <string name="settings_title">Settings</string>
     <string name="vibration_label">Vibration</string>

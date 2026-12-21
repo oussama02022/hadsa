@@ -22,6 +22,11 @@
     <string name="doubt_miss">ليس هنا. انظر مرة أخرى.</string>
     <string name="levels_button">المراحل</string>
     <string name="levels_title">المراحل</string>
+    <string name="level_n">المرحلة %1$d</string>
+    <string name="level_state_completed">مكتملة</string>
+    <string name="level_state_open">متاحة</string>
+    <string name="level_state_locked">مقفلة</string>
+    <string name="level_locked_message">أنهِ المرحلة السابقة أولاً.</string>
     <string name="settings_button">الإعدادات</string>
     <string name="settings_title">الإعدادات</string>
     <string name="vibration_label">الاهتزاز</string>
