@@ -25,8 +25,6 @@ data class DragPuzzleState(
     }
 }
 
-private val DEFAULT_WARM = WarmRadii(near = 0.30, close = 0.15)
-
 private fun DragSpec.slotFor(itemId: String): DragSlot = slots.first { it.accepts == itemId }
 
 fun DragPuzzleState.startDrag(level: Level, x: Double, y: Double): DragPuzzleState {
@@ -48,7 +46,7 @@ fun DragPuzzleState.moveTo(level: Level, x: Double, y: Double): DragPuzzleState 
     val cx = x.coerceIn(0.0, 1.0)
     val cy = y.coerceIn(0.0, 1.0)
     val slot = spec.slotFor(id)
-    val p = TouchLogic.classify(cx, cy, TouchSpec(slot.circle, DEFAULT_WARM), level.aspect)
+    val p = TouchLogic.classify(cx, cy, TouchSpec(slot.circle, spec.warm), level.aspect)
     // أثناء السحب لا نعلن «وجدتها» قبل الإفلات؛ أقصى ما نقوله «قريب جداً».
     val shown = if (p == Proximity.HIT) Proximity.CLOSE else p
     return copy(positions = positions + (id to (cx to cy)), proximity = shown)

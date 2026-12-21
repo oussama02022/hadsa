@@ -450,3 +450,25 @@ def test_every_real_doubt_level_has_nudge_texts_in_both_languages():
         for lang in ("ar", "en"):
             for dec in d["doubt"]["decoys"]:
                 assert d["text"][lang]["nudges"][dec["nudge"]].strip(), p.name
+
+
+# T-219: warmRadii اختياري في «اسحب»
+def _drag_level():
+    for p in sorted((ASSETS / "levels/pack01").glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d["type"] == "drag":
+            return d
+    raise AssertionError("no drag level")
+
+
+def test_drag_warm_radii_optional_and_valid_when_present():
+    d = _drag_level()
+    assert errs(d) == []
+    d["drag"]["warmRadii"] = {"near": 0.3, "close": 0.15}
+    assert errs(d) == []
+
+
+def test_drag_warm_radii_invalid_fails():
+    d = _drag_level()
+    d["drag"]["warmRadii"] = {"near": 0.1, "close": 0.2}
+    assert any("drag.warmRadii" in e for e in errs(d))
