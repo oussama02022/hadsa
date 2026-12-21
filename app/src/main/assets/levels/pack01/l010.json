@@ -17,7 +17,10 @@
         "هل الحل بين الخيارات فعلاً؟",
         "ابحث عن مكان آخر في الصورة."
       ],
-      "aha": "أحياناً الحل ليس بين الخيارات."
+      "aha": "أحياناً الحل ليس بين الخيارات.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The right answer",
@@ -27,13 +30,16 @@
         "Is the answer really among the options?",
         "Look for another place in the picture."
       ],
-      "aha": "Sometimes the answer isn't among the options."
+      "aha": "Sometimes the answer isn't among the options.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 5
   },
-  "contentVersion": 2,
+  "contentVersion": 3,
   "doubt": {
     "decoys": [
       {

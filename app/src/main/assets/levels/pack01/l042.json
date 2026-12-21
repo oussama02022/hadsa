@@ -17,7 +17,10 @@
         "ما يرتفع فوقها صغير.",
         "ابحث عن راية."
       ],
-      "aha": "أعلى نقطة كانت راية فوق كل شيء."
+      "aha": "أعلى نقطة كانت راية فوق كل شيء.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The highest point",
@@ -27,13 +30,16 @@
         "What rises above them is small.",
         "Look for a flag."
       ],
-      "aha": "The highest point was a flag above everything."
+      "aha": "The highest point was a flag above everything.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 8
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

@@ -17,7 +17,10 @@
         "ابحث عن رقم صغير.",
         "هل تذكر 8؟"
       ],
-      "aha": "الرقم الزوجي كان صغيراً في الزاوية."
+      "aha": "الرقم الزوجي كان صغيراً في الزاوية.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The only even",
@@ -27,13 +30,16 @@
         "Look for a small number.",
         "Do you remember 8?"
       ],
-      "aha": "The even number was small, in a corner."
+      "aha": "The even number was small, in a corner.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 12
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

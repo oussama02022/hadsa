@@ -17,7 +17,10 @@
         "هل يوجد نور من مصدر آخر؟",
         "ابحث عن ستارة."
       ],
-      "aha": "النافذة كانت وراء الستارة، فالضوء من خارج الغرفة."
+      "aha": "النافذة كانت وراء الستارة، فالضوء من خارج الغرفة.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The dark room",
@@ -27,13 +30,16 @@
         "Is there light from another source?",
         "Look for a curtain."
       ],
-      "aha": "The window was behind the curtain: the light came from outside."
+      "aha": "The window was behind the curtain: the light came from outside.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 8
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

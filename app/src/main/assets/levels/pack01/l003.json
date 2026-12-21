@@ -17,7 +17,10 @@
         "فكّر في بُعد كل شيء عن الكاميرا.",
         "الأكبر في الصورة ليس بالضرورة الأكبر فعلاً."
       ],
-      "aha": "القرب يخدع العين."
+      "aha": "القرب يخدع العين.",
+      "nudges": {
+        "close_to_camera": "هو فقط أقرب إلى الكاميرا. هل هو فعلاً الأكبر؟"
+      }
     },
     "en": {
       "title": "Touch the biggest",
@@ -27,7 +30,10 @@
         "Think about how far each thing is from the camera.",
         "The biggest in the picture may not be the biggest in reality."
       ],
-      "aha": "Being close fools the eye."
+      "aha": "Being close fools the eye.",
+      "nudges": {
+        "close_to_camera": "Just closer to the camera. Is it really the biggest?"
+      }
     }
   },
   "doubt": {
@@ -49,5 +55,5 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 2
+  "contentVersion": 3
 }

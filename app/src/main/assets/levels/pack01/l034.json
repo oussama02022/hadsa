@@ -17,7 +17,10 @@
         "المفتاح بلون الجدار تقريباً.",
         "حدّق في المساحة الفارغة."
       ],
-      "aha": "المفتاح كان بلون الجدار تقريباً."
+      "aha": "المفتاح كان بلون الجدار تقريباً.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The camouflaged key",
@@ -27,13 +30,16 @@
         "The key is almost the wall's color.",
         "Stare at the empty space."
       ],
-      "aha": "The key was almost the wall's color."
+      "aha": "The key was almost the wall's color.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 12
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

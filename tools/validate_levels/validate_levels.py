@@ -19,6 +19,7 @@ TEXT_FIELDS = ("title", "instruction", "aha")
 # --- حدود الفاحص v1.1 (T-114) ---
 MIN_TARGET_RADIUS = 0.055          # أصغر نصف قطر هدف مقبول (نسبة من عرض الصورة)
 MAX_IMAGE_BYTES = 150 * 1024
+MAX_NUDGE = 120                    # أقصى طول لنص تلميح الفخ
 IMAGE_EXTENSIONS = {".webp", ".png", ".jpg", ".jpeg"}
 ASPECT_TOLERANCE = 0.01            # 1%
 MAX_LEN = {"instruction": 90, "hint": 120, "aha": 100}
@@ -343,6 +344,14 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
                 _check_circle(d, f"doubt.decoys[{i}]", errs)
                 if not isinstance(d.get("nudge"), str) or not d["nudge"].strip():
                     errs.append(f"doubt.decoys[{i}].nudge: فارغ")
+                else:
+                    for lang in ("ar", "en"):
+                        nt = ((data.get("text") or {}).get(lang) or {}).get("nudges")
+                        txt = nt.get(d["nudge"]) if isinstance(nt, dict) else None
+                        if not isinstance(txt, str) or not txt.strip():
+                            errs.append(f"text.{lang}.nudges[{d['nudge']!r}]: نص تلميح الفخ ناقص (T-218)")
+                        elif len(txt) > MAX_NUDGE:
+                            errs.append(f"text.{lang}.nudges[{d['nudge']!r}]: أطول من {MAX_NUDGE} حرفاً")
         ans = b.get("answer") if isinstance(b, dict) else None
         _check_target_size(ans, "doubt.answer", errs)
         if aspect:

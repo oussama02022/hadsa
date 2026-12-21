@@ -17,7 +17,10 @@
         "هل نظرتَ إلى الزوايا؟",
         "الأحمر صغير جداً."
       ],
-      "aha": "الزر الأحمر كان صغيراً في الزاوية."
+      "aha": "الزر الأحمر كان صغيراً في الزاوية.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The red button",
@@ -27,13 +30,16 @@
         "Did you look at the corners?",
         "The red one is very small."
       ],
-      "aha": "The red button was tiny, in a corner."
+      "aha": "The red button was tiny, in a corner.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 8
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {
