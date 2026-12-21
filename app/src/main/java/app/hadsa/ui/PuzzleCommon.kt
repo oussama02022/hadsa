@@ -1,7 +1,9 @@
 package app.hadsa.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,6 +52,12 @@ fun rememberLevelImage(asset: String): ImageBitmap? {
         value = loader.load(asset, widthPx, widthPx)?.asImageBitmap()
     }
     return state.value
+}
+
+/** T-112: هيكل رمادي بمقاس اللوحة حتى تجهز الصورة. */
+@Composable
+fun ImagePlaceholder() {
+    Box(Modifier.fillMaxSize().background(Color(0xFF2A2A33)))
 }
 
 /** T-112: يسخّن الذاكرة المؤقتة بصورة المرحلة التالية بنفس مقاس [rememberLevelImage]. */

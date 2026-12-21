@@ -87,6 +87,8 @@ fun DoubtPuzzleScreen(
         ) {
             if (image != null) {
                 Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
+            } else {
+                ImagePlaceholder()
             }
             val tap = state.lastTap
             if (tap != null && result != null) {
