@@ -17,10 +17,18 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
@@ -38,6 +46,8 @@ fun LevelMapScreen(
     onBack: () -> Unit,
 ) {
     val statuses = LevelProgress.statuses(levels.map { it.id }, progress)
+    // T-220: لمس مقفلة يعرض سطراً قصيراً يشرح السبب (لا اهتزاز ولا عقوبة)؛ ويزول عند فتح مرحلة.
+    var showLockedMessage by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -51,10 +61,24 @@ fun LevelMapScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             itemsIndexed(levels) { index, _ ->
-                LevelTile(index = index, status = statuses[index], onOpen = { onOpen(index) })
+                LevelTile(
+                    index = index,
+                    status = statuses[index],
+                    onOpen = {
+                        showLockedMessage = false
+                        onOpen(index)
+                    },
+                    onLockedTap = { showLockedMessage = true },
+                )
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = if (showLockedMessage) stringResource(R.string.level_locked_message) else "",
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.height(24.dp),
+        )
+        Spacer(Modifier.height(4.dp))
         OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
     }
 }
@@ -62,7 +86,7 @@ fun LevelMapScreen(
 private val DoneGreen = Color(0xFF3DBE6B)
 
 @Composable
-private fun LevelTile(index: Int, status: LevelStatus, onOpen: () -> Unit) {
+private fun LevelTile(index: Int, status: LevelStatus, onOpen: () -> Unit, onLockedTap: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val (fill, ink) = when (status) {
         LevelStatus.COMPLETED -> DoneGreen.copy(alpha = 0.22f) to scheme.onSurface
@@ -70,16 +94,27 @@ private fun LevelTile(index: Int, status: LevelStatus, onOpen: () -> Unit) {
         LevelStatus.LOCKED -> scheme.onSurface.copy(alpha = 0.08f) to scheme.onSurface.copy(alpha = 0.45f)
     }
     val border = if (status == LevelStatus.COMPLETED) BorderStroke(2.dp, DoneGreen) else null
+    // T-220: قارئ الشاشة يقرأ «المرحلة N» وحالتها (مكتملة/متاحة/مقفلة) لا الرمز.
+    val label = stringResource(R.string.level_n, index + 1)
+    val state = stringResource(
+        when (status) {
+            LevelStatus.COMPLETED -> R.string.level_state_completed
+            LevelStatus.OPEN -> R.string.level_state_open
+            LevelStatus.LOCKED -> R.string.level_state_locked
+        },
+    )
     Surface(
-        onClick = onOpen,
-        enabled = status != LevelStatus.LOCKED,
+        onClick = if (status == LevelStatus.LOCKED) onLockedTap else onOpen,
         shape = MaterialTheme.shapes.medium,
         color = fill,
         contentColor = ink,
         border = border,
-        modifier = Modifier.aspectRatio(1f),
+        modifier = Modifier.aspectRatio(1f).semantics {
+            contentDescription = label
+            stateDescription = state
+        },
     ) {
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().clearAndSetSemantics {}) {
             when (status) {
                 LevelStatus.LOCKED -> Text("🔒", style = MaterialTheme.typography.titleLarge)
                 LevelStatus.OPEN -> Text("${index + 1}", style = MaterialTheme.typography.headlineSmall)
