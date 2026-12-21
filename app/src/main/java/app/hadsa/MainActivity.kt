@@ -27,6 +27,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -90,12 +91,15 @@ class MainActivity : AppCompatActivity() {
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
 
                     // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
-                    // (القراءة على الخيط الرئيسي مؤقتة حتى T-112.)
+                    // T-112: القراءة على خيط IO؛ تبقى `null` حتى تجهز (الخريطة واللعب تنتظران).
                     val language = languageStore.chosen() ?: AppLanguage.ENGLISH
                     val needsLevels = screen.needsLevels()
-                    val loadReport: LoadReport = remember(language, needsLevels) {
-                        if (needsLevels) levelRepository.loadReport("pack01", language) else LoadReport.EMPTY
+                    val loadedReport: LoadReport? by produceState<LoadReport?>(null, language, needsLevels) {
+                        value = null
+                        value = if (needsLevels) levelRepository.loadReport("pack01", language) else LoadReport.EMPTY
                     }
+                    val loadReport: LoadReport = loadedReport ?: LoadReport.EMPTY
+                    val levelsLoaded = loadedReport != null
                     val levels: List<Level> = loadReport.levels
 
                     // «استئناف» يُحسب مرة واحدة فقط؛ لو حُسب باستمرار لقفز اللاعب للمرحلة التالية لحظة النجاح.
@@ -160,15 +164,17 @@ class MainActivity : AppCompatActivity() {
                                         onBack = { screen = Screen.HOME },
                                     )
                                 }
-                                Screen.MAP -> LevelMapScreen(
-                                    levels = levels,
-                                    progress = progress ?: Progress(),
-                                    onOpen = { index ->
-                                        startIndex = index
-                                        screen = Screen.PLAY
-                                    },
-                                    onBack = { screen = Screen.HOME },
-                                )
+                                Screen.MAP -> if (levelsLoaded) {
+                                    LevelMapScreen(
+                                        levels = levels,
+                                        progress = progress ?: Progress(),
+                                        onOpen = { index ->
+                                            startIndex = index
+                                            screen = Screen.PLAY
+                                        },
+                                        onBack = { screen = Screen.HOME },
+                                    )
+                                }
                                 Screen.PLAY -> {
                                     // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
                                     if (startIndex != RESUME && levels.isNotEmpty()) {
