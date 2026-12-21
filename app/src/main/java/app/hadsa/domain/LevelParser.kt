@@ -47,7 +47,9 @@ object LevelParser {
     private fun parseDrag(o: JSONObject): DragSpec {
         val items = o.getJSONArray("items")
         val slots = o.getJSONArray("slots")
-        return DragSpec(
+        val warm = o.optJSONObject("warmRadii")?.let { WarmRadii(it.getDouble("near"), it.getDouble("close")) }
+            ?: DEFAULT_DRAG_WARM
+        val spec = DragSpec(
             items = List(items.length()) {
                 val i = items.getJSONObject(it)
                 DragItem(i.getString("id"), i.getDouble("startX"), i.getDouble("startY"))
@@ -56,7 +58,14 @@ object LevelParser {
                 val s = slots.getJSONObject(it)
                 DragSlot(s.getString("id"), Circle(s.getDouble("x"), s.getDouble("y"), s.getDouble("radius")), s.getString("accepts"))
             },
+            warm = warm,
         )
+        // T-219: خطأ قراءة واضح بدل استثناء أثناء اللعب.
+        val itemIds = spec.items.map { it.id }
+        require(itemIds.toSet().size == itemIds.size) { "drag.items: معرّف عنصر مكرر" }
+        itemIds.forEach { id -> require(spec.slots.any { it.accepts == id }) { "drag: العنصر $id بلا خانة تقبله" } }
+        spec.slots.forEach { s -> require(s.accepts in itemIds) { "drag: الخانة ${s.id} تقبل عنصراً غير موجود (${s.accepts})" } }
+        return spec
     }
 
     private fun parseDoubt(o: JSONObject): DoubtSpec {

@@ -88,6 +88,14 @@ fun DragPuzzleScreen(
             } else {
                 ImagePlaceholder()
             }
+            // T-219: كائن Paint واحد يُعاد استعماله بدل إنشائه في كل إطار.
+            val paint = remember {
+                Paint().apply {
+                    textAlign = Paint.Align.CENTER
+                    color = android.graphics.Color.WHITE
+                    isAntiAlias = true
+                }
+            }
             Canvas(Modifier.fillMaxSize()) {
                 val w = size.width
                 val h = size.height
@@ -101,12 +109,7 @@ fun DragPuzzleScreen(
                     drawCircle(color = color, radius = r, center = c, style = Stroke(width = if (active) 8f else 3f))
                 }
                 // العناصر: دوائر ملوّنة مرقّمة (مؤقتة حتى تتوفر رسوم حقيقية).
-                val paint = Paint().apply {
-                    textAlign = Paint.Align.CENTER
-                    textSize = (DRAG_PICK_RADIUS * w * 0.9).toFloat()
-                    color = android.graphics.Color.WHITE
-                    isAntiAlias = true
-                }
+                paint.textSize = (DRAG_PICK_RADIUS * w * 0.9).toFloat()
                 spec.items.forEachIndexed { i, item ->
                     val pos = state.positions.getValue(item.id)
                     val c = Offset((pos.first * w).toFloat(), (pos.second * h).toFloat())

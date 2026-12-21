@@ -301,6 +301,10 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
         if not (isinstance(slots, list) and slots):
             errs.append("drag.slots: قائمة غير فارغة")
             slots = []
+        w = b.get("warmRadii") if isinstance(b, dict) else None
+        if w is not None and (not isinstance(w, dict) or not all(_in01(w.get(k)) for k in ("near", "close"))
+                              or not w["near"] > w["close"]):
+            errs.append("drag.warmRadii: يلزم near وclose بين 0 و1 وnear > close")
         item_ids = []
         for i, it in enumerate(items):
             _check_circle(it and {"x": it.get("startX"), "y": it.get("startY")},

@@ -13,7 +13,10 @@ data class DragItem(val id: String, val startX: Double, val startY: Double)
 
 data class DragSlot(val id: String, val circle: Circle, val accepts: String)
 
-data class DragSpec(val items: List<DragItem>, val slots: List<DragSlot>)
+/** [warm] اختياري في ملف المرحلة؛ الافتراضي [DEFAULT_DRAG_WARM] (T-219). */
+data class DragSpec(val items: List<DragItem>, val slots: List<DragSlot>, val warm: WarmRadii = DEFAULT_DRAG_WARM)
+
+val DEFAULT_DRAG_WARM = WarmRadii(near = 0.30, close = 0.15)
 
 /** الجواب الظاهر الخاطئ؛ الضغط عليه يعطي تلميحاً [nudge] (مفتاح) لا عقوبة. */
 data class Decoy(val circle: Circle, val nudge: String)
