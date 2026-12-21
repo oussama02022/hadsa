@@ -5,6 +5,13 @@ fun interface MonotonicClock {
     fun nowMs(): Long
 }
 
+/** الميلي ثواني إلى ثوانٍ صحيحة بالتقريب لأعلى (للعرض: 1 ms ← 1 ث، 0 ← 0). */
+fun ceilSeconds(ms: Long): Int = if (ms <= 0L) 0 else ((ms + 999L) / 1000L).toInt()
+
+/** مهلات تلميحات مرحلة فيها [hintCount] تلميحاً: القيم الافتراضية ثم تكرار آخرها إن زاد العدد. */
+fun cooldownsFor(hintCount: Int): List<Long> =
+    List(hintCount.coerceAtLeast(1)) { HintCooldown.DEFAULT_COOLDOWNS_MS.getOrElse(it) { HintCooldown.DEFAULT_COOLDOWNS_MS.last() } }
+
 /**
  * مهلة التلميحات المتدرجة (T-216، انظر `docs/ECONOMY.md` القسم 3).
  *
