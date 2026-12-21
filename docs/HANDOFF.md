@@ -55,6 +55,12 @@
 - روابط: PR / فرع
 ```
 
+### 2026-12-21 — Claude / المسار A + D — T-120 (ملف الفهرس)
+- ما أُنجز: `assets/levels/manifest.json` (فصل واحد `ch01` بالمراحل الـ49 بترتيبها؛ عنوان الفصل «الفصل الأول / Chapter 1» مؤقت يستحق مراجعة). `domain/Manifest.kt` (`ManifestParser` و`Manifest.levelPaths()` و`buildLoadReport(manifest, files, tag)` بترتيب الفهرس؛ الملف المفقود أو الفاسد يدخل في المشاكل). `LevelRepository.loadReport(language)` يقرأ الفهرس فلا `"pack01"` في كود التطبيق الرئيسي. الفاحص: `validate_manifest` (كل مرحلة مذكورة موجودة، وكل ملف مذكور، بلا تكرار، و`order` يطابق موضعه في الفهرس، وعنوان بلغتين) ويُستثنى `manifest.json` من فحص المراحل. **تنبيه للوكلاء:** مرحلة جديدة تحتاج الآن سطراً في الفهرس، وإلا فشل الفاحص و`ManifestTest`. مصنع المراحل `tools/level_factory` لا يكتب الفهرس بعد (لم أعدّله).
+- ما اختُبر وكيف: `pytest tools/validate_levels` → 60 passed (8 جديدة)، والفاحص على المستودع: 50 سليم (49 مرحلة + الفهرس). اختبارات Kotlin (`ManifestTest`، 7 منها حزمة ثانية وهمية) لم أشغّلها محلياً؛ الاعتماد على CI.
+- ما لم يُختبر: لا جهاز (لا 📱). اختبارات وحدة الأندرويد ما زالت تقرأ `levels/pack01/` مباشرة (`LevelParserTest` وغيرها). `LevelContentTest` و`LoadReportTest` يستعملان `buildLoadReport` القديمة وهي باقية.
+- روابط: فرع `feature/t120-manifest`
+
 ### 2026-12-21 — Claude / المسار A — T-112 (هيكل رمادي وStrictMode)
 - ما أُنجز: `ImagePlaceholder()` (مستطيل رمادي) يظهر في الشاشات الثلاث حتى تجهز الصورة؛ وStrictMode في debug فقط (`detectDiskReads/Writes` مع `penaltyLog` فقط، لا إنهاء، لأن DataStore قد يُسجَّل).
 - ما اختُبر وكيف: لم أشغّل `gradle`؛ الاعتماد على CI.

@@ -323,3 +323,71 @@ def test_short_texts_do_not_trigger_length_warning():
     d["text"]["ar"]["title"] = "ا"
     d["text"]["en"]["title"] = "a" * 15
     assert not any("text.title" in x for x in v.level_warnings(d))
+
+
+# T-120: ملف الفهرس
+def _manifest(root):
+    return json.loads((root / "levels/manifest.json").read_text(encoding="utf-8"))
+
+
+def _save_manifest(root, m):
+    (root / "levels/manifest.json").write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+
+
+def test_real_manifest_valid():
+    assert v.validate_manifest(ASSETS) == []
+
+
+def test_manifest_is_not_validated_as_a_level(tmp_path):
+    root = copy_assets(tmp_path)
+    assert "levels/manifest.json" not in v.validate_assets(root)
+
+
+def test_manifest_missing(tmp_path):
+    root = copy_assets(tmp_path)
+    (root / "levels/manifest.json").unlink()
+    assert any("غير موجود" in e for e in v.validate_manifest(root))
+
+
+def test_manifest_lists_missing_level_file(tmp_path):
+    root = copy_assets(tmp_path)
+    m = _manifest(root)
+    m["chapters"][0]["levels"].append("p01_l999")
+    _save_manifest(root, m)
+    assert any("p01_l999" in e and "غير موجود" in e for e in v.validate_manifest(root))
+
+
+def test_manifest_unlisted_level_file(tmp_path):
+    root = copy_assets(tmp_path)
+    m = _manifest(root)
+    m["chapters"][0]["levels"].remove("p01_l010")
+    _save_manifest(root, m)
+    assert any("غير مذكور" in e and "l010" in e for e in v.validate_manifest(root))
+
+
+def test_manifest_duplicate_level(tmp_path):
+    root = copy_assets(tmp_path)
+    m = _manifest(root)
+    m["chapters"][0]["levels"].append("p01_l001")
+    _save_manifest(root, m)
+    assert any("مكررة" in e for e in v.validate_manifest(root))
+
+
+def test_manifest_order_mismatch(tmp_path):
+    root = copy_assets(tmp_path)
+    m = _manifest(root)
+    lv = m["chapters"][0]["levels"]
+    lv[0], lv[1] = lv[1], lv[0]
+    _save_manifest(root, m)
+    assert any("order" in e for e in v.validate_manifest(root))
+
+
+def test_manifest_bad_version_and_title(tmp_path):
+    root = copy_assets(tmp_path)
+    m = _manifest(root)
+    m["chapters"][0]["title"] = {"ar": "", "en": "x"}
+    _save_manifest(root, m)
+    assert any("title" in e for e in v.validate_manifest(root))
+    m["manifestVersion"] = 2
+    _save_manifest(root, m)
+    assert v.validate_manifest(root) == ["manifestVersion يجب أن يكون 1"]
