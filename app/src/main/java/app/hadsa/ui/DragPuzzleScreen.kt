@@ -85,6 +85,8 @@ fun DragPuzzleScreen(
         ) {
             if (image != null) {
                 Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
+            } else {
+                ImagePlaceholder()
             }
             Canvas(Modifier.fillMaxSize()) {
                 val w = size.width

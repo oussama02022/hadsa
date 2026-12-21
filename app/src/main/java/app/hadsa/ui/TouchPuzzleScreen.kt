@@ -77,6 +77,8 @@ fun TouchPuzzleScreen(
         ) {
             if (image != null) {
                 Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
+            } else {
+                ImagePlaceholder()
             }
             val tap = state.lastTap
             val prox = state.proximity

@@ -67,6 +67,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var settingsRepository: SettingsRepository
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // T-112: في debug فقط، أي قراءة/كتابة قرص على الخيط الرئيسي تظهر في Logcat (تسجيل لا إنهاء).
+        if (BuildConfig.DEBUG) {
+            android.os.StrictMode.setThreadPolicy(
+                android.os.StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().penaltyLog().build(),
+            )
+        }
         // T-119: التطبيق يمتد تحت شريطي الحالة والتنقل (إجباري من Android 15)،
         // والمحتوى يُزاح لتفادي تداخله مع الأشرطة والقصّات.
         // خلفية اللعبة داكنة دائماً، فأيقونات الأشرطة فاتحة بصرف النظر عن وضع النظام.
