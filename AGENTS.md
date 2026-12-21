@@ -46,8 +46,8 @@
 ```
 python3 tools/validate_levels/validate_levels.py
 python3 -m pip install pytest && python3 -m pytest tools/validate_levels -q
-gradle testDebugUnitTest      # CI يستعمل gradle 8.11.1؛ لا يوجد gradlew في المستودع بعد (T-121)
-gradle assembleDebug
+./gradlew testDebugUnitTest      # الـ wrapper على Gradle 8.11.1 (CI ما زال يستعمل gradle المثبَّت؛ تحويله إلى ./gradlew يحتاج تعديل workflow ويحتاج رمزاً بصلاحية workflows، مع T-115)
+./gradlew assembleDebug
 ```
 
 إن لم يتوفر Android SDK في بيئتك فاعتمد على GitHub Actions (`.github/workflows/android-ci.yml`) وأرفق رابط التشغيل في الـ PR. **لا تدّعِ أنك شغّلت البناء إن لم تفعل.**
