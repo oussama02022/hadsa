@@ -13,8 +13,9 @@
       "title": "كوب الشاي",
       "instruction": "أين كوب الشاي؟",
       "hints": [
+        "تأمّل الأشياء الصغيرة على السفرة.",
         "ابحث قرب الإبريق.",
-        "انظر إلى الجهة اليمنى من السفرة."
+        "انظر خلف الإبريق، في الجهة اليمنى."
       ],
       "aha": "كان خلف الإبريق."
     },
@@ -22,8 +23,9 @@
       "title": "The tea glass",
       "instruction": "Where is the tea glass?",
       "hints": [
+        "Look closely at the small things on the table.",
         "Look near the teapot.",
-        "Check the right side of the table."
+        "Check behind the teapot, on the right side."
       ],
       "aha": "It was hiding behind the teapot."
     }
@@ -43,5 +45,5 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1
+  "contentVersion": 2
 }

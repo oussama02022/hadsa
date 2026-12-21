@@ -13,7 +13,8 @@
       "title": "السوق",
       "instruction": "أين ثمرة الرمان بين الفواكه؟",
       "hints": [
-        "ابحث عن لون أغمق من حوله.",
+        "قارن ألوان الثمار بعناية.",
+        "ابحث عن لون أغمق من حولها.",
         "انظر إلى الصندوق السفلي."
       ],
       "aha": "لونها أغمق قليلاً."
@@ -22,6 +23,7 @@
       "title": "The market",
       "instruction": "Where is the pomegranate among the fruit?",
       "hints": [
+        "Compare the colors of the fruit carefully.",
         "Look for a color darker than the rest.",
         "Check the lower crate."
       ],
@@ -31,7 +33,7 @@
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "touch": {
     "target": {
       "shape": "circle",

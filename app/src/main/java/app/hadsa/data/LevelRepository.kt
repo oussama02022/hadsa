@@ -4,25 +4,33 @@ import android.content.Context
 import android.util.Log
 import app.hadsa.AppLanguage
 import app.hadsa.domain.Level
-import app.hadsa.domain.LevelParser
-import app.hadsa.domain.LevelType
+import app.hadsa.domain.LoadReport
+import app.hadsa.domain.buildLoadReport
 
 class LevelRepository(private val context: Context) {
 
-    /** مراحل الحزمة المدعومة، مرتبة. الأنواع التي لم تُبنَ شاشتها بعد تُتجاهل. */
-    fun loadLevels(packId: String, language: AppLanguage): List<Level> {
+    /**
+     * مراحل الحزمة مرتبة مع تقرير بالمشاكل (T-117). الملف الذي يفشل تحليله لا يُسقَط بصمت:
+     * يظهر في [LoadReport.problems] ويُسجَّل في Logcat.
+     */
+    fun loadReport(packId: String, language: AppLanguage): LoadReport {
         val dir = "levels/$packId"
-        val files = context.assets.list(dir).orEmpty().filter { it.endsWith(".json") }
-        return files.mapNotNull { name ->
+        val names = context.assets.list(dir).orEmpty().filter { it.endsWith(".json") }
+        val files = names.mapNotNull { name ->
             runCatching {
-                val json = context.assets.open("$dir/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
-                LevelParser.parse(json, language.tag)
-            }.onFailure { Log.w(TAG, "تعذّر قراءة المرحلة $name", it) }.getOrNull()
-        }.filter { it.type in SUPPORTED }.sortedBy { it.order }
+                name to context.assets.open("$dir/$name").bufferedReader(Charsets.UTF_8).use { it.readText() }
+            }.onFailure { Log.w(TAG, "تعذّر فتح الملف $name", it) }.getOrNull()
+        }.toMap()
+        val report = buildLoadReport(files, language.tag)
+        val unreadable = names.size - files.size
+        report.problems.forEach { Log.w(TAG, "مرحلة مُسقَطة: ${it.file} — ${it.reason}") }
+        if (unreadable > 0) Log.w(TAG, "$unreadable ملف لم يُفتح")
+        return report
     }
 
+    fun loadLevels(packId: String, language: AppLanguage): List<Level> = loadReport(packId, language).levels
+
     private companion object {
-        val SUPPORTED = setOf(LevelType.TOUCH, LevelType.DRAG, LevelType.DOUBT)
         const val TAG = "LevelRepository"
     }
 }

@@ -40,6 +40,7 @@ import app.hadsa.data.ProgressRepository
 import app.hadsa.data.SettingsRepository
 import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
+import app.hadsa.domain.LoadReport
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
@@ -52,6 +53,7 @@ import app.hadsa.ui.LocalHapticProfile
 import app.hadsa.ui.LocalVibrationEnabled
 import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
+import app.hadsa.ui.debug.LoadProblemsBanner
 import app.hadsa.ui.debug.TuningScreen
 import kotlinx.coroutines.launch
 
@@ -86,9 +88,10 @@ class MainActivity : AppCompatActivity() {
                     // (القراءة على الخيط الرئيسي مؤقتة حتى T-112.)
                     val language = languageStore.chosen() ?: AppLanguage.ENGLISH
                     val needsLevels = screen.needsLevels()
-                    val levels: List<Level> = remember(language, needsLevels) {
-                        if (needsLevels) levelRepository.loadLevels("pack01", language) else emptyList()
+                    val loadReport: LoadReport = remember(language, needsLevels) {
+                        if (needsLevels) levelRepository.loadReport("pack01", language) else LoadReport.EMPTY
                     }
+                    val levels: List<Level> = loadReport.levels
 
                     // «استئناف» يُحسب مرة واحدة فقط؛ لو حُسب باستمرار لقفز اللاعب للمرحلة التالية لحظة النجاح.
                     LaunchedEffect(screen, startIndex, levels, progress) {
@@ -174,6 +177,10 @@ class MainActivity : AppCompatActivity() {
                                         )
                                     }
                                 }
+                            }
+                            // T-117: شريط تحذير في debug فقط إن أُسقطت مراحل عند التحميل (يظهر في شاشتي الخريطة واللعب).
+                            if (BuildConfig.DEBUG && loadReport.problems.isNotEmpty()) {
+                                LoadProblemsBanner(loadReport.problems, Modifier.align(Alignment.TopCenter))
                             }
                         }
                     }
