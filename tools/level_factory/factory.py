@@ -323,6 +323,15 @@ def doubt_scene(bg, decoys, answer_pos, draw_answer, draw_decoy):
     return img
 
 
+# نصوص تلميح الفخ لمفتاح "all_wrong" التي يولّدها المصنع (T-218)؛ تُكتب في text.<lang>.nudges.
+NUDGES = {
+    "all_wrong": {
+        "ar": "كل الخيارات هنا خاطئة. ابحث خارجها.",
+        "en": "Every option here is wrong. Look beyond them.",
+    },
+}
+
+
 def doubt_spec(decoys, ans, r_decoy=0.1, r_ans=0.07):
     return {"type": "doubt", "decoys": [{"x": x, "y": y, "radius": r_decoy, "nudge": "all_wrong"} for x, y in decoys],
             "answer": {"shape": "circle", "x": ans[0], "y": ans[1], "radius": r_ans}}
@@ -556,6 +565,12 @@ def build(root, start, ideas):
             "text": {"ar": ar, "en": en},
             "reward": {"coins": 5 if diff == "easy" else 8 if diff == "medium" else 12}, "contentVersion": 1,
         }
+        if kind == "doubt":
+            for lang in ("ar", "en"):
+                lvl["text"][lang] = dict(lvl["text"][lang])
+                lvl["text"][lang]["nudges"] = {
+                    k: NUDGES[k][lang] for k in sorted({d["nudge"] for d in spec["decoys"]})
+                }
         if kind == "touch":
             lvl["touch"] = {"target": {"shape": "circle", "x": spec["x"], "y": spec["y"], "radius": 0.07},
                             "warmRadii": {"near": 0.3, "close": 0.15}}

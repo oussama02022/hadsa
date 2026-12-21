@@ -17,7 +17,10 @@
         "الأخضر صغير.",
         "انظر إلى الأطراف."
       ],
-      "aha": "الدائرة الخضراء كانت صغيرة عند الطرف."
+      "aha": "الدائرة الخضراء كانت صغيرة عند الطرف.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The green dot",
@@ -27,13 +30,16 @@
         "The green one is small.",
         "Look at the edges."
       ],
-      "aha": "The green circle was small, at the edge."
+      "aha": "The green circle was small, at the edge.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 5
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

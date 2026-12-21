@@ -17,7 +17,10 @@
         "هل يوجد ما هو أقل من الصفر؟",
         "ابحث عن علامة ناقص."
       ],
-      "aha": "الأصغر كان الرقم السالب الصغير."
+      "aha": "الأصغر كان الرقم السالب الصغير.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "The smallest",
@@ -27,13 +30,16 @@
         "Is anything below zero?",
         "Look for a minus sign."
       ],
-      "aha": "The smallest was the small negative number."
+      "aha": "The smallest was the small negative number.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 12
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

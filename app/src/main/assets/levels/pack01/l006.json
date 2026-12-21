@@ -17,7 +17,10 @@
         "ما مصدر الضوء فعلاً؟",
         "ليس كل الضوء من المصباح؛ انظر إلى النافذة."
       ],
-      "aha": "الشمس مصدر الضوء، أغلق الستارة."
+      "aha": "الشمس مصدر الضوء، أغلق الستارة.",
+      "nudges": {
+        "switch_dead": "لا يستجيب. هل هذا فعلاً مصدر الضوء؟"
+      }
     },
     "en": {
       "title": "The lamp",
@@ -27,13 +30,16 @@
         "What is the light really coming from?",
         "Not all the light comes from the lamp; look at the window."
       ],
-      "aha": "The sun is the light source. Close the curtain."
+      "aha": "The sun is the light source. Close the curtain.",
+      "nudges": {
+        "switch_dead": "It doesn't respond. Is that really the light's source?"
+      }
     }
   },
   "reward": {
     "coins": 5
   },
-  "contentVersion": 2,
+  "contentVersion": 3,
   "doubt": {
     "decoys": [
       {

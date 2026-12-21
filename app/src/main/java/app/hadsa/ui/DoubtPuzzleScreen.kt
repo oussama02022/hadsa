@@ -27,13 +27,6 @@ import app.hadsa.domain.TouchLogic
 import app.hadsa.domain.onTap
 import app.hadsa.domain.revealHint
 
-private fun nudgeText(key: String): Int = when (key) {
-    "close_to_camera" -> R.string.doubt_nudge_close_to_camera
-    "switch_dead" -> R.string.doubt_nudge_switch_dead
-    "all_wrong" -> R.string.doubt_nudge_all_wrong
-    else -> R.string.doubt_nudge_generic
-}
-
 @Composable
 fun DoubtPuzzleScreen(
     level: Level,
@@ -51,7 +44,7 @@ fun DoubtPuzzleScreen(
 
     val result = state.lastResult
     val message = when (result) {
-        is DoubtTap.Decoy -> stringResource(nudgeText(result.nudge))
+        is DoubtTap.Decoy -> level.text.nudges[result.nudge] ?: stringResource(R.string.doubt_nudge_generic)
         DoubtTap.Miss -> stringResource(R.string.doubt_miss)
         DoubtTap.Answer -> stringResource(R.string.feedback_found)
         null -> null

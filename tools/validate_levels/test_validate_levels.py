@@ -402,3 +402,51 @@ def test_factory_register_in_manifest_is_idempotent(tmp_path):
     assert factory.register_in_manifest(root, ["p01_l001", "p01_l500"]) == ["p01_l500"]
     assert factory.register_in_manifest(root, ["p01_l500"]) == []
     assert _manifest(root)["chapters"][0]["levels"].count("p01_l500") == 1
+
+
+# T-218: نصوص تلميح الفخ في ملف المرحلة
+def _doubt_level():
+    for n in range(1, 60):
+        p = ASSETS / f"levels/pack01/l{n:03d}.json"
+        if p.exists():
+            d = json.loads(p.read_text(encoding="utf-8"))
+            if d["type"] == "doubt":
+                return d
+    raise AssertionError("no doubt level")
+
+
+def test_doubt_nudge_text_missing_in_one_language_fails():
+    d = _doubt_level()
+    key = d["doubt"]["decoys"][0]["nudge"]
+    del d["text"]["en"]["nudges"][key]
+    assert any("text.en.nudges" in e for e in errs(d))
+
+
+def test_doubt_nudges_missing_entirely_fails():
+    d = _doubt_level()
+    del d["text"]["ar"]["nudges"]
+    assert any("text.ar.nudges" in e for e in errs(d))
+
+
+def test_doubt_blank_nudge_text_fails():
+    d = _doubt_level()
+    key = d["doubt"]["decoys"][0]["nudge"]
+    d["text"]["ar"]["nudges"][key] = "  "
+    assert any("text.ar.nudges" in e for e in errs(d))
+
+
+def test_doubt_nudge_too_long_fails():
+    d = _doubt_level()
+    key = d["doubt"]["decoys"][0]["nudge"]
+    d["text"]["en"]["nudges"][key] = "x" * 121
+    assert any("أطول" in e for e in errs(d))
+
+
+def test_every_real_doubt_level_has_nudge_texts_in_both_languages():
+    for p in sorted((ASSETS / "levels/pack01").glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        if d["type"] != "doubt":
+            continue
+        for lang in ("ar", "en"):
+            for dec in d["doubt"]["decoys"]:
+                assert d["text"][lang]["nudges"][dec["nudge"]].strip(), p.name

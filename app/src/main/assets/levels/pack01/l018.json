@@ -17,7 +17,10 @@
         "الليل يخفي الدفء.",
         "ابحث عن لون ذهبي صغير."
       ],
-      "aha": "الشمس كانت صغيرة عند الحافة، والقرص الكبير قمر."
+      "aha": "الشمس كانت صغيرة عند الحافة، والقرص الكبير قمر.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "Where is the sun?",
@@ -27,13 +30,16 @@
         "Night hides the warmth.",
         "Look for a small golden color."
       ],
-      "aha": "The sun was small at the edge; the big disc was the moon."
+      "aha": "The sun was small at the edge; the big disc was the moon.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 8
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {

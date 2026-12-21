@@ -17,7 +17,10 @@
         "الأكبر لا تتسع لها الصفحة.",
         "انظر إلى الحافة."
       ],
-      "aha": "الدائرة الأكبر كانت تخرج من الحافة."
+      "aha": "الدائرة الأكبر كانت تخرج من الحافة.",
+      "nudges": {
+        "all_wrong": "كل الخيارات هنا خاطئة. ابحث خارجها."
+      }
     },
     "en": {
       "title": "Truly biggest",
@@ -27,13 +30,16 @@
         "The biggest doesn't fit on the page.",
         "Look at the edge."
       ],
-      "aha": "The biggest circle ran off the edge."
+      "aha": "The biggest circle ran off the edge.",
+      "nudges": {
+        "all_wrong": "Every option here is wrong. Look beyond them."
+      }
     }
   },
   "reward": {
     "coins": 12
   },
-  "contentVersion": 1,
+  "contentVersion": 2,
   "doubt": {
     "decoys": [
       {
