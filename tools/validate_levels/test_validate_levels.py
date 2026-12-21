@@ -391,3 +391,14 @@ def test_manifest_bad_version_and_title(tmp_path):
     m["manifestVersion"] = 2
     _save_manifest(root, m)
     assert v.validate_manifest(root) == ["manifestVersion يجب أن يكون 1"]
+
+
+# T-120: المصنع يسجّل المراحل الجديدة في الفهرس
+def test_factory_register_in_manifest_is_idempotent(tmp_path):
+    pytest.importorskip("PIL")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "level_factory"))
+    import factory
+    root = copy_assets(tmp_path)
+    assert factory.register_in_manifest(root, ["p01_l001", "p01_l500"]) == ["p01_l500"]
+    assert factory.register_in_manifest(root, ["p01_l500"]) == []
+    assert _manifest(root)["chapters"][0]["levels"].count("p01_l500") == 1

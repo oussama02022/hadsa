@@ -522,6 +522,22 @@ POOL_TOUCH_NEXT = [dot_count]
 BATCHES = {"1": (11, IDEAS), "2": (31, IDEAS_BATCH2)}
 
 
+def register_in_manifest(root, ids, pack_id="p01"):
+    """يضيف معرّفات المراحل الجديدة إلى آخر فصل للحزمة في levels/manifest.json (T-120).
+    آمن لإعادة التشغيل: ما كان مذكوراً لا يُكرَّر. يرجع المعرّفات التي أُضيفت فعلاً."""
+    path = Path(root) / "levels/manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    chapters = [c for c in manifest["chapters"] if c["packId"] == pack_id]
+    if not chapters:
+        raise SystemExit(f"لا فصل للحزمة {pack_id} في الفهرس؛ أضف فصلاً يدوياً أولاً")
+    chapter = max(chapters, key=lambda c: c["order"])
+    known = {lid for c in manifest["chapters"] for lid in c["levels"]}
+    added = [lid for lid in ids if lid not in known]
+    chapter["levels"].extend(added)
+    path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return added
+
+
 def build(root, start, ideas):
     root = Path(root)
     out = []
@@ -550,6 +566,7 @@ def build(root, start, ideas):
         (root / "levels/pack01" / f"l{n:03d}.json").write_text(json.dumps(lvl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         img.save(root / lvl["asset"], "WEBP", quality=70)
         out.append(lvl["id"])
+    register_in_manifest(root, out)
     return out
 
 
