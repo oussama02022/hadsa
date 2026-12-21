@@ -356,12 +356,99 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
     return errs
 
 
+MANIFEST_NAME = "manifest.json"
+
+
+def _level_files(assets_root: Path) -> list[Path]:
+    """ملفات المراحل (كل json تحت levels عدا الفهرس)."""
+    return sorted(f for f in (assets_root / "levels").rglob("*.json") if f.name != MANIFEST_NAME)
+
+
+def validate_manifest(assets_root: Path) -> list[str]:
+    """أخطاء ملف الفهرس levels/manifest.json (T-120): كل مرحلة مذكورة موجودة، وكل ملف مذكور،
+    بلا تكرار، وorder داخل كل حزمة يطابق ترتيب الفهرس (1..n)."""
+    path = assets_root / "levels" / MANIFEST_NAME
+    if not path.exists():
+        return [f"الفهرس غير موجود: levels/{MANIFEST_NAME}"]
+    try:
+        m = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as ex:
+        return [f"JSON غير صالح: {ex}"]
+    errs: list[str] = []
+    if not isinstance(m, dict) or m.get("manifestVersion") != 1:
+        return ["manifestVersion يجب أن يكون 1"]
+    chapters = m.get("chapters")
+    if not isinstance(chapters, list) or not chapters:
+        return ["chapters يجب أن تكون قائمة غير فارغة"]
+    chapter_ids: set = set()
+    chapter_orders: set = set()
+    listed: dict[str, str] = {}
+    listed_files: set[Path] = set()
+    per_pack: dict[str, int] = {}
+    for i, ch in enumerate(chapters):
+        where = f"chapters[{i}]"
+        if not isinstance(ch, dict):
+            errs.append(f"{where}: ليس كائناً")
+            continue
+        for key in ("id", "packId", "dir"):
+            if not isinstance(ch.get(key), str) or not ch[key]:
+                errs.append(f"{where}: الحقل {key} مفقود")
+        if not isinstance(ch.get("order"), int) or isinstance(ch.get("order"), bool):
+            errs.append(f"{where}: order يجب أن يكون عدداً صحيحاً")
+        elif ch["order"] in chapter_orders:
+            errs.append(f"{where}: order الفصل مكرر")
+        else:
+            chapter_orders.add(ch["order"])
+        if ch.get("id") in chapter_ids:
+            errs.append(f"{where}: معرّف الفصل مكرر")
+        chapter_ids.add(ch.get("id"))
+        title = ch.get("title")
+        if not isinstance(title, dict) or not all(isinstance(title.get(k), str) and title[k].strip() for k in ("ar", "en")):
+            errs.append(f"{where}: title يحتاج ar وen غير فارغين")
+        ids = ch.get("levels")
+        if not isinstance(ids, list) or not ids:
+            errs.append(f"{where}: levels يجب أن تكون قائمة غير فارغة")
+            continue
+        if not isinstance(ch.get("dir"), str) or not isinstance(ch.get("packId"), str):
+            continue
+        for lid in ids:
+            if not isinstance(lid, str) or "_" not in lid:
+                errs.append(f"{where}: معرّف مرحلة غير صالح {lid!r}")
+                continue
+            if lid in listed:
+                errs.append(f"{where}: المرحلة {lid} مكررة (أول ظهور في {listed[lid]})")
+                continue
+            listed[lid] = where
+            f = assets_root / "levels" / ch["dir"] / (lid.split("_", 1)[1] + ".json")
+            listed_files.add(f.resolve())
+            if not f.exists():
+                errs.append(f"{where}: ملف المرحلة {lid} غير موجود ({f.relative_to(assets_root)})")
+                continue
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue  # يُبلَّغ عنه في فحص الملف نفسه
+            if d.get("id") != lid:
+                errs.append(f"{where}: {f.name} معرّفه {d.get('id')!r} لا {lid!r}")
+            if d.get("packId") != ch["packId"]:
+                errs.append(f"{where}: {lid} packId={d.get('packId')!r} لا {ch['packId']!r}")
+            per_pack[ch["packId"]] = per_pack.get(ch["packId"], 0) + 1
+            if d.get("order") != per_pack[ch["packId"]]:
+                errs.append(
+                    f"{where}: {lid} order={d.get('order')!r} لا يطابق موضعه في الفهرس ({per_pack[ch['packId']]})"
+                )
+    for f in _level_files(assets_root):
+        if f.resolve() not in listed_files:
+            errs.append(f"ملف مرحلة غير مذكور في الفهرس: {f.relative_to(assets_root)}")
+    return errs
+
+
 def validate_assets(assets_root: Path) -> dict[str, list[str]]:
     """يرجع {مسار_الملف: [أخطاء]} لكل ملفات المراحل، مع فحص التكرار بين الملفات."""
     report: dict[str, list[str]] = {}
     seen_ids: dict[str, str] = {}
     seen_orders: dict[tuple, str] = {}
-    files = sorted((assets_root / "levels").rglob("*.json"))
+    files = _level_files(assets_root)
     if not files:
         report["(levels)"] = ["لا توجد ملفات مراحل"]
     for f in files:
@@ -413,7 +500,7 @@ def _check_sequential_orders(files, assets_root: Path, report: dict[str, list[st
 def collect_warnings(assets_root: Path) -> dict[str, list[str]]:
     """تحذيرات (لا تُفشل الفحص) لكل ملف مرحلة."""
     out: dict[str, list[str]] = {}
-    for f in sorted((assets_root / "levels").rglob("*.json")):
+    for f in _level_files(assets_root):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError):
@@ -427,6 +514,7 @@ def collect_warnings(assets_root: Path) -> dict[str, list[str]]:
 def main(argv: list[str]) -> int:
     root = Path(argv[1]) if len(argv) > 1 else Path("app/src/main/assets")
     report = validate_assets(root)
+    report[f"levels/{MANIFEST_NAME}"] = validate_manifest(root)
     bad = 0
     for rel, errs in report.items():
         if errs:

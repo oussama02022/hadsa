@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
                     val needsLevels = screen.needsLevels()
                     val loadedReport: LoadReport? by produceState<LoadReport?>(null, language, needsLevels) {
                         value = null
-                        value = if (needsLevels) levelRepository.loadReport("pack01", language) else LoadReport.EMPTY
+                        value = if (needsLevels) levelRepository.loadReport(language) else LoadReport.EMPTY
                     }
                     val loadReport: LoadReport = loadedReport ?: LoadReport.EMPTY
                     val levelsLoaded = loadedReport != null
