@@ -1,6 +1,5 @@
 package app.hadsa.ui
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,6 +18,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,19 +32,32 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
+import app.hadsa.data.ImageLoader
 import app.hadsa.domain.Level
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.fitBoard
 
+/**
+ * T-112: الصورة تُفك على خيط IO بمقاس يناسب عرض الشاشة؛ تكون `null` حتى تجهز
+ * (الشاشات تتعامل مع `null` أصلاً).
+ */
 @Composable
 fun rememberLevelImage(asset: String): ImageBitmap? {
     val context = LocalContext.current
-    return remember(asset) {
-        runCatching {
-            context.assets.open(asset).use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
-        }.getOrNull()
+    val loader = remember(context) { sharedImageLoader(context.applicationContext) }
+    val widthPx = context.resources.displayMetrics.widthPixels
+    val state = produceState<ImageBitmap?>(initialValue = null, asset, widthPx) {
+        value = loader.load(asset, widthPx, widthPx)?.asImageBitmap()
     }
+    return state.value
 }
+
+private var imageLoaderInstance: ImageLoader? = null
+
+private fun sharedImageLoader(appContext: android.content.Context): ImageLoader =
+    synchronized(ImageLoader::class.java) {
+        imageLoaderInstance ?: ImageLoader(appContext).also { imageLoaderInstance = it }
+    }
 
 /**
  * الإطار المشترك لكل الألغاز: العنوان والتعليمة، ثم اللوحة ([board])،
