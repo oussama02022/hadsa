@@ -12,6 +12,7 @@
     <string name="all_done_back">Back to home</string>
     <string name="no_levels">No puzzles found.</string>
     <string name="hint_button">Hint (%1$d/%2$d)</string>
+    <string name="hint_wait">Hint in %1$d s</string>
     <string name="feedback_far">Cold</string>
     <string name="feedback_near">Getting warmer</string>
     <string name="feedback_close">Very close!</string>

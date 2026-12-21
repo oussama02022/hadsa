@@ -12,6 +12,7 @@
     <string name="all_done_back">العودة للرئيسية</string>
     <string name="no_levels">لا توجد ألغاز.</string>
     <string name="hint_button">تلميح (%1$d/%2$d)</string>
+    <string name="hint_wait">تلميح بعد %1$d ث</string>
     <string name="feedback_far">بارد</string>
     <string name="feedback_near">بدأت تدفأ</string>
     <string name="feedback_close">قريب جداً!</string>

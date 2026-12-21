@@ -1,5 +1,6 @@
 package app.hadsa.ui
 
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +21,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -35,9 +40,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.data.ImageLoader
+import app.hadsa.domain.HintCooldown
 import app.hadsa.domain.Level
 import app.hadsa.domain.Proximity
+import app.hadsa.domain.cooldownsFor
+import app.hadsa.domain.ceilSeconds
 import app.hadsa.domain.fitBoard
+import kotlinx.coroutines.delay
 
 /**
  * T-112: الصورة تُفك على خيط IO بمقاس يناسب عرض الشاشة؛ تكون `null` حتى تجهز
@@ -94,6 +103,20 @@ fun PuzzleScaffold(
     onExit: () -> Unit,
     board: @Composable (Modifier) -> Unit,
 ) {
+    // T-216: مهلة ثابتة بين التلميحات (محسوبة من ظهور السابق). تُفقد عند إعادة إنشاء الشاشة مع حالة اللغز.
+    val cooldown = remember(level.id) {
+        HintCooldown({ SystemClock.elapsedRealtime() }, cooldownsFor(level.text.hints.size))
+    }
+    var hintWaitMs by remember(level.id) { mutableStateOf(0L) }
+    LaunchedEffect(level.id, hintsShown) {
+        if (hintsShown == 0 && cooldown.revealedCount != 0) cooldown.reset()
+        while (true) {
+            val r = cooldown.remainingMs() ?: 0L
+            hintWaitMs = r
+            if (r == 0L) break
+            delay(250)
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -174,8 +197,17 @@ fun PuzzleScaffold(
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = onExit) { Text(stringResource(R.string.back)) }
-                OutlinedButton(onClick = onRevealHint, enabled = hintsShown < level.text.hints.size) {
-                    Text(stringResource(R.string.hint_button, hintsShown, level.text.hints.size))
+                OutlinedButton(
+                    onClick = { if (cooldown.reveal()) onRevealHint() },
+                    enabled = hintsShown < level.text.hints.size && hintWaitMs == 0L,
+                ) {
+                    Text(
+                        if (hintWaitMs > 0L && hintsShown < level.text.hints.size) {
+                            stringResource(R.string.hint_wait, ceilSeconds(hintWaitMs))
+                        } else {
+                            stringResource(R.string.hint_button, hintsShown, level.text.hints.size)
+                        },
+                    )
                 }
             }
         }
