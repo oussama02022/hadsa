@@ -57,6 +57,13 @@ import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
 import app.hadsa.ui.debug.LoadProblemsBanner
 import app.hadsa.ui.debug.TuningScreen
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import app.hadsa.ui.HomeScreen
+import app.hadsa.ui.IntroScreen
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -195,6 +202,17 @@ class MainActivity : AppCompatActivity() {
                                     }
                                 }
                             }
+                            // افتتاح قصير فوق كل شيء ثم يتلاشى (لا يتكرر بعد تدوير الشاشة).
+                            var introDone by rememberSaveable { mutableStateOf(false) }
+                            LaunchedEffect(Unit) {
+                                if (!introDone) {
+                                    delay(1500)
+                                    introDone = true
+                                }
+                            }
+                            AnimatedVisibility(visible = !introDone, enter = EnterTransition.None, exit = fadeOut(tween(500))) {
+                                IntroScreen()
+                            }
                             // T-117: شريط تحذير في debug فقط إن أُسقطت مراحل عند التحميل (يظهر في شاشتي الخريطة واللعب).
                             if (BuildConfig.DEBUG && loadReport.problems.isNotEmpty()) {
                                 LoadProblemsBanner(loadReport.problems, Modifier.align(Alignment.TopCenter))
@@ -234,59 +252,5 @@ private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
                 .fillMaxWidth()
                 .height(64.dp),
         ) { Text(stringResource(R.string.language_english), style = MaterialTheme.typography.titleLarge) }
-    }
-}
-
-@Composable
-private fun HomeScreen(
-    coins: Int?,
-    onPlay: () -> Unit,
-    onLevels: () -> Unit,
-    onSettings: () -> Unit,
-    onTuning: () -> Unit,
-    onChangeLanguage: () -> Unit,
-) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.home_welcome),
-            style = MaterialTheme.typography.displaySmall.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
-            color = MaterialTheme.colorScheme.primary,
-            // ضغطة مطولة على العنوان تفتح لوحة المعايرة، في debug فقط.
-            modifier = if (BuildConfig.DEBUG) {
-                Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onTuning() }) }
-            } else {
-                Modifier
-            },
-        )
-        if (coins != null) {
-            Spacer(Modifier.height(8.dp))
-            Text(stringResource(R.string.coins_label, coins), style = MaterialTheme.typography.titleMedium)
-        }
-        Spacer(Modifier.height(32.dp))
-        Button(
-            onClick = onPlay,
-            enabled = coins != null,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp),
-        ) { Text(stringResource(R.string.play), style = MaterialTheme.typography.titleLarge) }
-        Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onLevels, enabled = coins != null, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Text(stringResource(R.string.levels_button))
-        }
-        Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onSettings, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Text(stringResource(R.string.settings_button))
-        }
-        Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onChangeLanguage, modifier = Modifier.fillMaxWidth().height(52.dp)) {
-            Text(stringResource(R.string.home_change_language))
-        }
     }
 }

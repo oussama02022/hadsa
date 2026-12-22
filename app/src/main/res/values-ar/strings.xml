@@ -6,6 +6,7 @@
     <string name="language_english">English</string>
     <string name="home_welcome">أهلاً بك في حدسة</string>
     <string name="home_change_language">تغيير اللغة</string>
+    <string name="home_tagline">ثق بحدسك.</string>
     <string name="play">العب</string>
     <string name="back">رجوع</string>
     <string name="next_level">التالي</string>

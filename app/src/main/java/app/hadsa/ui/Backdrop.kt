@@ -1,0 +1,75 @@
+package app.hadsa.ui
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import app.hadsa.domain.generateStars
+import app.hadsa.ui.theme.HadsaColors
+import kotlin.math.PI
+import kotlin.math.sin
+
+/** سماء ليلية بنجوم تومض ببطء؛ رسم أصلي بلا صور. تُوضع خلف المحتوى. */
+@Composable
+fun StarField(modifier: Modifier = Modifier.fillMaxSize(), count: Int = 70, seed: Int = 11) {
+    val stars = remember(count, seed) { generateStars(count, seed) }
+    val transition = rememberInfiniteTransition(label = "stars")
+    // دورة واحدة كل 6 ثوانٍ؛ سرعات النجوم أعداد صحيحة فتتكرر الحركة بسلاسة.
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart),
+        label = "starPhase",
+    )
+    Canvas(modifier) {
+        stars.forEach { s ->
+            val twinkle = 0.5f + 0.5f * sin(phase * 2f * PI.toFloat() * s.speed + s.phase)
+            drawCircle(
+                color = Color.White.copy(alpha = (0.12f + 0.7f * twinkle * s.brightness).coerceIn(0f, 1f)),
+                radius = s.radiusDp.dp.toPx(),
+                center = Offset(s.x * size.width, s.y * size.height),
+            )
+        }
+    }
+}
+
+/** اليراعة: كرة نور دافئة بهالة تنبض (D13)؛ هوية اللعبة البصرية. */
+@Composable
+fun FireflyOrb(modifier: Modifier = Modifier, size: Dp = 168.dp) {
+    val pulse by rememberGlowPulse()
+    Canvas(modifier.size(size)) {
+        val c = center
+        val half = this.size.minDimension / 2f
+        val amber = HadsaColors.Amber
+        val halo = half * pulse
+        drawCircle(
+            brush = Brush.radialGradient(listOf(amber.copy(alpha = 0.40f), amber.copy(alpha = 0f)), center = c, radius = halo),
+            radius = halo,
+            center = c,
+        )
+        val core = half * 0.42f
+        drawCircle(
+            brush = Brush.radialGradient(
+                listOf(Color.White, amber, amber.copy(alpha = 0f)),
+                center = c,
+                radius = core * 1.25f,
+            ),
+            radius = core * 1.25f,
+            center = c,
+        )
+    }
+}
