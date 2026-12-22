@@ -190,7 +190,7 @@ class MainActivity : AppCompatActivity() {
                                             onLevelSolved = { level ->
                                                 scope.launch { progressRepository.complete(level.id, level.coins) }
                                             },
-                                            onExit = { screen = Screen.HOME },
+                                            onExit = { screen = Screen.MAP }, // ADR-016: الخروج من اللعب يعود للخريطة
                                         )
                                     }
                                 }
