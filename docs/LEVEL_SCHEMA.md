@@ -22,7 +22,7 @@
 | `asset` | string | مسار الصورة (WebP) |
 | `imageAspectRatio` | number | عرض ÷ ارتفاع |
 | `languageDependent` | bool | `true` إن اعتمد اللغز على لغة بعينها |
-| `text.ar` / `text.en` | object | `title`, `instruction`, `hints[]`, `aha`، و`nudges` (كائن مفتاح ← نص) في مراحل `doubt`: لكل `decoys[].nudge` نص بكل لغة (T-218) |
+| `text.ar` / `text.en` | object | `title`, `instruction`, `hints[]`, `aha`، و`nudges` (كائن مفتاح ← نص) في مراحل `doubt`: لكل `decoys[].nudge` نص بكل لغة (T-218)؛ و`itemLabels` اختياري في مراحل `drag` (معرّف العنصر ← تسمية ≤ 4 حروف، في اللغتين معاً، تغطي كل العناصر)، والاحتياطي رقم العنصر (T-217) |
 | `reward.coins` | int | |
 | `contentVersion` | int | |
 

@@ -116,7 +116,11 @@ fun DragPuzzleScreen(
                     val r = (DRAG_PICK_RADIUS * w * 0.8).toFloat()
                     val placed = item.id in state.placed
                     drawCircle(color = ITEM_COLORS[i % ITEM_COLORS.size].copy(alpha = if (placed) 0.6f else 1f), radius = r, center = c)
-                    drawContext.canvas.nativeCanvas.drawText("${i + 1}", c.x, c.y + paint.textSize / 3f, paint)
+                    // T-217: التسمية من المرحلة إن وُجدت، وإلا رقم العنصر؛ التسميات الأطول تُصغَّر لتبقى داخل الدائرة.
+                    val label = level.text.itemLabels[item.id] ?: "${i + 1}"
+                    val baseSize = (DRAG_PICK_RADIUS * w * 0.9).toFloat()
+                    paint.textSize = if (label.length > 2) baseSize * 2f / label.length else baseSize
+                    drawContext.canvas.nativeCanvas.drawText(label, c.x, c.y + paint.textSize / 3f, paint)
                 }
             }
         }

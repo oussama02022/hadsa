@@ -305,6 +305,7 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
         if w is not None and (not isinstance(w, dict) or not all(_in01(w.get(k)) for k in ("near", "close"))
                               or not w["near"] > w["close"]):
             errs.append("drag.warmRadii: يلزم near وclose بين 0 و1 وnear > close")
+        _check_item_labels(data, items, errs)
         item_ids = []
         for i, it in enumerate(items):
             _check_circle(it and {"x": it.get("startX"), "y": it.get("startY")},
@@ -375,6 +376,34 @@ MANIFEST_NAME = "manifest.json"
 def _level_files(assets_root: Path) -> list[Path]:
     """ملفات المراحل (كل json تحت levels عدا الفهرس)."""
     return sorted(f for f in (assets_root / "levels").rglob("*.json") if f.name != MANIFEST_NAME)
+
+
+MAX_ITEM_LABEL = 4  # أقصى طول لتسمية عنصر «اسحب» (T-217)
+
+
+def _check_item_labels(data: dict, items: list, errs: list) -> None:
+    """text.<lang>.itemLabels اختياري: إن وُجد في لغة وجب في الأخرى، ويغطي كل معرّفات العناصر بنص ≤ 4 حروف."""
+    text = data.get("text") if isinstance(data.get("text"), dict) else {}
+    present = {lang: isinstance(text.get(lang), dict) and "itemLabels" in text[lang] for lang in ("ar", "en")}
+    if not any(present.values()):
+        return
+    if not all(present.values()):
+        errs.append("text.itemLabels: موجود في لغة واحدة فقط (يلزم ar وen)")
+    ids = {it.get("id") for it in items if isinstance(it, dict)}
+    for lang in ("ar", "en"):
+        if not present[lang]:
+            continue
+        labels = text[lang]["itemLabels"]
+        if not isinstance(labels, dict):
+            errs.append(f"text.{lang}.itemLabels: يجب أن يكون كائناً")
+            continue
+        if set(labels) != ids:
+            errs.append(f"text.{lang}.itemLabels: المفاتيح يجب أن تطابق معرّفات العناصر {sorted(i for i in ids if i)}")
+        for k, v in labels.items():
+            if not isinstance(v, str) or not v.strip():
+                errs.append(f"text.{lang}.itemLabels[{k!r}]: فارغ")
+            elif len(v) > MAX_ITEM_LABEL:
+                errs.append(f"text.{lang}.itemLabels[{k!r}]: أطول من {MAX_ITEM_LABEL} حروف")
 
 
 def validate_manifest(assets_root: Path) -> list[str]:
