@@ -121,7 +121,7 @@ fun PuzzleScaffold(
         }
     }
     Box(Modifier.fillMaxSize()) {
-    StarField(count = 40, seed = level.order)
+    ArtBackground(R.drawable.art_bg_library_a, dim = 0.62f)
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -226,24 +226,37 @@ fun PuzzleScaffold(
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Button(onClick = if (isLast) onExit else onNext, modifier = Modifier.fillMaxWidth().height(56.dp)) {
-                Text(stringResource(if (isLast) R.string.all_done_back else R.string.next_level))
-            }
+            ArtButton(
+                text = stringResource(if (isLast) R.string.all_done_back else R.string.next_level),
+                bg = R.drawable.art_btn_green,
+                onClick = if (isLast) onExit else onNext,
+                height = 64.dp,
+                modifier = Modifier.fillMaxWidth(0.9f),
+            )
         } else {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = onExit) { Text(stringResource(R.string.back)) }
-                OutlinedButton(
+            val hintEnabled = hintsShown < level.text.hints.size && hintWaitMs == 0L
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                ArtButton(
+                    text = stringResource(R.string.back),
+                    bg = R.drawable.art_btn_purple,
+                    onClick = onExit,
+                    height = 56.dp,
+                    fontSize = 18,
+                    modifier = Modifier.weight(1f),
+                )
+                ArtButton(
+                    text = if (hintWaitMs > 0L && hintsShown < level.text.hints.size) {
+                        stringResource(R.string.hint_wait, ceilSeconds(hintWaitMs))
+                    } else {
+                        stringResource(R.string.hint_button, hintsShown, level.text.hints.size)
+                    },
+                    bg = R.drawable.art_btn_blue,
                     onClick = { if (cooldown.reveal()) onRevealHint() },
-                    enabled = hintsShown < level.text.hints.size && hintWaitMs == 0L,
-                ) {
-                    Text(
-                        if (hintWaitMs > 0L && hintsShown < level.text.hints.size) {
-                            stringResource(R.string.hint_wait, ceilSeconds(hintWaitMs))
-                        } else {
-                            stringResource(R.string.hint_button, hintsShown, level.text.hints.size)
-                        },
-                    )
-                }
+                    enabled = hintEnabled,
+                    height = 56.dp,
+                    fontSize = 18,
+                    modifier = Modifier.weight(1.4f),
+                )
             }
         }
     }

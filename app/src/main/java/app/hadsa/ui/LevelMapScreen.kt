@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
@@ -48,6 +50,8 @@ fun LevelMapScreen(
     val statuses = LevelProgress.statuses(levels.map { it.id }, progress)
     // T-220: لمس مقفلة يعرض سطراً قصيراً يشرح السبب (لا اهتزاز ولا عقوبة)؛ ويزول عند فتح مرحلة.
     var showLockedMessage by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxSize()) {
+    ArtBackground(R.drawable.art_bg_library_a, dim = 0.55f)
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -86,7 +90,15 @@ fun LevelMapScreen(
             modifier = Modifier.height(24.dp),
         )
         Spacer(Modifier.height(4.dp))
-        OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
+        ArtButton(
+            text = stringResource(R.string.back),
+            bg = R.drawable.art_btn_purple,
+            onClick = onBack,
+            height = 56.dp,
+            fontSize = 18,
+            modifier = Modifier.fillMaxWidth(0.7f),
+        )
+    }
     }
 }
 
@@ -129,7 +141,7 @@ private fun LevelTile(index: Int, glyph: String, status: LevelStatus, onOpen: ()
                     Text(glyph, style = MaterialTheme.typography.labelMedium)
                 }
                 LevelStatus.COMPLETED -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("✓", style = MaterialTheme.typography.titleLarge, color = DoneGreen)
+                    ArtImage(R.drawable.art_icon_star, Modifier.size(24.dp))
                     Text("${index + 1}", style = MaterialTheme.typography.labelLarge)
                     Text(glyph, style = MaterialTheme.typography.labelSmall)
                 }
