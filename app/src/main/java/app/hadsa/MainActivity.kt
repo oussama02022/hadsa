@@ -62,7 +62,7 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import app.hadsa.ui.HomeScreen
-import app.hadsa.ui.IntroScreen
+import app.hadsa.ui.LoadingScreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -89,6 +89,8 @@ class MainActivity : AppCompatActivity() {
         )
         super.onCreate(savedInstanceState)
         languageStore = LanguageStore(this)
+        // قرار المالك (D4): اللعبة بالعربية فقط. لا اختيار لغة.
+        if (languageStore.chosen() != AppLanguage.ARABIC) languageStore.choose(AppLanguage.ARABIC)
         levelRepository = LevelRepository(this)
         progressRepository = ProgressRepository(this)
         settingsRepository = SettingsRepository(this)
@@ -98,14 +100,14 @@ class MainActivity : AppCompatActivity() {
                 run {
                     // T-111: الشاشة والفهرس يبقيان بعد إعادة إنشاء النشاط أو قتل العملية.
                     var screen by rememberSaveable {
-                        mutableStateOf(if (languageStore.chosen() == null) Screen.PICKER else Screen.HOME)
+                        mutableStateOf(Screen.HOME)
                     }
                     var startIndex by rememberSaveable { mutableStateOf(RESUME) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
 
                     // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
                     // T-112: القراءة على خيط IO؛ تبقى `null` حتى تجهز (الخريطة واللعب تنتظران).
-                    val language = languageStore.chosen() ?: AppLanguage.ENGLISH
+                    val language = AppLanguage.ARABIC
                     val needsLevels = screen.needsLevels()
                     val loadedReport: LoadReport? by produceState<LoadReport?>(null, language, needsLevels) {
                         value = null
@@ -131,6 +133,7 @@ class MainActivity : AppCompatActivity() {
                     LaunchedEffect(screen) {
                         val safe = sanitizeRestored(screen, BuildConfig.DEBUG)
                         if (safe != screen) screen = safe
+                        if (screen == Screen.PICKER) screen = Screen.HOME
                     }
 
                     // T-110: الرجوع يصعد خطوة بدل الخروج؛ null يعني ترك النظام يُخرج التطبيق.
@@ -146,12 +149,7 @@ class MainActivity : AppCompatActivity() {
                     ) {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                             when (screen) {
-                                Screen.PICKER -> LanguagePickerScreen(
-                                    onChoose = { language ->
-                                        languageStore.choose(language)
-                                        screen = Screen.HOME
-                                    },
-                                )
+                                Screen.PICKER -> Unit // لم يعد موجوداً: العربية فقط (يُحوَّل إلى HOME أدناه)
                                 Screen.HOME -> HomeScreen(
                                     coins = progress?.coins,
                                     onPlay = {
@@ -161,7 +159,6 @@ class MainActivity : AppCompatActivity() {
                                     onLevels = { screen = Screen.MAP },
                                     onSettings = { screen = Screen.SETTINGS },
                                     onTuning = { if (BuildConfig.DEBUG) screen = Screen.TUNING },
-                                    onChangeLanguage = { screen = Screen.PICKER },
                                 )
                                 Screen.SETTINGS -> SettingsScreen(
                                     vibrationEnabled = vibrationEnabled,
@@ -202,16 +199,10 @@ class MainActivity : AppCompatActivity() {
                                     }
                                 }
                             }
-                            // افتتاح قصير فوق كل شيء ثم يتلاشى (لا يتكرر بعد تدوير الشاشة).
+                            // شاشة التحميل (أقل من 5 ثوانٍ) فوق كل شيء ثم تتلاشى؛ لا تتكرر بعد تدوير الشاشة.
                             var introDone by rememberSaveable { mutableStateOf(false) }
-                            LaunchedEffect(Unit) {
-                                if (!introDone) {
-                                    delay(1500)
-                                    introDone = true
-                                }
-                            }
                             AnimatedVisibility(visible = !introDone, enter = EnterTransition.None, exit = fadeOut(tween(500))) {
-                                IntroScreen()
+                                LoadingScreen(onDone = { introDone = true })
                             }
                             // T-117: شريط تحذير في debug فقط إن أُسقطت مراحل عند التحميل (يظهر في شاشتي الخريطة واللعب).
                             if (BuildConfig.DEBUG && loadReport.problems.isNotEmpty()) {
@@ -222,35 +213,5 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LanguagePickerScreen(onChoose: (AppLanguage) -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = stringResource(R.string.choose_language),
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Spacer(Modifier.height(32.dp))
-        Button(
-            onClick = { onChoose(AppLanguage.ARABIC) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp),
-        ) { Text(stringResource(R.string.language_arabic), style = MaterialTheme.typography.titleLarge) }
-        Spacer(Modifier.height(16.dp))
-        Button(
-            onClick = { onChoose(AppLanguage.ENGLISH) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp),
-        ) { Text(stringResource(R.string.language_english), style = MaterialTheme.typography.titleLarge) }
     }
 }

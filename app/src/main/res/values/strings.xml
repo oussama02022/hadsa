@@ -47,4 +47,14 @@
     <string name="tuning_try">Try</string>
     <string name="tuning_copy">Copy values</string>
     <string name="tuning_reset">Reset to defaults</string>
+    <string name="home_slogan">Puzzles .. thinking .. endless fun</string>
+    <string name="loading_label">Loading...</string>
+    <string name="loading_tip_1">Think carefully .. the answer is closer than you think!</string>
+    <string name="loading_tip_2">Sometimes the most obvious answer is the trap. Doubt a little.</string>
+    <string name="loading_tip_3">The game never says "wrong". It tells you how close you are.</string>
+    <string name="loading_tip_4">A warmer colour means you are closer.</string>
+    <string name="loading_tip_5">A hint is nothing to be ashamed of. Take a breath and look again.</string>
+    <string name="loading_tip_6">Take your time. There is no timer and no penalty.</string>
+    <string name="loading_tip_7">The stronger the vibration, the closer you are.</string>
+    <string name="loading_tip_8">Not everything that catches the eye is the answer.</string>
 </resources>
