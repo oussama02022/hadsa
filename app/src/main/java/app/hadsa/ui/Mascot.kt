@@ -99,7 +99,7 @@ fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp) {
                 Sprite(size, R.drawable.art_pupil, 1f, ex + px, 0.625f + py + bob, 0.075f)
             }
             Sprite(size, R.drawable.art_glasses, GLASSES_AR, 0.5f, 0.625f + bob, 0.60f)
-            Sprite(size, R.drawable.art_hand_point, HAND_AR, 0.56f, 0.92f + bob, 0.22f, rotation = sin(t * tau) * 3f)
+            Sprite(size, R.drawable.art_hand_point, HAND_AR, 0.56f, 0.865f + bob, 0.22f, rotation = sin(t * tau) * 3f)
             Exclaims.forEachIndexed { i, (x, y) ->
                 val phase = (t * 2f + i * 0.27f) % 1f
                 val pop = sin(phase * PI.toFloat())
