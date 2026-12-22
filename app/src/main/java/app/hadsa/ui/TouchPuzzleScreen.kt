@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,7 +35,6 @@ fun TouchPuzzleScreen(
     val pulse = rememberHaptics()
     var state by remember(level.id) { mutableStateOf(TouchPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
-    val image = rememberLevelImage(level.asset)
     val pulseScale by rememberGlowPulse()
     val appear = remember { Animatable(1f) }
     LaunchedEffect(state.lastTap) {
@@ -75,9 +73,7 @@ fun TouchPuzzleScreen(
                     }
                 },
         ) {
-            if (image != null) {
-                Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
-            }
+            LevelArt(level, Modifier.fillMaxSize())
             val tap = state.lastTap
             val prox = state.proximity
             if (tap != null && prox != null) {

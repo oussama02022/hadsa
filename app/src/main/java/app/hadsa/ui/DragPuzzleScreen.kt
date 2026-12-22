@@ -2,7 +2,6 @@ package app.hadsa.ui
 
 import android.graphics.Paint
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,7 +43,6 @@ fun DragPuzzleScreen(
     val spec = requireNotNull(level.drag)
     var state by remember(level.id) { mutableStateOf(DragPuzzleState.initial(level)) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
-    val image = rememberLevelImage(level.asset)
 
     LaunchedEffect(level.id, state.solved) { if (state.solved) onSolved() }
 
@@ -83,9 +81,7 @@ fun DragPuzzleScreen(
                     )
                 },
         ) {
-            if (image != null) {
-                Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
-            }
+            LevelArt(level, Modifier.fillMaxSize())
             Canvas(Modifier.fillMaxSize()) {
                 val w = size.width
                 val h = size.height

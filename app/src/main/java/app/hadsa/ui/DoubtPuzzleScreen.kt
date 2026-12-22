@@ -1,7 +1,6 @@
 package app.hadsa.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,7 +44,6 @@ fun DoubtPuzzleScreen(
     val pulse = rememberHaptics()
     var state by remember(level.id) { mutableStateOf(DoubtPuzzleState()) }
     var boxSize by remember(level.id) { mutableStateOf(IntSize.Zero) }
-    val image = rememberLevelImage(level.asset)
 
     LaunchedEffect(level.id, state.solved) { if (state.solved) onSolved() }
 
@@ -85,9 +83,7 @@ fun DoubtPuzzleScreen(
                     }
                 },
         ) {
-            if (image != null) {
-                Image(bitmap = image, contentDescription = level.text.title, modifier = Modifier.fillMaxSize())
-            }
+            LevelArt(level, Modifier.fillMaxSize())
             val tap = state.lastTap
             if (tap != null && result != null) {
                 val color = when (result) {
