@@ -43,6 +43,7 @@ fun HomeScreen(
     val pulse by rememberGlowPulse()
     Box(Modifier.fillMaxSize()) {
         StarField()
+        FloatingGlyphs()
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.Center,

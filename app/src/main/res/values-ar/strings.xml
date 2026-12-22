@@ -23,6 +23,8 @@
     <string name="doubt_miss">ليس هنا. انظر مرة أخرى.</string>
     <string name="levels_button">المراحل</string>
     <string name="levels_title">المراحل</string>
+    <string name="aha_label">آها!</string>
+    <string name="levels_progress">%1$d / %2$d محلولة</string>
     <string name="level_n">المرحلة %1$d</string>
     <string name="level_state_completed">مكتملة</string>
     <string name="level_state_open">متاحة</string>
