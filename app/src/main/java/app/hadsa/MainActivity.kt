@@ -159,6 +159,7 @@ class MainActivity : AppCompatActivity() {
                                     onLevels = { screen = Screen.MAP },
                                     onSettings = { screen = Screen.SETTINGS },
                                     onTuning = { if (BuildConfig.DEBUG) screen = Screen.TUNING },
+                                    onExit = { finishAffinity() },
                                 )
                                 Screen.SETTINGS -> SettingsScreen(
                                     vibrationEnabled = vibrationEnabled,

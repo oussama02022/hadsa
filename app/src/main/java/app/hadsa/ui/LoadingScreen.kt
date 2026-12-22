@@ -4,13 +4,13 @@ import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import app.hadsa.R
 import app.hadsa.domain.LOADING_TOTAL_MS
@@ -58,61 +59,34 @@ fun LoadingScreen(onDone: () -> Unit, modifier: Modifier = Modifier) {
     }
     val ms = elapsed.value.toLong()
     Box(modifier.fillMaxSize()) {
-        LibraryBackdrop()
-        Column(
-            Modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Spacer(Modifier.weight(1f))
-            HadsaMascot()
-            Spacer(Modifier.height(4.dp))
-            TitleSign()
-            Spacer(Modifier.weight(1.2f))
-            Text(
-                stringResource(R.string.loading_label),
-                style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White),
-            )
-            Spacer(Modifier.height(10.dp))
-            ProgressBar(loadingFraction(ms), loadingPercent(ms))
-            Spacer(Modifier.height(20.dp))
-            Crossfade(targetState = tipIndexAt(ms, order), animationSpec = tween(350), label = "tip") { idx ->
+        ArtBackground(R.drawable.art_bg_library_table, dim = 0.35f)
+        BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 16.dp)) {
+            val mascot = min(maxWidth * 0.85f, maxHeight * 0.34f)
+            val sign = min(maxWidth * 0.92f, maxHeight * 0.28f * 1.52f)
+            val props = maxHeight * 0.12f
+            Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Spacer(Modifier.weight(0.4f))
+                HadsaMascot(size = mascot)
+                TitleSign(width = sign)
+                Spacer(Modifier.weight(1f))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
+                    ArtImage(R.drawable.art_prop_rubik, Modifier.size(props))
+                    ArtImage(R.drawable.art_prop_puzzle_yellow, Modifier.size(props * 0.9f))
+                    ArtImage(R.drawable.art_prop_knight, Modifier.size(props * 1.1f))
+                }
+                Spacer(Modifier.height(12.dp))
                 Text(
-                    "💡 " + stringResource(TipRes[idx]),
-                    style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color.White, textAlign = TextAlign.Center),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(Color(0xCC140F3A), RoundedCornerShape(24.dp))
-                        .border(2.dp, Color(0xFF7B4BFF).copy(alpha = 0.6f), RoundedCornerShape(24.dp))
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    stringResource(R.string.loading_label),
+                    style = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White),
                 )
+                Spacer(Modifier.height(8.dp))
+                ArtProgressBar(loadingFraction(ms), loadingPercent(ms))
+                Spacer(Modifier.height(16.dp))
+                Crossfade(targetState = tipIndexAt(ms, order), animationSpec = tween(350), label = "tip") { idx ->
+                    TipBox(stringResource(TipRes[idx]))
+                }
+                Spacer(Modifier.height(8.dp))
             }
-            Spacer(Modifier.height(8.dp))
         }
-    }
-}
-
-@Composable
-private fun ProgressBar(fraction: Float, percent: Int) {
-    val shape = RoundedCornerShape(20.dp)
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(36.dp)
-            .background(Color(0xFF1B1244), shape)
-            .border(3.dp, Color(0xFF7B4BFF), shape)
-            .padding(3.dp),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Box(
-            Modifier
-                .fillMaxHeight()
-                .fillMaxWidth(fraction.coerceIn(0.02f, 1f))
-                .background(Brush.verticalGradient(listOf(Color(0xFFFFE066), Color(0xFFF59F00))), RoundedCornerShape(16.dp)),
-        )
-        Text(
-            "$percent%",
-            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White),
-            modifier = Modifier.align(Alignment.Center),
-        )
     }
 }
