@@ -47,4 +47,14 @@
     <string name="tuning_try">جرّب</string>
     <string name="tuning_copy">انسخ القيم</string>
     <string name="tuning_reset">استعد الافتراضي</string>
+    <string name="home_slogan">ألغاز .. تفكير .. متعة لا تنتهي</string>
+    <string name="loading_label">جاري التحميل...</string>
+    <string name="loading_tip_1">فكّر جيداً .. فالحل دائماً أقرب مما تتصور!</string>
+    <string name="loading_tip_2">أحياناً الجواب الأوضح هو الفخ. شكّ قليلاً.</string>
+    <string name="loading_tip_3">اللعبة لا تقول «أخطأت»، بل تخبرك كم اقتربت.</string>
+    <string name="loading_tip_4">اللون الأدفأ يعني أنك أقرب.</string>
+    <string name="loading_tip_5">التلميح ليس عيباً. خذ نفساً ثم انظر من جديد.</string>
+    <string name="loading_tip_6">خذ وقتك. لا يوجد وقت محدد ولا عقاب.</string>
+    <string name="loading_tip_7">كلما اشتد الاهتزاز كنت أقرب من الحل.</string>
+    <string name="loading_tip_8">ليس كل ما يلفت النظر هو الجواب.</string>
 </resources>
