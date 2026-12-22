@@ -30,6 +30,8 @@ data class LevelText(
     val aha: String,
     /** نصوص تلميح الفخ بمفتاح `nudge` (T-218)؛ المفتاح الناقص يرجع للنص العام الاحتياطي في الواجهة. */
     val nudges: Map<String, String> = emptyMap(),
+    /** تسميات قصيرة لعناصر «اسحب» بمعرّف العنصر (T-217)؛ الاحتياطي رقم العنصر. */
+    val itemLabels: Map<String, String> = emptyMap(),
 )
 
 data class Level(

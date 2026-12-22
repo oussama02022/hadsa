@@ -42,3 +42,22 @@ class DragParserTest {
         assertTrue(message(o.toString()).contains("مكرر"))
     }
 }
+
+/** T-217: تسميات العناصر من نص المرحلة. */
+class DragLabelsTest {
+    private val dragJson: String = File("src/main/assets/levels/pack01").listFiles { f -> f.name.endsWith(".json") }!!
+        .sortedBy { it.name }.map { it.readText(Charsets.UTF_8) }
+        .first { JSONObject(it).getString("type") == "drag" }
+
+    @Test fun levelsWithoutLabelsHaveEmptyMap() =
+        assertEquals(emptyMap<String, String>(), LevelParser.parse(dragJson, "en").text.itemLabels)
+
+    @Test fun labelsAreReadPerLanguage() {
+        val o = JSONObject(dragJson)
+        val id = o.getJSONObject("drag").getJSONArray("items").getJSONObject(0).getString("id")
+        o.getJSONObject("text").getJSONObject("en").put("itemLabels", JSONObject().put(id, "Key"))
+        o.getJSONObject("text").getJSONObject("ar").put("itemLabels", JSONObject().put(id, "مفتاح"))
+        assertEquals("Key", LevelParser.parse(o.toString(), "en").text.itemLabels[id])
+        assertEquals("مفتاح", LevelParser.parse(o.toString(), "ar").text.itemLabels[id])
+    }
+}

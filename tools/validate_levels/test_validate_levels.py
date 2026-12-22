@@ -472,3 +472,38 @@ def test_drag_warm_radii_invalid_fails():
     d = _drag_level()
     d["drag"]["warmRadii"] = {"near": 0.1, "close": 0.2}
     assert any("drag.warmRadii" in e for e in errs(d))
+
+
+# T-217: تسميات عناصر «اسحب»
+def _labelled_drag():
+    d = _drag_level()
+    ids = [i["id"] for i in d["drag"]["items"]]
+    for lang in ("ar", "en"):
+        d["text"][lang]["itemLabels"] = {k: f"x{n}" for n, k in enumerate(ids, 1)}
+    return d
+
+
+def test_item_labels_optional_and_valid():
+    assert errs(_drag_level()) == []
+    assert errs(_labelled_drag()) == []
+
+
+def test_item_labels_in_one_language_only_fails():
+    d = _labelled_drag()
+    del d["text"]["en"]["itemLabels"]
+    assert any("لغة واحدة" in e for e in errs(d))
+
+
+def test_item_labels_missing_item_fails():
+    d = _labelled_drag()
+    d["text"]["ar"]["itemLabels"].popitem()
+    assert any("text.ar.itemLabels" in e for e in errs(d))
+
+
+def test_item_labels_empty_or_too_long_fails():
+    d = _labelled_drag()
+    k = next(iter(d["text"]["en"]["itemLabels"]))
+    d["text"]["en"]["itemLabels"][k] = " "
+    assert any("فارغ" in e for e in errs(d))
+    d["text"]["en"]["itemLabels"][k] = "12345"
+    assert any("أطول" in e for e in errs(d))
