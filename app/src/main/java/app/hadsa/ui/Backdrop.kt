@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.hadsa.domain.generateStars
@@ -71,5 +72,36 @@ fun FireflyOrb(modifier: Modifier = Modifier, size: Dp = 168.dp) {
             radius = core * 1.25f,
             center = c,
         )
+    }
+}
+
+/** علامات استفهام وتعجب ورموز ألغاز تطفو ببطء إلى الأعلى وتتلاشى؛ تعطي الشاشة طابع لعبة التفكير. */
+@Composable
+fun FloatingGlyphs(modifier: Modifier = Modifier.fillMaxSize()) {
+    val glyphs = remember { listOf("?", "؟", "!", "✦", "◎", "?", "!") }
+    val items = remember { generateStars(14, 5) }
+    val paint = remember {
+        android.graphics.Paint().apply {
+            isAntiAlias = true
+            textAlign = android.graphics.Paint.Align.CENTER
+        }
+    }
+    val transition = rememberInfiniteTransition(label = "glyphs")
+    // دورة 24 ثانية؛ السرعات أعداد صحيحة فتعود كل رمز إلى مكانه عند نهاية الدورة بسلاسة.
+    val t by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(24000, easing = LinearEasing), RepeatMode.Restart),
+        label = "glyphT",
+    )
+    Canvas(modifier) {
+        items.forEachIndexed { i, s ->
+            val y = ((s.y - t * s.speed) % 1f + 1f) % 1f
+            val fade = sin(y * PI.toFloat())
+            paint.textSize = (18f + s.radiusDp * 10f).dp.toPx()
+            paint.color = android.graphics.Color.argb((fade * 0.2f * 255f).toInt().coerceIn(0, 255), 242, 193, 78)
+            val x = s.x * size.width + sin(t * 2f * PI.toFloat() + s.phase) * 12.dp.toPx()
+            drawContext.canvas.nativeCanvas.drawText(glyphs[i % glyphs.size], x, y * size.height, paint)
+        }
     }
 }

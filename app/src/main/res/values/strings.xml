@@ -23,6 +23,8 @@
     <string name="doubt_miss">Not here. Look again.</string>
     <string name="levels_button">Levels</string>
     <string name="levels_title">Levels</string>
+    <string name="aha_label">Aha!</string>
+    <string name="levels_progress">%1$d / %2$d solved</string>
     <string name="level_n">Level %1$d</string>
     <string name="level_state_completed">Completed</string>
     <string name="level_state_open">Available</string>

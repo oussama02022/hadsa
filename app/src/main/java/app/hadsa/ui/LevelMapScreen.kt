@@ -53,6 +53,12 @@ fun LevelMapScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(stringResource(R.string.levels_title), style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "🧩  " + stringResource(R.string.levels_progress, statuses.count { it == LevelStatus.COMPLETED }, levels.size),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
         Spacer(Modifier.height(12.dp))
         LazyVerticalGrid(
             columns = GridCells.Fixed(4),
@@ -60,9 +66,10 @@ fun LevelMapScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            itemsIndexed(levels) { index, _ ->
+            itemsIndexed(levels) { index, level ->
                 LevelTile(
                     index = index,
+                    glyph = level.type.glyph(),
                     status = statuses[index],
                     onOpen = {
                         showLockedMessage = false
@@ -86,7 +93,7 @@ fun LevelMapScreen(
 private val DoneGreen = Color(0xFF3DBE6B)
 
 @Composable
-private fun LevelTile(index: Int, status: LevelStatus, onOpen: () -> Unit, onLockedTap: () -> Unit) {
+private fun LevelTile(index: Int, glyph: String, status: LevelStatus, onOpen: () -> Unit, onLockedTap: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val (fill, ink) = when (status) {
         LevelStatus.COMPLETED -> DoneGreen.copy(alpha = 0.22f) to scheme.onSurface
@@ -117,10 +124,14 @@ private fun LevelTile(index: Int, status: LevelStatus, onOpen: () -> Unit, onLoc
         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().clearAndSetSemantics {}) {
             when (status) {
                 LevelStatus.LOCKED -> Text("🔒", style = MaterialTheme.typography.titleLarge)
-                LevelStatus.OPEN -> Text("${index + 1}", style = MaterialTheme.typography.headlineSmall)
+                LevelStatus.OPEN -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("${index + 1}", style = MaterialTheme.typography.headlineSmall)
+                    Text(glyph, style = MaterialTheme.typography.labelMedium)
+                }
                 LevelStatus.COMPLETED -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("✓", style = MaterialTheme.typography.titleLarge, color = DoneGreen)
                     Text("${index + 1}", style = MaterialTheme.typography.labelLarge)
+                    Text(glyph, style = MaterialTheme.typography.labelSmall)
                 }
             }
         }

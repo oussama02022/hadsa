@@ -1,6 +1,7 @@
 package app.hadsa.ui
 
 import android.os.SystemClock
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -42,6 +44,7 @@ import app.hadsa.R
 import app.hadsa.data.ImageLoader
 import app.hadsa.domain.HintCooldown
 import app.hadsa.domain.Level
+import app.hadsa.domain.LevelType
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.cooldownsFor
 import app.hadsa.domain.ceilSeconds
@@ -117,25 +120,40 @@ fun PuzzleScaffold(
             delay(250)
         }
     }
+    Box(Modifier.fillMaxSize()) {
+    StarField(count = 40, seed = level.order)
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // شارة المرحلة: رمز نوع اللغز + رقمها.
+        Text(
+            "${level.type.glyph()}  ${stringResource(R.string.level_n, level.order)}",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.surface, CircleShape)
+                .padding(horizontal = 14.dp, vertical = 5.dp),
+        )
+        Spacer(Modifier.height(6.dp))
         Text(
             level.text.title,
             style = MaterialTheme.typography.headlineSmall,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            level.text.instruction,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
+        Spacer(Modifier.height(6.dp))
+        Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)) {
+            Text(
+                "🔍  ${level.text.instruction}",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
         Spacer(Modifier.height(12.dp))
 
         BoxWithConstraints(
@@ -171,24 +189,41 @@ fun PuzzleScaffold(
         }
 
         level.text.hints.take(hintsShown).forEach {
-            Text(
-                "💡 $it",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+            Surface(
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                modifier = Modifier.padding(top = 6.dp),
+            ) {
+                Text(
+                    "💡 $it",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
         }
 
         Spacer(Modifier.height(16.dp))
         if (solved) {
-            Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surface) {
-                Text(
-                    level.text.aha,
-                    style = MaterialTheme.typography.titleMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(16.dp),
-                )
+            Surface(
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)),
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        "✨ ${stringResource(R.string.aha_label)}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        level.text.aha,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
             Spacer(Modifier.height(16.dp))
             Button(onClick = if (isLast) onExit else onNext, modifier = Modifier.fillMaxWidth().height(56.dp)) {
@@ -212,6 +247,14 @@ fun PuzzleScaffold(
             }
         }
     }
+    }
+}
+
+/** رمز نوع اللغز: بحث، تركيب، شك. */
+internal fun LevelType.glyph(): String = when (this) {
+    LevelType.TOUCH -> "🔍"
+    LevelType.DRAG -> "🧩"
+    LevelType.DOUBT -> "🤔"
 }
 
 internal fun glowColor(p: Proximity): Color = when (p) {
