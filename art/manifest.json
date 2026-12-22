@@ -1,0 +1,212 @@
+[
+  {
+    "name": "bar_container",
+    "file": "art/source/bar_container.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bar_container.webp",
+    "description": "حاوية شريط التقدم الفارغة"
+  },
+  {
+    "name": "bar_fill",
+    "file": "art/source/bar_fill.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bar_fill.webp",
+    "description": "قطعة تعبئة شريط التقدم (تُقصّ حسب النسبة)"
+  },
+  {
+    "name": "bg_library_a",
+    "file": "art/source/bg_library_a.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bg_library_a.webp",
+    "description": "خلفية مكتبة ليلية (مكتب جانبي وسجادة)، 1024x1536 بلا شفافية"
+  },
+  {
+    "name": "bg_library_table",
+    "file": "art/source/bg_library_table.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bg_library_table.webp",
+    "description": "خلفية مكتبة ليلية بطاولة دائرية في الوسط، 1024x1536 بلا شفافية"
+  },
+  {
+    "name": "brain_body",
+    "file": "art/source/brain_body.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_brain_body.webp",
+    "description": "جسم الدماغ الوردي بلا وجه (الشخصية الرئيسية)"
+  },
+  {
+    "name": "btn_blue",
+    "file": "art/source/btn_blue.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_btn_blue.webp",
+    "description": "زر أزرق فارغ (مشتق بتدوير لون الأخضر)"
+  },
+  {
+    "name": "btn_green",
+    "file": "art/source/btn_green.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_btn_green.webp",
+    "description": "زر أخضر فارغ (ابدأ)"
+  },
+  {
+    "name": "btn_orange",
+    "file": "art/source/btn_orange.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_btn_orange.webp",
+    "description": "زر برتقالي فارغ (مشتق بتدوير لون الأخضر)"
+  },
+  {
+    "name": "btn_purple",
+    "file": "art/source/btn_purple.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_btn_purple.webp",
+    "description": "زر بنفسجي فارغ"
+  },
+  {
+    "name": "bulb_off",
+    "file": "art/source/bulb_off.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bulb_off.webp",
+    "description": "لمبة مطفأة"
+  },
+  {
+    "name": "bulb_on",
+    "file": "art/source/bulb_on.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_bulb_on.webp",
+    "description": "لمبة مضاءة (تُظهَر بتوهج)"
+  },
+  {
+    "name": "eye_white_a",
+    "file": "art/source/eye_white_a.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_eye_white_a.webp",
+    "description": "بياض العين (خيار أ، بحلقة داكنة)"
+  },
+  {
+    "name": "eye_white_b",
+    "file": "art/source/eye_white_b.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_eye_white_b.webp",
+    "description": "بياض العين (خيار ب، أصغر)"
+  },
+  {
+    "name": "glasses",
+    "file": "art/source/glasses.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_glasses.webp",
+    "description": "نظارة دائرية سوداء، العدستان شفافتان"
+  },
+  {
+    "name": "hand_point",
+    "file": "art/source/hand_point.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_hand_point.webp",
+    "description": "قفاز أبيض بسبابة على الذقن"
+  },
+  {
+    "name": "icon_coin",
+    "file": "art/source/icon_coin.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_coin.webp",
+    "description": "عملة ذهبية"
+  },
+  {
+    "name": "icon_exit",
+    "file": "art/source/icon_exit.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_exit.webp",
+    "description": "زر خروج مستدير"
+  },
+  {
+    "name": "icon_gear",
+    "file": "art/source/icon_gear.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_gear.webp",
+    "description": "ترس إعدادات أزرق"
+  },
+  {
+    "name": "icon_gift",
+    "file": "art/source/icon_gift.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_gift.webp",
+    "description": "هدية بشريط أحمر"
+  },
+  {
+    "name": "icon_share",
+    "file": "art/source/icon_share.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_share.webp",
+    "description": "زر مشاركة بنفسجي مستدير"
+  },
+  {
+    "name": "icon_star",
+    "file": "art/source/icon_star.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_star.webp",
+    "description": "نجمة ذهبية"
+  },
+  {
+    "name": "icon_trophy",
+    "file": "art/source/icon_trophy.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_icon_trophy.webp",
+    "description": "كأس"
+  },
+  {
+    "name": "logo_hadsa",
+    "file": "art/source/logo_hadsa.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_logo_hadsa.webp",
+    "description": "شعار «حدسة» بخط عربي أصفر (النص الوحيد المخبوز في الصور)"
+  },
+  {
+    "name": "magnifier",
+    "file": "art/source/magnifier.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_magnifier.webp",
+    "description": "عدسة مكبّرة"
+  },
+  {
+    "name": "mark_exclaim",
+    "file": "art/source/mark_exclaim.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_mark_exclaim.webp",
+    "description": "علامة تعجب صفراء"
+  },
+  {
+    "name": "mark_question",
+    "file": "art/source/mark_question.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_mark_question.webp",
+    "description": "علامة استفهام صفراء"
+  },
+  {
+    "name": "panel_round",
+    "file": "art/source/panel_round.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_panel_round.webp",
+    "description": "إطار دائري داكن (للمعلومات أو النوافذ)"
+  },
+  {
+    "name": "prop_books",
+    "file": "art/source/prop_books.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_books.webp",
+    "description": "كتب مكدّسة"
+  },
+  {
+    "name": "prop_knight",
+    "file": "art/source/prop_knight.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_knight.webp",
+    "description": "حصان شطرنج بيج وذهبي"
+  },
+  {
+    "name": "prop_plant",
+    "file": "art/source/prop_plant.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_plant.webp",
+    "description": "نبتة في أصيص"
+  },
+  {
+    "name": "prop_puzzle_blue",
+    "file": "art/source/prop_puzzle_blue.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_puzzle_blue.webp",
+    "description": "قطعة بازل زرقاء"
+  },
+  {
+    "name": "prop_puzzle_yellow",
+    "file": "art/source/prop_puzzle_yellow.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_puzzle_yellow.webp",
+    "description": "قطعة بازل صفراء"
+  },
+  {
+    "name": "prop_rubik",
+    "file": "art/source/prop_rubik.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_prop_rubik.webp",
+    "description": "مكعب روبيك"
+  },
+  {
+    "name": "pupil",
+    "file": "art/source/pupil.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_pupil.webp",
+    "description": "بؤبؤ أسود لامع"
+  },
+  {
+    "name": "sign_wood",
+    "file": "art/source/sign_wood.png",
+    "runtime": "app/src/main/res/drawable-nodpi/art_sign_wood.webp",
+    "description": "لوحة خشبية فارغة بإطار بنفسجي (لشعار اللعبة)"
+  }
+]
