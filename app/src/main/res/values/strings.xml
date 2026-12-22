@@ -57,4 +57,6 @@
     <string name="loading_tip_6">Take your time. There is no timer and no penalty.</string>
     <string name="loading_tip_7">The stronger the vibration, the closer you are.</string>
     <string name="loading_tip_8">Not everything that catches the eye is the answer.</string>
+    <string name="play_game">Start game</string>
+    <string name="exit_button">Exit</string>
 </resources>
