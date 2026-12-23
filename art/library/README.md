@@ -19,3 +19,14 @@
 
 ## ما تبقّى
 `ui/_ref_map_nodes_with_numbers.png` مرجع فقط (أرقام مخبوزة). لا توجد مشاكل أخرى في قسم A.
+
+
+## دفعة B (2026-12-23): أغراض المشاهد وتصحيحات الواجهة
+مولّدة بـ ChatGPT بنصوص `docs/ART_PROMPTS.md` وملف التصحيحات، وسلّمها المالك. أُزيلت الماجنتا برمجياً (`tools/art_pipeline/library_ingest.py`) ولم يُغيَّر الرسم.
+- **props/** (هذا المجلد الجديد): 104 غرضاً شفافاً من P-01…P-09 (انظر `props/README.md` و`props/index.json`).
+- **ui/**: `emblem_scales/phone/lab/clock/mirror` (E-02: شارات الفصول 3 و7 و8 و9 و10)، `stars_empty_row` و`stars_gold_row` (A-07، ثلاث نجوم في صف) و`star_outline_purple` و`star_gold_glossy` (نجمة مفردة)، `node_locked_plain` و`node_open_orange` و`node_completed_green_star` (A-11 بالألوان الحرفية)، `map_path_dots_s` (A-12: مسار S منقّط طولي).
+- **mascot/**: `pose_sleep_cloud` (A-18c: نوم بلا حروف)، `brow_{neutral,surprise,angry,sad}_{l,r}` (A-17: أربعة أزواج).
+- **bg/**: `bg_alley_stone_night` (B-03 مصحَّحة: حجر وأبواب وفوانيس بلا فاكهة)، `bg_phone_inside` (B-06)، `bg_lab` (B-07) و`bg_lab_alt` (بديل)، `bg_clock_workshop` (B-08 بلا أرقام)، `bg_mirror_hall` (B-09).
+- **ما قدّمته الدفعة القديمة وصار بديلاً:** `bg_alley_night.webp` (فيه مظلات وفاكهة) و`ui/node_open_blue_star` و`ui/node_completed_star_check` و`ui/map_path.png` و`star_filled_lavender`/`star_gold_filled` تبقى كما هي (لا تُحذف)، والجديدة أقرب للمواصفة الأصلية.
+- **عيوب معروفة:** `map_path_dots_s` فيها جسور وردية رفيعة بين بعض النقاط (بقايا التوهّج على الماجنتا). `node_completed_green_star` بإطار بنفسجي أسمك من أختيها. إعادة التوليد غير مطلوبة إلا إن أزعجتك.
+- **غير مرفوع عمداً:** صور وصلت ولا تطابق أي طلب (أوراق شارات مواسم، أوراق ساعات/مختبر/هاتف مخالفة لـ P-07 وP-08، هاتف على منصة).
