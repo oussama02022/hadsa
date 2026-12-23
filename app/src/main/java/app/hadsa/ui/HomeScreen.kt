@@ -45,7 +45,7 @@ fun HomeScreen(
 ) {
     val pulse by rememberGlowPulse()
     Box(Modifier.fillMaxSize()) {
-        ArtBackground(R.drawable.art_bg_library_a, dim = 0.2f)
+        ArtBackground(R.drawable.art_bg_library_a, dim = 0.3f)
         BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 12.dp)) {
             val mascot = min(maxWidth * 0.85f, maxHeight * 0.34f)
             val sign = min(maxWidth * 0.92f, maxHeight * 0.28f * 1.52f)
@@ -58,7 +58,7 @@ fun HomeScreen(
                     if (coins != null) CoinPill(coins)
                 }
                 Spacer(Modifier.weight(0.5f))
-                HadsaMascot(size = mascot)
+                HaloMascot(mascot)
                 // ضغطة مطولة على لوحة الاسم تفتح لوحة المعايرة، في debug فقط.
                 TitleSign(
                     width = sign,
@@ -66,7 +66,7 @@ fun HomeScreen(
                         Modifier.pointerInput(Unit) { detectTapGestures(onLongPress = { onTuning() }) }
                     } else {
                         Modifier
-                    },
+                    }.floating(amplitude = 3.dp),
                 )
                 Spacer(Modifier.weight(1f))
                 val s = 0.985f + (pulse - 0.92f) * 0.2f
