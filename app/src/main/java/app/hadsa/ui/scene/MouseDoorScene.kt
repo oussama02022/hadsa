@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -91,8 +90,6 @@ fun MouseDoorScene(ctx: SceneContext, params: SceneParams) {
         val w = size.width
         val h = size.height
         val t = timeMs / 1000.0
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF4A3A66), Color(0xFF2E2347))))
-        drawRect(Color(0xFF3A2B50), Offset(0f, h * 0.72f), Size(w, h * 0.28f))
         // الأبواب: عند الفتح يظهر خلفها جدار طوب.
         val dw = (spec.doorW * w).toFloat()
         val dh = (spec.doorH * h).toFloat()
