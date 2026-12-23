@@ -7,5 +7,7 @@ package app.hadsa.ui.scene
 object SceneRegistry {
     private val tapTarget: SceneContent = { ctx, params -> TapTargetScene(ctx, params) }
 
-    val scenes: Map<String, SceneContent> = mapOf("tap_target" to tapTarget)
+    private val lampSwitch: SceneContent = { ctx, params -> LampSwitchScene(ctx, params) }
+
+    val scenes: Map<String, SceneContent> = mapOf("tap_target" to tapTarget, "lamp_switch" to lampSwitch)
 }

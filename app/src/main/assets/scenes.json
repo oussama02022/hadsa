@@ -1,4 +1,4 @@
 {
   "scenesVersion": 1,
-  "scenes": ["tap_target"]
+  "scenes": ["tap_target", "lamp_switch"]
 }
