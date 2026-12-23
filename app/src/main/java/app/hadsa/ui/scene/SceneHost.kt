@@ -31,6 +31,7 @@ fun SceneHost(
     val spec = requireNotNull(level.scene) { "المرحلة ليست من نوع scene" }
     val content = SceneRegistry.scenes[spec.id]
     val pulse = rememberHaptics()
+    val reduceMotionNow = LocalReduceMotion.current
     var progress by remember(level.id) { mutableStateOf(SceneProgress()) }
     val currentPulse by rememberUpdatedState(pulse)
 
@@ -54,7 +55,7 @@ fun SceneHost(
                 }
             }
             override fun haptic(proximity: Proximity) = currentPulse(proximity)
-            override val reduceMotion: Boolean = false
+            override val reduceMotion: Boolean = reduceMotionNow
         }
     }
 
@@ -70,7 +71,9 @@ fun SceneHost(
         onExit = onExit,
     ) { boardModifier ->
         Box(boardModifier) {
-            if (content != null) content(ctx, spec.params) else Box(Modifier.fillMaxSize())
+            SceneStage(level.id) {
+                if (content != null) content(ctx, spec.params)
+            }
         }
     }
 }

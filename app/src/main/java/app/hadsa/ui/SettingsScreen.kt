@@ -33,6 +33,8 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     vibrationEnabled: Boolean,
     onVibrationChange: (Boolean) -> Unit,
+    reduceMotion: Boolean,
+    onReduceMotionChange: (Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
     val pulse = rememberHaptics()
@@ -63,6 +65,22 @@ fun SettingsScreen(
         }
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.vibration_hint), style = MaterialTheme.typography.bodyMedium)
+
+        Spacer(Modifier.height(16.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color(0xDD1B1244), RoundedCornerShape(20.dp))
+                .border(3.dp, Color(0xFF7B4BFF), RoundedCornerShape(20.dp))
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(stringResource(R.string.reduce_motion_label), style = MaterialTheme.typography.titleMedium)
+            Switch(checked = reduceMotion, onCheckedChange = onReduceMotionChange)
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(stringResource(R.string.reduce_motion_hint), style = MaterialTheme.typography.bodyMedium)
 
         Spacer(Modifier.height(16.dp))
         // يجرّب التدرج كاملاً: بعيد ثم أقرب ثم قريب جداً ثم نجاح.

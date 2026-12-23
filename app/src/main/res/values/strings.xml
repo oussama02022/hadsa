@@ -34,6 +34,8 @@
     <string name="settings_title">Settings</string>
     <string name="vibration_label">Vibration</string>
     <string name="vibration_hint">Vibration gets stronger as you get closer.</string>
+    <string name="reduce_motion_label">Reduce motion</string>
+    <string name="reduce_motion_hint">Stops constant motion in scenes and keeps the essential.</string>
     <string name="vibration_test">Try vibration</string>
     <string name="tuning_title">Haptics tuning (debug)</string>
     <string name="tuning_amplitude_control">Amplitude control: %1$s</string>

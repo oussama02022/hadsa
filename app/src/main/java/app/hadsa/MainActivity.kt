@@ -56,6 +56,7 @@ import app.hadsa.domain.resolveStartIndex
 import app.hadsa.ui.LevelMapScreen
 import app.hadsa.ui.LocalHapticProfile
 import app.hadsa.ui.LocalVibrationEnabled
+import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
 import app.hadsa.ui.debug.LoadProblemsBanner
@@ -136,6 +137,7 @@ class MainActivity : AppCompatActivity() {
                     }
                     val scope = rememberCoroutineScope()
                     val vibrationEnabled by settingsRepository.vibrationEnabled.collectAsState(initial = true)
+                    val reduceMotion by settingsRepository.reduceMotion.collectAsState(initial = false)
                     // T-106: جدول الاهتزاز يُعدَّل من لوحة المعايرة (debug فقط) ويُفقد عند قتل العملية.
                     var hapticProfile by remember { mutableStateOf(HapticProfile.DEFAULT) }
 
@@ -155,6 +157,7 @@ class MainActivity : AppCompatActivity() {
                     // الخلفية تمتد تحت الأشرطة (Surface كامل الشاشة)، والمحتوى داخل المنطقة الآمنة.
                     CompositionLocalProvider(
                         LocalVibrationEnabled provides vibrationEnabled,
+                        LocalReduceMotion provides reduceMotion,
                         LocalHapticProfile provides hapticProfile,
                     ) {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -175,6 +178,10 @@ class MainActivity : AppCompatActivity() {
                                     vibrationEnabled = vibrationEnabled,
                                     onVibrationChange = { enabled ->
                                         scope.launch { settingsRepository.setVibrationEnabled(enabled) }
+                                    },
+                                    reduceMotion = reduceMotion,
+                                    onReduceMotionChange = { enabled ->
+                                        scope.launch { settingsRepository.setReduceMotion(enabled) }
                                     },
                                     onBack = { screen = Screen.HOME },
                                 )
