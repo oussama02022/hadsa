@@ -9,7 +9,9 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent))
 import validate_levels as v  # noqa: E402
 
-ASSETS = Path(__file__).resolve().parents[2] / "app/src/main/assets"
+# المراحل القديمة (pack01) صارت ثوابت اختبار فقط؛ المحتوى الحيّ في main/assets.
+ASSETS = Path(__file__).resolve().parents[2] / "app/src/test/fixtures"
+REAL = Path(__file__).resolve().parents[2] / "app/src/main/assets"
 
 
 def load(n):
@@ -523,17 +525,17 @@ def scene_level():
 
 
 def test_scenes_json_is_valid():
-    assert v.validate_scenes_file(ASSETS) == []
+    assert v.validate_scenes_file(REAL) == []
 
 
 def test_scene_level_valid_without_asset_aspect_or_english():
-    assert errs(scene_level()) == []
+    assert v.validate_level(scene_level(), REAL) == []
 
 
 def test_scene_unknown_scene_id_rejected():
     d = scene_level()
     d["scene"]["id"] = "no_such_scene"
-    assert any("غير مدرج" in e for e in errs(d))
+    assert any("غير مدرج" in e for e in v.validate_level(d, REAL))
 
 
 def test_scene_bad_scene_id_format():

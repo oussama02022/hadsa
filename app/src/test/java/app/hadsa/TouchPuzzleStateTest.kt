@@ -14,7 +14,7 @@ import org.junit.Test
 
 class TouchPuzzleStateTest {
     private val level = LevelParser.parse(
-        File("src/main/assets/levels/pack01/l001.json").readText(Charsets.UTF_8), "en",
+        File("src/test/fixtures/levels/pack01/l001.json").readText(Charsets.UTF_8), "en",
     )
     private val tx = level.touch!!.target.x
     private val ty = level.touch!!.target.y

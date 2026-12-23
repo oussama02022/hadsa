@@ -10,7 +10,7 @@ import org.junit.Test
 
 /** T-219: صلابة محلل مراحل «اسحب». */
 class DragParserTest {
-    private val dragJson: String = File("src/main/assets/levels/pack01").listFiles { f -> f.name.endsWith(".json") }!!
+    private val dragJson: String = File("src/test/fixtures/levels/pack01").listFiles { f -> f.name.endsWith(".json") }!!
         .sortedBy { it.name }.map { it.readText(Charsets.UTF_8) }
         .first { JSONObject(it).getString("type") == "drag" }
 
@@ -45,7 +45,7 @@ class DragParserTest {
 
 /** T-217: تسميات العناصر من نص المرحلة. */
 class DragLabelsTest {
-    private val dragJson: String = File("src/main/assets/levels/pack01").listFiles { f -> f.name.endsWith(".json") }!!
+    private val dragJson: String = File("src/test/fixtures/levels/pack01").listFiles { f -> f.name.endsWith(".json") }!!
         .sortedBy { it.name }.map { it.readText(Charsets.UTF_8) }
         .first { JSONObject(it).getString("type") == "drag" }
 

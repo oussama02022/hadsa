@@ -16,7 +16,7 @@ import org.junit.Test
 
 class DoubtPuzzleStateTest {
     private val level = LevelParser.parse(
-        File("src/main/assets/levels/pack01/l003.json").readText(Charsets.UTF_8), "en",
+        File("src/test/fixtures/levels/pack01/l003.json").readText(Charsets.UTF_8), "en",
     )
     private val spec = level.doubt!!
     private val decoy = spec.decoys.first()

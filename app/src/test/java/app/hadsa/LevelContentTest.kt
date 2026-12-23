@@ -14,7 +14,7 @@ import org.junit.Test
 
 /** حارس لمحتوى الحزمة الأولى: يفشل في CI إن كسر أحد ملفات المراحل قاعدة لعب. */
 class LevelContentTest {
-    private val dir = File("src/main/assets/levels/pack01")
+    private val dir = File("src/test/fixtures/levels/pack01")
     private val files = dir.listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }
 
     private fun load(tag: String): List<Level> =
