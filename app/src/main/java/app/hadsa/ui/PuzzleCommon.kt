@@ -268,6 +268,7 @@ internal fun LevelType.glyph(): String = when (this) {
     LevelType.TOUCH -> "🔍"
     LevelType.DRAG -> "🧩"
     LevelType.DOUBT -> "🤔"
+    LevelType.SCENE -> "✨"
 }
 
 internal fun glowColor(p: Proximity): Color = when (p) {

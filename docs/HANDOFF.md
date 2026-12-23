@@ -55,6 +55,13 @@
 - روابط: PR / فرع
 ```
 
+### 2026-12-23 — Claude / المسار C — S-1 محرّك المشاهد (النواة)
+- ما أُنجز: `LevelType.SCENE` و`SceneSpec/SceneParams` في النموذج والمحلّل (مرحلة المشهد بلا `asset`/`imageAspectRatio`، والعربية وحدها مطلوبة)؛ `domain/scene/SceneProgress.kt` (تحويل القرب 0..1 إلى `Proximity`، وحل idempotent، وتلميحات)؛ `ui/scene`: `SceneContext` و`SceneRegistry` و`SceneHost` (داخل `PuzzleScaffold`) ومشهد اختباري `tap_target`؛ `assets/scenes.json`؛ الفاحص: نوع `scene` (معرّف `pNN_sNNN`، `scene.id` يجب أن يكون في `scenes.json`، معاملات أرقام/نصوص/منطقيات فقط) وفحص `scenes.json`؛ فرع `SCENE` في `PlayScreen` و`glyph()`.
+- ما اختُبر وكيف: pytest محلياً (83 ناجحاً) والفاحص على المحتوى الحالي (سليم). كود Kotlin واختباراته (`SceneEngineTest`) **لم تُشغَّل محلياً** (لا Android SDK)؛ يتحقق منها CI فقط.
+- ما لم يُختبر: لا شيء على جهاز؛ لا مرحلة مشهد حقيقية بعد فلا تغيير ظاهر للاعب. لا 📱 ولا ✅. لا يوجد بعد دعم لحزمة مشاهد في `manifest.json` (يُضاف مع S-3).
+- ما تركته للتالي: S-2 `SceneStage` (خلفية حيّة، استجابة اللمس، دخول/خروج، احتفال، إعداد تقليل الحركة، ملء الشاشة)، ثم S-3 مشهد «اطفئ النور»، ثم S-4 (إمالة وواجهة).
+- روابط: فرع `feature/scene-engine-start`
+
 ### 2026-12-23 — Claude / المسار B — قرار المالك: محرّك المشاهد (ADR-019)
 - ما أُنجز: المالك أجاب «نعم» على سؤال محرّك المشاهد. سجّلتُ ADR-019 وكتبتُ `docs/SCENE_ENGINE.md` (واجهة `SceneContext`، `SceneStage`، مكتبة مكوّنات، مهام S-1…S-4).
 - ما اختُبر وكيف: وثائق فقط، لا كود.

@@ -19,8 +19,8 @@ object LevelParser {
             order = o.getInt("order"),
             type = type,
             difficulty = o.getString("difficulty"),
-            asset = o.getString("asset"),
-            aspect = o.getDouble("imageAspectRatio"),
+            asset = o.optString("asset", ""),
+            aspect = o.optDouble("imageAspectRatio", DEFAULT_SCENE_ASPECT),
             text = LevelText(
                 title = t.getString("title"),
                 instruction = t.getString("instruction"),
@@ -33,6 +33,7 @@ object LevelParser {
             touch = if (type == LevelType.TOUCH) parseTouch(o.getJSONObject("touch")) else null,
             drag = if (type == LevelType.DRAG) parseDrag(o.getJSONObject("drag")) else null,
             doubt = if (type == LevelType.DOUBT) parseDoubt(o.getJSONObject("doubt")) else null,
+            scene = if (type == LevelType.SCENE) parseScene(o.getJSONObject("scene")) else null,
         )
     }
 
@@ -67,6 +68,14 @@ object LevelParser {
         itemIds.forEach { id -> require(spec.slots.any { it.accepts == id }) { "drag: العنصر $id بلا خانة تقبله" } }
         spec.slots.forEach { s -> require(s.accepts in itemIds) { "drag: الخانة ${s.id} تقبل عنصراً غير موجود (${s.accepts})" } }
         return spec
+    }
+
+    private fun parseScene(o: JSONObject): SceneSpec {
+        val p = o.optJSONObject("params")
+        val values = p?.keys()?.asSequence()?.associateWith { p.get(it) }
+            ?.filterValues { it is Number || it is String || it is Boolean }
+            .orEmpty()
+        return SceneSpec(o.getString("id"), SceneParams(values))
     }
 
     private fun parseDoubt(o: JSONObject): DoubtSpec {

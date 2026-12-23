@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import app.hadsa.R
 import app.hadsa.domain.Level
 import app.hadsa.domain.LevelType
+import app.hadsa.ui.scene.SceneHost
 
 /** يعرض المراحل بالتتابع بدءاً من [startIndex]. النجاح يُبلَّغ عنه عبر [onLevelSolved] ويُحفظ هناك. */
 @Composable
@@ -45,11 +46,12 @@ fun PlayScreen(
     val isLast = index == levels.lastIndex
     val context = LocalContext.current
     LaunchedEffect(index, levels) {
-        levels.getOrNull(index + 1)?.let { prefetchLevelImage(context, it.asset) }
+        levels.getOrNull(index + 1)?.let { if (it.asset.isNotBlank()) prefetchLevelImage(context, it.asset) }
     }
     when (level.type) {
         LevelType.TOUCH -> TouchPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
         LevelType.DRAG -> DragPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
         LevelType.DOUBT -> DoubtPuzzleScreen(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
+        LevelType.SCENE -> SceneHost(level, isLast, { onLevelSolved(level) }, { index += 1 }, onExit)
     }
 }

@@ -1,0 +1,11 @@
+package app.hadsa.ui.scene
+
+/**
+ * سجل المشاهد: معرّف `scene.id` في JSON ← محتوى Compose.
+ * يجب أن يطابق مفاتيحُه `assets/scenes.json` (اختبار يفحص ذلك، والفاحص يرفض معرّفاً غير مدرج).
+ */
+object SceneRegistry {
+    private val tapTarget: SceneContent = { ctx, params -> TapTargetScene(ctx, params) }
+
+    val scenes: Map<String, SceneContent> = mapOf("tap_target" to tapTarget)
+}
