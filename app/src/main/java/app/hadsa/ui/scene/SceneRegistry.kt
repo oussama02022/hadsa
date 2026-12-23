@@ -15,11 +15,14 @@ object SceneRegistry {
 
     private val alarmPillow: SceneContent = { ctx, params -> AlarmPillowScene(ctx, params) }
 
+    private val mouseDoor: SceneContent = { ctx, params -> MouseDoorScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "lamp_switch" to lampSwitch,
         "tilt_ball" to tiltBall,
         "dialog_escape" to dialogEscape,
         "alarm_pillow" to alarmPillow,
+        "mouse_door" to mouseDoor,
     )
 }

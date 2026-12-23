@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s005",
+  "packId": "p02",
+  "order": 5,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "باب الفأر",
+      "instruction": "أمامك ثلاثة أبواب ضخمة. أين الطريق؟",
+      "hints": [
+        "الأبواب كبيرة لكن خلفها جدار.",
+        "القطة تنظر إلى شيء؛ تتبّع نظرتها.",
+        "الفتحة الصغيرة عند الأرضية قرب القطة."
+      ],
+      "aha": "الباب الأكبر ليس دائماً الطريق؛ مخرج الفأر صغير."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "mouse_door",
+    "params": {
+      "doorX0": 0.2,
+      "doorDx": 0.3,
+      "doorY": 0.4,
+      "doorW": 0.24,
+      "doorH": 0.38,
+      "holeX": 0.72,
+      "holeY": 0.9,
+      "holeRadius": 0.065,
+      "near": 0.4
+    }
+  }
+}
