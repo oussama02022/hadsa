@@ -37,7 +37,7 @@
 | 5 | اخنق المنبّه | `alarm_pillow` | D | لا | alarm_clock، pillow | 🔧 مدموجة عند اجتياز CI (`p02_s004`) |
 | 6 | باب الفأر | `mouse_door` | T | لا | door، cat_sit، mouse | 🔧 مدموجة عند اجتياز CI (`p02_s005`) |
 | 7 | الزجاج الضبابي | `foggy_window` | W | مسح | window_curtains | ⬜ |
-| 8 | الكأس تطفو | `glass_float` | N | لا | faucet، glass_green، key_old | ⬜ |
+| 8 | الكأس تطفو | `glass_float` | N | لا | faucet، glass_green، key_old | 🔧 مدموجة عند اجتياز CI (`p02_s006`) |
 | 9 | المفتاح الأصغر | `tiny_key_zoom` | Z | قرص | rug_round، key_old | ⬜ |
 | 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | ⬜ |
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |

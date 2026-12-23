@@ -17,6 +17,8 @@ object SceneRegistry {
 
     private val mouseDoor: SceneContent = { ctx, params -> MouseDoorScene(ctx, params) }
 
+    private val glassFloat: SceneContent = { ctx, params -> GlassFloatScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "lamp_switch" to lampSwitch,
@@ -24,5 +26,6 @@ object SceneRegistry {
         "dialog_escape" to dialogEscape,
         "alarm_pillow" to alarmPillow,
         "mouse_door" to mouseDoor,
+        "glass_float" to glassFloat,
     )
 }
