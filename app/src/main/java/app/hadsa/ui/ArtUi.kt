@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
@@ -49,6 +52,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -64,10 +68,13 @@ fun ArtImage(@DrawableRes id: Int, modifier: Modifier = Modifier, contentScale: 
     Image(painterResource(id), contentDescription = null, modifier = modifier, contentScale = contentScale)
 }
 
-/** خلفية ملء الشاشة بقصّ من الجوانب، مع تعتيم خفيف وتدرّج أغمق في الأسفل لوضوح النصوص. */
+/**
+ * خلفية ملء الشاشة بقصّ من الجوانب، مع تعتيم خفيف وتدرّج أغمق في الأسفل لوضوح النصوص.
+ * تتمدد خارج المنطقة الآمنة (خلف القصّة/الكاميرا)، بينما يبقى المحتوى داخلها.
+ */
 @Composable
 fun ArtBackground(@DrawableRes id: Int, dim: Float = 0.25f, modifier: Modifier = Modifier.fillMaxSize()) {
-    Box(modifier) {
+    Box(modifier.bleedIntoSafeArea()) {
         Image(painterResource(id), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(Color(0xFF0E0A2A).copy(alpha = dim)))
         Box(
@@ -75,6 +82,22 @@ fun ArtBackground(@DrawableRes id: Int, dim: Float = 0.25f, modifier: Modifier =
                 Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color(0xCC0E0A2A)),
             ),
         )
+    }
+}
+
+/** يكبّر العنصر بمقدار حواف المنطقة الآمنة دون تغيير المساحة التي يحجزها في التخطيط. */
+@Composable
+private fun Modifier.bleedIntoSafeArea(): Modifier {
+    val insets = WindowInsets.safeDrawing
+    return layout { measurable, constraints ->
+        val left = insets.getLeft(this, layoutDirection)
+        val top = insets.getTop(this)
+        val right = insets.getRight(this, layoutDirection)
+        val bottom = insets.getBottom(this)
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val placeable = measurable.measure(Constraints.fixed(width + left + right, height + top + bottom))
+        layout(width, height) { placeable.place(-left, -top) }
     }
 }
 
