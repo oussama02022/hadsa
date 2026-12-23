@@ -28,7 +28,8 @@ class ManifestTest {
 
     @Test fun realManifestLoadsEveryLevelInOrderInBothLanguages() {
         val files = realFiles()
-        for (tag in listOf("ar", "en")) {
+        // D4: العربية فقط؛ مراحل المشاهد بلا نص إنجليزي.
+        for (tag in listOf("ar")) {
             val report = buildLoadReport(manifest, files, tag)
             assertTrue(report.problems.toString(), report.problems.isEmpty())
             assertEquals(manifest.chapters.sumOf { it.levelIds.size }, report.levels.size)
@@ -38,35 +39,35 @@ class ManifestTest {
 
     @Test fun orderFollowsManifestNotFileOrDeclaredOrder() {
         val files = realFiles()
-        val reversed = Manifest(listOf(manifest.chapters.single().let { it.copy(levelIds = it.levelIds.take(3).reversed()) }))
+        val reversed = Manifest(listOf(manifest.chapters.first().let { it.copy(levelIds = it.levelIds.take(3).reversed()) }))
         val ids = buildLoadReport(reversed, files, "en").levels.map { it.id }
-        assertEquals(manifest.chapters.single().levelIds.take(3).reversed(), ids)
+        assertEquals(manifest.chapters.first().levelIds.take(3).reversed(), ids)
     }
 
     @Test fun secondFakePackIsLoadedAfterFirst() {
         val files = realFiles()
         val src = files.values.first()
-        val second = manifest.chapters.single().copy(
+        val second = manifest.chapters.first().copy(
             id = "ch02", order = 2, packId = "p99", dir = "pack99", levelIds = listOf("p99_l001"),
         )
-        val both = Manifest(listOf(second, manifest.chapters.single()))
+        val both = Manifest(listOf(second, manifest.chapters.first()))
         val extra = files + ("levels/pack99/l001.json" to src.replace("\"id\": \"p01_l001\"", "\"id\": \"p99_l001\""))
         val report = buildLoadReport(both, extra, "en")
         assertTrue(report.problems.toString(), report.problems.isEmpty())
         assertEquals("p99_l001", report.levels.last().id)
-        assertEquals(manifest.chapters.single().levelIds.first(), report.levels.first().id)
+        assertEquals(manifest.chapters.first().levelIds.first(), report.levels.first().id)
     }
 
     @Test fun listedButMissingFileIsReported() {
         val files = realFiles() - "levels/pack01/l002.json"
-        val report = buildLoadReport(manifest, files, "en")
+        val report = buildLoadReport(manifest, files, "ar")
         assertEquals(listOf("l002.json"), report.problems.map { it.file })
-        assertEquals(manifest.chapters.single().levelIds.size - 1, report.levels.size)
+        assertEquals(manifest.chapters.sumOf { it.levelIds.size } - 1, report.levels.size)
     }
 
     @Test fun brokenListedFileIsReportedByName() {
         val files = realFiles() + ("levels/pack01/l003.json" to "{not json")
-        val report = buildLoadReport(manifest, files, "en")
+        val report = buildLoadReport(manifest, files, "ar")
         assertEquals(listOf("l003.json"), report.problems.map { it.file })
     }
 }

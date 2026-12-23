@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s001",
+  "packId": "p02",
+  "order": 1,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "اطفئ النور",
+      "instruction": "الغرفة مضاءة أكثر من اللازم. أطفئ النور.",
+      "hints": [
+        "ليس كل ما يضيء هو ما يتحكم بالضوء.",
+        "ابحث عن شيء صغير على الجدار.",
+        "المفتاح قرب الحافة اليمنى للجدار."
+      ],
+      "aha": "المصباح مجرد أداة؛ المفتاح على الجدار هو الذي يطفئ النور."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "lamp_switch",
+    "params": {
+      "switchX": 0.9,
+      "switchY": 0.35,
+      "radius": 0.085,
+      "near": 0.55,
+      "lampX": 0.5,
+      "lampY": 0.3,
+      "lampRadius": 0.16
+    }
+  }
+}
