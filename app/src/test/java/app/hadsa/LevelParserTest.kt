@@ -11,7 +11,7 @@ import org.junit.Test
 class LevelParserTest {
     // مسار نسبي لمجلد الوحدة app/ عند تشغيل اختبارات Gradle.
     private fun levelJson(n: Int) =
-        File("src/main/assets/levels/pack01/l%03d.json".format(n)).readText(Charsets.UTF_8)
+        File("src/test/fixtures/levels/pack01/l%03d.json".format(n)).readText(Charsets.UTF_8)
 
     @Test fun parsesTouchLevelInArabic() {
         val l = LevelParser.parse(levelJson(1), "ar")

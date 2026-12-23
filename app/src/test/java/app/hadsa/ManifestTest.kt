@@ -10,7 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ManifestTest {
-    private val assets = File("src/main/assets")
+    private val assets = File("src/test/fixtures")
     private val manifest = ManifestParser.parse(File(assets, Manifest.FILE_PATH).readText(Charsets.UTF_8))
 
     private fun realFiles(): Map<String, String> =

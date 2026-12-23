@@ -9,7 +9,7 @@ import org.junit.Test
 
 /** T-218: نصوص تلميح الفخ تأتي من ملف المرحلة. */
 class NudgeTextTest {
-    private val dir = File("src/main/assets/levels/pack01")
+    private val dir = File("src/test/fixtures/levels/pack01")
 
     private fun doubtLevels(tag: String) =
         dir.listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }

@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LoadReportTest {
-    private val dir = File("src/main/assets/levels/pack01")
+    private val dir = File("src/test/fixtures/levels/pack01")
     private fun real(name: String) = File(dir, name).readText(Charsets.UTF_8)
 
     @Test fun validFilesLoadSortedByOrderWithNoProblems() {
