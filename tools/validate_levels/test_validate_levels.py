@@ -507,3 +507,85 @@ def test_item_labels_empty_or_too_long_fails():
     assert any("فارغ" in e for e in errs(d))
     d["text"]["en"]["itemLabels"][k] = "12345"
     assert any("أطول" in e for e in errs(d))
+
+
+# ---------------------------------------------------------------- مرحلة المشهد (S-1، ADR-019)
+
+def scene_level():
+    return {
+        "schemaVersion": 1, "id": "p02_s001", "packId": "p02", "order": 1, "type": "scene",
+        "difficulty": "easy", "languageDependent": True, "contentVersion": 1,
+        "reward": {"coins": 5},
+        "text": {"ar": {"title": "اطفئ النور", "instruction": "الغرفة مضاءة. أطفئها.",
+                        "hints": ["فكّر في الجدار"], "aha": "المفتاح على الجدار."}},
+        "scene": {"id": "tap_target", "params": {"x": 0.5, "y": 0.5, "radius": 0.1}},
+    }
+
+
+def test_scenes_json_is_valid():
+    assert v.validate_scenes_file(ASSETS) == []
+
+
+def test_scene_level_valid_without_asset_aspect_or_english():
+    assert errs(scene_level()) == []
+
+
+def test_scene_unknown_scene_id_rejected():
+    d = scene_level()
+    d["scene"]["id"] = "no_such_scene"
+    assert any("غير مدرج" in e for e in errs(d))
+
+
+def test_scene_bad_scene_id_format():
+    d = scene_level()
+    d["scene"]["id"] = "Bad Id"
+    assert any("scene.id" in e for e in errs(d))
+
+
+def test_scene_requires_scene_block():
+    d = scene_level()
+    del d["scene"]
+    assert any("الكتلة" in e for e in errs(d))
+
+
+def test_scene_id_pattern_is_s_not_l():
+    d = scene_level()
+    d["id"] = "p02_l001"
+    assert any("p##_s###" in e for e in errs(d))
+
+
+def test_scene_must_not_declare_asset():
+    d = scene_level()
+    d["asset"] = "images/x.webp"
+    assert any("لا تستعمل صورة" in e for e in errs(d))
+
+
+def test_scene_arabic_text_still_required():
+    d = scene_level()
+    d["text"]["ar"]["hints"] = []
+    assert any("hints" in e for e in errs(d))
+    d = scene_level()
+    del d["text"]["ar"]
+    assert any("text.ar" in e for e in errs(d))
+
+
+def test_scene_params_must_be_scalars():
+    d = scene_level()
+    d["scene"]["params"]["bad"] = [1, 2]
+    assert any("scene.params.bad" in e for e in errs(d))
+
+
+def test_touch_level_still_requires_asset_and_english():
+    d = load(1)
+    del d["asset"]
+    assert any("asset" in e for e in errs(d))
+    d = load(1)
+    del d["text"]["en"]
+    assert any("text.en" in e for e in errs(d))
+
+
+def test_scenes_file_rejects_duplicates_and_bad_ids(tmp_path):
+    (tmp_path / "scenes.json").write_text(
+        json.dumps({"scenesVersion": 1, "scenes": ["a_b", "a_b", "Bad"]}), encoding="utf-8")
+    msgs = " ".join(v.validate_scenes_file(tmp_path))
+    assert "مكررة" in msgs and "غير صالح" in msgs

@@ -12,7 +12,9 @@ import struct
 import sys
 from pathlib import Path
 
-TYPES = {"touch", "drag", "doubt"}
+TYPES = {"touch", "drag", "doubt", "scene"}
+BLOCK_TYPES = {"touch", "drag", "doubt", "scene"}
+SCENES_FILE = "scenes.json"
 DIFFICULTIES = {"easy", "medium", "hard"}
 LANGS = ("ar", "en")
 TEXT_FIELDS = ("title", "instruction", "aha")
@@ -25,11 +27,48 @@ ASPECT_TOLERANCE = 0.01            # 1%
 MAX_LEN = {"instruction": 90, "hint": 120, "aha": 100}
 LENGTH_RATIO_WARN = 2.5
 ID_RE = re.compile(r"^p\d{2}_l\d{3}$")
+SCENE_ID_RE = re.compile(r"^p\d{2}_s\d{3}$")
+SCENE_NAME_RE = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 PACK_RE = re.compile(r"^p\d{2}$")
 COMMON_REQUIRED = (
     "schemaVersion", "id", "packId", "order", "type", "difficulty", "asset",
     "imageAspectRatio", "languageDependent", "text", "reward", "contentVersion",
 )
+# مرحلة المشهد بلا صورة (ADR-019): تُعفى من asset وimageAspectRatio ويكفي النص العربي.
+SCENE_REQUIRED = tuple(k for k in COMMON_REQUIRED if k not in ("asset", "imageAspectRatio"))
+
+
+def load_scene_ids(assets_root: Path):
+    """معرّفات المشاهد المعتمدة من assets/scenes.json، أو None إن لم يوجد/تلف."""
+    try:
+        d = json.loads((assets_root / SCENES_FILE).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return None
+    ids = d.get("scenes") if isinstance(d, dict) else None
+    if isinstance(ids, list) and all(isinstance(i, str) for i in ids):
+        return set(ids)
+    return None
+
+
+def validate_scenes_file(assets_root: Path) -> list[str]:
+    """أخطاء assets/scenes.json: صيغة صحيحة، معرّفات صالحة وبلا تكرار."""
+    path = assets_root / SCENES_FILE
+    if not path.exists():
+        return [f"غير موجود: {SCENES_FILE}"]
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError) as ex:
+        return [f"JSON غير صالح: {ex}"]
+    if not isinstance(d, dict) or d.get("scenesVersion") != 1:
+        return ["scenesVersion يجب أن يكون 1"]
+    ids = d.get("scenes")
+    if not isinstance(ids, list):
+        return ["scenes يجب أن تكون قائمة"]
+    errs = [f"scenes: معرّف غير صالح {i!r} (a-z وأرقام و_)" for i in ids
+            if not (isinstance(i, str) and SCENE_NAME_RE.match(i))]
+    if len(set(map(str, ids))) != len(ids):
+        errs.append("scenes: معرّفات مكررة")
+    return errs
 
 
 def _in01(v) -> bool:
@@ -142,11 +181,13 @@ def _check_image_file(data, assets_root: Path, errs):
 
 def _check_ids(data, filename, errs):
     lid, pack = data.get("id"), data.get("packId")
+    scene = data.get("type") == "scene"
+    id_re = SCENE_ID_RE if scene else ID_RE
     if isinstance(pack, str) and not PACK_RE.match(pack):
         errs.append(f"packId: {pack!r} لا يطابق النمط p## (مثل p01)")
     if isinstance(lid, str):
-        if not ID_RE.match(lid):
-            errs.append(f"id: {lid!r} لا يطابق النمط p##_l### (مثل p01_l001)")
+        if not id_re.match(lid):
+            errs.append(f"id: {lid!r} لا يطابق النمط " + ("p##_s### (مثل p02_s001)" if scene else "p##_l### (مثل p01_l001)"))
         elif isinstance(pack, str) and not lid.startswith(pack + "_"):
             errs.append(f"id: {lid!r} لا يبدأ بـ packId ({pack!r})")
         elif filename is not None and Path(filename).stem != lid.split("_", 1)[1]:
@@ -210,7 +251,8 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
     if not isinstance(data, dict):
         return ["الملف ليس كائن JSON"]
 
-    for k in COMMON_REQUIRED:
+    is_scene = data.get("type") == "scene"
+    for k in (SCENE_REQUIRED if is_scene else COMMON_REQUIRED):
         if k not in data:
             errs.append(f"حقل مفقود: {k}")
     if errs:
@@ -229,8 +271,11 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
         errs.append(f"difficulty غير معروف: {data['difficulty']!r}")
     if not isinstance(data["languageDependent"], bool):
         errs.append("languageDependent: يجب أن يكون true/false")
-    ar = data["imageAspectRatio"]
-    if not (isinstance(ar, (int, float)) and not isinstance(ar, bool) and ar > 0):
+    ar = data.get("imageAspectRatio")
+    if not is_scene and not (isinstance(ar, (int, float)) and not isinstance(ar, bool) and ar > 0):
+        errs.append("imageAspectRatio: رقم موجب")
+    if is_scene and "imageAspectRatio" in data and not (
+            isinstance(ar, (int, float)) and not isinstance(ar, bool) and ar > 0):
         errs.append("imageAspectRatio: رقم موجب")
     coins = data["reward"].get("coins") if isinstance(data["reward"], dict) else None
     if not (isinstance(coins, int) and not isinstance(coins, bool) and coins >= 0):
@@ -240,8 +285,11 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
 
     _check_ids(data, filename, errs)
 
-    asset = data["asset"]
-    if not isinstance(asset, str) or not asset.strip():
+    asset = data.get("asset")
+    if is_scene:
+        if asset not in (None, ""):
+            errs.append("asset: مرحلة المشهد لا تستعمل صورة")
+    elif not isinstance(asset, str) or not asset.strip():
         errs.append("asset: نص فارغ")
     elif not (assets_root / asset).is_file():
         errs.append(f"الصورة غير موجودة: {asset}")
@@ -255,7 +303,8 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
         for lang in LANGS:
             t = text.get(lang)
             if not isinstance(t, dict):
-                errs.append(f"text.{lang} مفقود")
+                if not (is_scene and lang == "en"):  # المشاهد: العربية فقط مطلوبة (D4)
+                    errs.append(f"text.{lang} مفقود")
                 continue
             for f in TEXT_FIELDS:
                 if not isinstance(t.get(f), str) or not t[f].strip():
@@ -273,7 +322,7 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
     aspect = ar if isinstance(ar, (int, float)) and not isinstance(ar, bool) and ar > 0 else None
 
     t = data["type"]
-    if t in TYPES and t not in data:
+    if t in BLOCK_TYPES and t not in data:
         errs.append(f"الكتلة '{t}' مفقودة")
         return errs
 
@@ -337,6 +386,26 @@ def validate_level(data: dict, assets_root: Path, filename: str | None = None) -
                     if _circle_ok(a_) and _circle_ok(b_) and _distance(
                             a_["x"], a_["y"], b_["x"], b_["y"], aspect) < a_["radius"] + b_["radius"]:
                         errs.append(f"drag.slots[{i}] وdrag.slots[{j}] متداخلتان")
+
+    elif t == "scene":
+        b = data["scene"]
+        sid = b.get("id") if isinstance(b, dict) else None
+        if not (isinstance(sid, str) and SCENE_NAME_RE.match(sid)):
+            errs.append("scene.id: معرّف مشهد غير صالح (a-z وأرقام و_)")
+        else:
+            known = load_scene_ids(assets_root)
+            if known is None:
+                errs.append(f"scene.id: تعذّرت قراءة {SCENES_FILE}")
+            elif sid not in known:
+                errs.append(f"scene.id: المشهد {sid!r} غير مدرج في {SCENES_FILE}")
+        params = b.get("params") if isinstance(b, dict) else None
+        if params is not None:
+            if not isinstance(params, dict):
+                errs.append("scene.params: يجب أن يكون كائناً")
+            else:
+                for k, val in params.items():
+                    if not isinstance(val, (int, float, str, bool)):
+                        errs.append(f"scene.params.{k}: يجب أن يكون رقماً أو نصاً أو true/false")
 
     elif t == "doubt":
         b = data["doubt"]
@@ -557,6 +626,7 @@ def main(argv: list[str]) -> int:
     root = Path(argv[1]) if len(argv) > 1 else Path("app/src/main/assets")
     report = validate_assets(root)
     report[f"levels/{MANIFEST_NAME}"] = validate_manifest(root)
+    report[SCENES_FILE] = validate_scenes_file(root)
     bad = 0
     for rel, errs in report.items():
         if errs:
