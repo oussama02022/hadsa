@@ -1,0 +1,938 @@
+[
+ {
+  "id": "lamp_on",
+  "sheet": "P-01",
+  "file": "art/library/props/lamp_on.webp",
+  "size": [
+   319,
+   392
+  ]
+ },
+ {
+  "id": "lamp_off",
+  "sheet": "P-01",
+  "file": "art/library/props/lamp_off.webp",
+  "size": [
+   318,
+   392
+  ]
+ },
+ {
+  "id": "wall_switch",
+  "sheet": "P-01",
+  "file": "art/library/props/wall_switch.webp",
+  "size": [
+   235,
+   317
+  ]
+ },
+ {
+  "id": "faucet",
+  "sheet": "P-01",
+  "file": "art/library/props/faucet.webp",
+  "size": [
+   340,
+   305
+  ]
+ },
+ {
+  "id": "glass_green",
+  "sheet": "P-01",
+  "file": "art/library/props/glass_green.webp",
+  "size": [
+   217,
+   287
+  ]
+ },
+ {
+  "id": "pillow",
+  "sheet": "P-01",
+  "file": "art/library/props/pillow.webp",
+  "size": [
+   485,
+   310
+  ]
+ },
+ {
+  "id": "alarm_clock",
+  "sheet": "P-01",
+  "file": "art/library/props/alarm_clock.webp",
+  "size": [
+   345,
+   426
+  ]
+ },
+ {
+  "id": "door",
+  "sheet": "P-01",
+  "file": "art/library/props/door.webp",
+  "size": [
+   359,
+   442
+  ]
+ },
+ {
+  "id": "window_curtains",
+  "sheet": "P-02",
+  "file": "art/library/props/window_curtains.webp",
+  "size": [
+   460,
+   381
+  ]
+ },
+ {
+  "id": "cat_sit",
+  "sheet": "P-02",
+  "file": "art/library/props/cat_sit.webp",
+  "size": [
+   220,
+   325
+  ]
+ },
+ {
+  "id": "cat_sleep",
+  "sheet": "P-02",
+  "file": "art/library/props/cat_sleep.webp",
+  "size": [
+   271,
+   205
+  ]
+ },
+ {
+  "id": "cat_peek",
+  "sheet": "P-02",
+  "file": "art/library/props/cat_peek.webp",
+  "size": [
+   236,
+   195
+  ]
+ },
+ {
+  "id": "fridge_open",
+  "sheet": "P-02",
+  "file": "art/library/props/fridge_open.webp",
+  "size": [
+   393,
+   488
+  ]
+ },
+ {
+  "id": "tv_old",
+  "sheet": "P-02",
+  "file": "art/library/props/tv_old.webp",
+  "size": [
+   358,
+   372
+  ]
+ },
+ {
+  "id": "rug_round",
+  "sheet": "P-02",
+  "file": "art/library/props/rug_round.webp",
+  "size": [
+   424,
+   282
+  ]
+ },
+ {
+  "id": "safe",
+  "sheet": "P-02",
+  "file": "art/library/props/safe.webp",
+  "size": [
+   364,
+   406
+  ]
+ },
+ {
+  "id": "apple_red",
+  "sheet": "P-03",
+  "file": "art/library/props/apple_red.webp",
+  "size": [
+   266,
+   287
+  ]
+ },
+ {
+  "id": "orange",
+  "sheet": "P-03",
+  "file": "art/library/props/orange.webp",
+  "size": [
+   264,
+   294
+  ]
+ },
+ {
+  "id": "grapes",
+  "sheet": "P-03",
+  "file": "art/library/props/grapes.webp",
+  "size": [
+   317,
+   322
+  ]
+ },
+ {
+  "id": "bananas",
+  "sheet": "P-03",
+  "file": "art/library/props/bananas.webp",
+  "size": [
+   312,
+   302
+  ]
+ },
+ {
+  "id": "watermelon",
+  "sheet": "P-03",
+  "file": "art/library/props/watermelon.webp",
+  "size": [
+   325,
+   294
+  ]
+ },
+ {
+  "id": "apple_green",
+  "sheet": "P-03",
+  "file": "art/library/props/apple_green.webp",
+  "size": [
+   240,
+   281
+  ]
+ },
+ {
+  "id": "crate",
+  "sheet": "P-03",
+  "file": "art/library/props/crate.webp",
+  "size": [
+   318,
+   283
+  ]
+ },
+ {
+  "id": "basket",
+  "sheet": "P-03",
+  "file": "art/library/props/basket.webp",
+  "size": [
+   288,
+   270
+  ]
+ },
+ {
+  "id": "scale_balance",
+  "sheet": "P-03",
+  "file": "art/library/props/scale_balance.webp",
+  "size": [
+   458,
+   298
+  ]
+ },
+ {
+  "id": "coins_pile",
+  "sheet": "P-03",
+  "file": "art/library/props/coins_pile.webp",
+  "size": [
+   325,
+   246
+  ]
+ },
+ {
+  "id": "banknote",
+  "sheet": "P-03",
+  "file": "art/library/props/banknote.webp",
+  "size": [
+   342,
+   193
+  ]
+ },
+ {
+  "id": "jar_clay",
+  "sheet": "P-03",
+  "file": "art/library/props/jar_clay.webp",
+  "size": [
+   250,
+   311
+  ]
+ },
+ {
+  "id": "teapot",
+  "sheet": "P-03",
+  "file": "art/library/props/teapot.webp",
+  "size": [
+   320,
+   280
+  ]
+ },
+ {
+  "id": "spice_jar",
+  "sheet": "P-03",
+  "file": "art/library/props/spice_jar.webp",
+  "size": [
+   152,
+   286
+  ]
+ },
+ {
+  "id": "pot_blue",
+  "sheet": "P-03",
+  "file": "art/library/props/pot_blue.webp",
+  "size": [
+   287,
+   276
+  ]
+ },
+ {
+  "id": "barrel",
+  "sheet": "P-03",
+  "file": "art/library/props/barrel.webp",
+  "size": [
+   218,
+   318
+  ]
+ },
+ {
+  "id": "coin_front",
+  "sheet": "P-03b",
+  "file": "art/library/props/coin_front.webp",
+  "size": [
+   522,
+   515
+  ]
+ },
+ {
+  "id": "coin_tilted",
+  "sheet": "P-03b",
+  "file": "art/library/props/coin_tilted.webp",
+  "size": [
+   507,
+   477
+  ]
+ },
+ {
+  "id": "coins_pile_small",
+  "sheet": "P-03b",
+  "file": "art/library/props/coins_pile_small.webp",
+  "size": [
+   665,
+   554
+  ]
+ },
+ {
+  "id": "lantern_lit",
+  "sheet": "P-04",
+  "file": "art/library/props/lantern_lit.webp",
+  "size": [
+   254,
+   467
+  ]
+ },
+ {
+  "id": "lantern_unlit",
+  "sheet": "P-04",
+  "file": "art/library/props/lantern_unlit.webp",
+  "size": [
+   252,
+   466
+  ]
+ },
+ {
+  "id": "candle_lit",
+  "sheet": "P-04",
+  "file": "art/library/props/candle_lit.webp",
+  "size": [
+   142,
+   403
+  ]
+ },
+ {
+  "id": "candle_short",
+  "sheet": "P-04",
+  "file": "art/library/props/candle_short.webp",
+  "size": [
+   147,
+   217
+  ]
+ },
+ {
+  "id": "moon_full",
+  "sheet": "P-04",
+  "file": "art/library/props/moon_full.webp",
+  "size": [
+   313,
+   311
+  ]
+ },
+ {
+  "id": "star_a",
+  "sheet": "P-04",
+  "file": "art/library/props/star_a.webp",
+  "size": [
+   101,
+   96
+  ]
+ },
+ {
+  "id": "star_b",
+  "sheet": "P-04",
+  "file": "art/library/props/star_b.webp",
+  "size": [
+   100,
+   96
+  ]
+ },
+ {
+  "id": "star_c",
+  "sheet": "P-04",
+  "file": "art/library/props/star_c.webp",
+  "size": [
+   60,
+   57
+  ]
+ },
+ {
+  "id": "star_d",
+  "sheet": "P-04",
+  "file": "art/library/props/star_d.webp",
+  "size": [
+   59,
+   57
+  ]
+ },
+ {
+  "id": "dog_sleep",
+  "sheet": "P-04",
+  "file": "art/library/props/dog_sleep.webp",
+  "size": [
+   595,
+   291
+  ]
+ },
+ {
+  "id": "dog_awake",
+  "sheet": "P-04",
+  "file": "art/library/props/dog_awake.webp",
+  "size": [
+   419,
+   404
+  ]
+ },
+ {
+  "id": "bird_perched",
+  "sheet": "P-04",
+  "file": "art/library/props/bird_perched.webp",
+  "size": [
+   461,
+   370
+  ]
+ },
+ {
+  "id": "bird_flying",
+  "sheet": "P-04",
+  "file": "art/library/props/bird_flying.webp",
+  "size": [
+   475,
+   367
+  ]
+ },
+ {
+  "id": "key_old",
+  "sheet": "P-04",
+  "file": "art/library/props/key_old.webp",
+  "size": [
+   291,
+   413
+  ]
+ },
+ {
+  "id": "train",
+  "sheet": "P-05",
+  "file": "art/library/props/train.webp",
+  "size": [
+   729,
+   320
+  ]
+ },
+ {
+  "id": "bridge_stone",
+  "sheet": "P-05",
+  "file": "art/library/props/bridge_stone.webp",
+  "size": [
+   505,
+   263
+  ]
+ },
+ {
+  "id": "tent",
+  "sheet": "P-05",
+  "file": "art/library/props/tent.webp",
+  "size": [
+   463,
+   301
+  ]
+ },
+ {
+  "id": "bicycle",
+  "sheet": "P-05",
+  "file": "art/library/props/bicycle.webp",
+  "size": [
+   447,
+   321
+  ]
+ },
+ {
+  "id": "signpost",
+  "sheet": "P-05",
+  "file": "art/library/props/signpost.webp",
+  "size": [
+   288,
+   395
+  ]
+ },
+ {
+  "id": "car_old",
+  "sheet": "P-05",
+  "file": "art/library/props/car_old.webp",
+  "size": [
+   541,
+   300
+  ]
+ },
+ {
+  "id": "windmill",
+  "sheet": "P-05",
+  "file": "art/library/props/windmill.webp",
+  "size": [
+   407,
+   558
+  ]
+ },
+ {
+  "id": "turtle",
+  "sheet": "P-05",
+  "file": "art/library/props/turtle.webp",
+  "size": [
+   421,
+   259
+  ]
+ },
+ {
+  "id": "rabbit",
+  "sheet": "P-05",
+  "file": "art/library/props/rabbit.webp",
+  "size": [
+   254,
+   404
+  ]
+ },
+ {
+  "id": "books_stack",
+  "sheet": "P-06",
+  "file": "art/library/props/books_stack.webp",
+  "size": [
+   434,
+   475
+  ]
+ },
+ {
+  "id": "ladder",
+  "sheet": "P-06",
+  "file": "art/library/props/ladder.webp",
+  "size": [
+   370,
+   528
+  ]
+ },
+ {
+  "id": "pencil_red",
+  "sheet": "P-06",
+  "file": "art/library/props/pencil_red.webp",
+  "size": [
+   190,
+   278
+  ]
+ },
+ {
+  "id": "pencil_cap",
+  "sheet": "P-06",
+  "file": "art/library/props/pencil_cap.webp",
+  "size": [
+   119,
+   114
+  ]
+ },
+ {
+  "id": "quill",
+  "sheet": "P-06",
+  "file": "art/library/props/quill.webp",
+  "size": [
+   306,
+   344
+  ]
+ },
+ {
+  "id": "ink_bottle",
+  "sheet": "P-06",
+  "file": "art/library/props/ink_bottle.webp",
+  "size": [
+   198,
+   178
+  ]
+ },
+ {
+  "id": "magnifier",
+  "sheet": "P-06",
+  "file": "art/library/props/magnifier.webp",
+  "size": [
+   239,
+   290
+  ]
+ },
+ {
+  "id": "bulb_on",
+  "sheet": "P-06",
+  "file": "art/library/props/bulb_on.webp",
+  "size": [
+   176,
+   256
+  ]
+ },
+ {
+  "id": "bulb_off",
+  "sheet": "P-06",
+  "file": "art/library/props/bulb_off.webp",
+  "size": [
+   173,
+   258
+  ]
+ },
+ {
+  "id": "letter_blocks",
+  "sheet": "P-06",
+  "file": "art/library/props/letter_blocks.webp",
+  "size": [
+   514,
+   298
+  ]
+ },
+ {
+  "id": "globe",
+  "sheet": "P-06",
+  "file": "art/library/props/globe.webp",
+  "size": [
+   338,
+   416
+  ]
+ },
+ {
+  "id": "candelabra",
+  "sheet": "P-06",
+  "file": "art/library/props/candelabra.webp",
+  "size": [
+   320,
+   401
+  ]
+ },
+ {
+  "id": "pill_yellow",
+  "sheet": "P-07",
+  "file": "art/library/props/pill_yellow.webp",
+  "size": [
+   202,
+   127
+  ]
+ },
+ {
+  "id": "pill_purple",
+  "sheet": "P-07",
+  "file": "art/library/props/pill_purple.webp",
+  "size": [
+   194,
+   126
+  ]
+ },
+ {
+  "id": "pill_cyan",
+  "sheet": "P-07",
+  "file": "art/library/props/pill_cyan.webp",
+  "size": [
+   200,
+   126
+  ]
+ },
+ {
+  "id": "btn_red",
+  "sheet": "P-07",
+  "file": "art/library/props/btn_red.webp",
+  "size": [
+   181,
+   181
+  ]
+ },
+ {
+  "id": "btn_green",
+  "sheet": "P-07",
+  "file": "art/library/props/btn_green.webp",
+  "size": [
+   182,
+   180
+  ]
+ },
+ {
+  "id": "btn_blue",
+  "sheet": "P-07",
+  "file": "art/library/props/btn_blue.webp",
+  "size": [
+   182,
+   181
+  ]
+ },
+ {
+  "id": "dialog_frame",
+  "sheet": "P-07",
+  "file": "art/library/props/dialog_frame.webp",
+  "size": [
+   570,
+   360
+  ]
+ },
+ {
+  "id": "test_tubes_rack",
+  "sheet": "P-07",
+  "file": "art/library/props/test_tubes_rack.webp",
+  "size": [
+   342,
+   320
+  ]
+ },
+ {
+  "id": "flask",
+  "sheet": "P-07",
+  "file": "art/library/props/flask.webp",
+  "size": [
+   174,
+   301
+  ]
+ },
+ {
+  "id": "beaker",
+  "sheet": "P-07",
+  "file": "art/library/props/beaker.webp",
+  "size": [
+   173,
+   241
+  ]
+ },
+ {
+  "id": "magnet",
+  "sheet": "P-07",
+  "file": "art/library/props/magnet.webp",
+  "size": [
+   290,
+   295
+  ]
+ },
+ {
+  "id": "battery",
+  "sheet": "P-07",
+  "file": "art/library/props/battery.webp",
+  "size": [
+   168,
+   315
+  ]
+ },
+ {
+  "id": "torch",
+  "sheet": "P-07",
+  "file": "art/library/props/torch.webp",
+  "size": [
+   206,
+   500
+  ]
+ },
+ {
+  "id": "pendulum",
+  "sheet": "P-07",
+  "file": "art/library/props/pendulum.webp",
+  "size": [
+   194,
+   419
+  ]
+ },
+ {
+  "id": "balloon_red",
+  "sheet": "P-07",
+  "file": "art/library/props/balloon_red.webp",
+  "size": [
+   285,
+   449
+  ]
+ },
+ {
+  "id": "ball_blue",
+  "sheet": "P-07",
+  "file": "art/library/props/ball_blue.webp",
+  "size": [
+   232,
+   236
+  ]
+ },
+ {
+  "id": "wall_clock",
+  "sheet": "P-08",
+  "file": "art/library/props/wall_clock.webp",
+  "size": [
+   365,
+   370
+  ]
+ },
+ {
+  "id": "hourglass",
+  "sheet": "P-08",
+  "file": "art/library/props/hourglass.webp",
+  "size": [
+   256,
+   418
+  ]
+ },
+ {
+  "id": "calendar_page",
+  "sheet": "P-08",
+  "file": "art/library/props/calendar_page.webp",
+  "size": [
+   317,
+   374
+  ]
+ },
+ {
+  "id": "bell_brass",
+  "sheet": "P-08",
+  "file": "art/library/props/bell_brass.webp",
+  "size": [
+   239,
+   320
+  ]
+ },
+ {
+  "id": "sun",
+  "sheet": "P-08",
+  "file": "art/library/props/sun.webp",
+  "size": [
+   344,
+   338
+  ]
+ },
+ {
+  "id": "rain_cloud",
+  "sheet": "P-08",
+  "file": "art/library/props/rain_cloud.webp",
+  "size": [
+   312,
+   294
+  ]
+ },
+ {
+  "id": "raindrop",
+  "sheet": "P-08",
+  "file": "art/library/props/raindrop.webp",
+  "size": [
+   66,
+   101
+  ]
+ },
+ {
+  "id": "mirror_standing",
+  "sheet": "P-08",
+  "file": "art/library/props/mirror_standing.webp",
+  "size": [
+   316,
+   707
+  ]
+ },
+ {
+  "id": "mirror_hand",
+  "sheet": "P-08",
+  "file": "art/library/props/mirror_hand.webp",
+  "size": [
+   230,
+   498
+  ]
+ },
+ {
+  "id": "snowflake",
+  "sheet": "P-08",
+  "file": "art/library/props/snowflake.webp",
+  "size": [
+   243,
+   272
+  ]
+ },
+ {
+  "id": "snow_globe",
+  "sheet": "P-08",
+  "file": "art/library/props/snow_globe.webp",
+  "size": [
+   278,
+   359
+  ]
+ },
+ {
+  "id": "spring",
+  "sheet": "P-08",
+  "file": "art/library/props/spring.webp",
+  "size": [
+   163,
+   332
+  ]
+ },
+ {
+  "id": "wall_clock_running",
+  "sheet": "P-08b",
+  "file": "art/library/props/wall_clock_running.webp",
+  "size": [
+   597,
+   613
+  ]
+ },
+ {
+  "id": "wall_clock_stopped",
+  "sheet": "P-08b",
+  "file": "art/library/props/wall_clock_stopped.webp",
+  "size": [
+   598,
+   613
+  ]
+ },
+ {
+  "id": "elephant_side",
+  "sheet": "P-09",
+  "file": "art/library/props/elephant_side.webp",
+  "size": [
+   727,
+   644
+  ]
+ },
+ {
+  "id": "elephant_front",
+  "sheet": "P-09",
+  "file": "art/library/props/elephant_front.webp",
+  "size": [
+   577,
+   660
+  ]
+ },
+ {
+  "id": "mouse",
+  "sheet": "P-09",
+  "file": "art/library/props/mouse.webp",
+  "size": [
+   369,
+   389
+  ]
+ },
+ {
+  "id": "ruler",
+  "sheet": "P-09",
+  "file": "art/library/props/ruler.webp",
+  "size": [
+   712,
+   173
+  ]
+ }
+]
