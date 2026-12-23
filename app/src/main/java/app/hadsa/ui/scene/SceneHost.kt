@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import app.hadsa.domain.Level
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.scene.SceneProgress
