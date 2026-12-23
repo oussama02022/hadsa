@@ -34,7 +34,7 @@
 | 2 | اجذب القطة | `cat_fridge` | T | لا | cat_sleep، cat_sit، fridge_open، key_old | ⬜ |
 | 3 | قناة الأرقام | `tv_shake` | Y | هزّ | tv_old، safe | ⬜ |
 | 4 | الوسادة الثقيلة | `heavy_pillow` | D | مقاومة سحب (صغير) | pillow، key_old | ⬜ |
-| 5 | اخنق المنبّه | `alarm_pillow` | D | لا | alarm_clock، pillow | ⬜ |
+| 5 | اخنق المنبّه | `alarm_pillow` | D | لا | alarm_clock، pillow | 🔧 مدموجة عند اجتياز CI (`p02_s004`) |
 | 6 | باب الفأر | `mouse_door` | T | لا | door، cat_peek، mouse | ⬜ |
 | 7 | الزجاج الضبابي | `foggy_window` | W | مسح | window_curtains | ⬜ |
 | 8 | الكأس تطفو | `glass_float` | N | لا | faucet، glass_green، key_old | ⬜ |
