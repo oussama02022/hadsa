@@ -934,5 +934,257 @@
    712,
    173
   ]
+ },
+ {
+  "id": "coin_purse",
+  "sheet": "P-10",
+  "file": "art/library/props/coin_purse.webp",
+  "size": [
+   346,
+   376
+  ]
+ },
+ {
+  "id": "weights_set",
+  "sheet": "P-10",
+  "file": "art/library/props/weights_set.webp",
+  "size": [
+   468,
+   240
+  ]
+ },
+ {
+  "id": "gavel",
+  "sheet": "P-10",
+  "file": "art/library/props/gavel.webp",
+  "size": [
+   378,
+   354
+  ]
+ },
+ {
+  "id": "digital_scale",
+  "sheet": "P-10",
+  "file": "art/library/props/digital_scale.webp",
+  "size": [
+   396,
+   325
+  ]
+ },
+ {
+  "id": "porter",
+  "sheet": "P-10",
+  "file": "art/library/props/porter.webp",
+  "size": [
+   377,
+   496
+  ]
+ },
+ {
+  "id": "slingshot",
+  "sheet": "P-10",
+  "file": "art/library/props/slingshot.webp",
+  "size": [
+   374,
+   440
+  ]
+ },
+ {
+  "id": "lighthouse",
+  "sheet": "P-11",
+  "file": "art/library/props/lighthouse.webp",
+  "size": [
+   291,
+   570
+  ]
+ },
+ {
+  "id": "boat_small",
+  "sheet": "P-11",
+  "file": "art/library/props/boat_small.webp",
+  "size": [
+   474,
+   313
+  ]
+ },
+ {
+  "id": "paper_boat",
+  "sheet": "P-11",
+  "file": "art/library/props/paper_boat.webp",
+  "size": [
+   380,
+   243
+  ]
+ },
+ {
+  "id": "cabin",
+  "sheet": "P-11",
+  "file": "art/library/props/cabin.webp",
+  "size": [
+   462,
+   420
+  ]
+ },
+ {
+  "id": "fuse_box",
+  "sheet": "P-11",
+  "file": "art/library/props/fuse_box.webp",
+  "size": [
+   292,
+   368
+  ]
+ },
+ {
+  "id": "fence_wood",
+  "sheet": "P-11",
+  "file": "art/library/props/fence_wood.webp",
+  "size": [
+   411,
+   314
+  ]
+ },
+ {
+  "id": "dominoes",
+  "sheet": "P-12",
+  "file": "art/library/props/dominoes.webp",
+  "size": [
+   493,
+   270
+  ]
+ },
+ {
+  "id": "paper_clips",
+  "sheet": "P-12",
+  "file": "art/library/props/paper_clips.webp",
+  "size": [
+   379,
+   480
+  ]
+ },
+ {
+  "id": "thermometer",
+  "sheet": "P-12",
+  "file": "art/library/props/thermometer.webp",
+  "size": [
+   173,
+   544
+  ]
+ },
+ {
+  "id": "crystal",
+  "sheet": "P-12",
+  "file": "art/library/props/crystal.webp",
+  "size": [
+   334,
+   410
+  ]
+ },
+ {
+  "id": "cork",
+  "sheet": "P-12",
+  "file": "art/library/props/cork.webp",
+  "size": [
+   261,
+   330
+  ]
+ },
+ {
+  "id": "seashell",
+  "sheet": "P-12",
+  "file": "art/library/props/seashell.webp",
+  "size": [
+   398,
+   361
+  ]
+ },
+ {
+  "id": "hourglass_alt",
+  "sheet": "P-14",
+  "file": "art/library/props/hourglass_alt.webp",
+  "size": [
+   322,
+   495
+  ]
+ },
+ {
+  "id": "pocket_watch",
+  "sheet": "P-14",
+  "file": "art/library/props/pocket_watch.webp",
+  "size": [
+   378,
+   501
+  ]
+ },
+ {
+  "id": "wall_clock_blue",
+  "sheet": "P-14",
+  "file": "art/library/props/wall_clock_blue.webp",
+  "size": [
+   427,
+   445
+  ]
+ },
+ {
+  "id": "sundial_flat",
+  "sheet": "P-14",
+  "file": "art/library/props/sundial_flat.webp",
+  "size": [
+   426,
+   394
+  ]
+ },
+ {
+  "id": "cuckoo_clock",
+  "sheet": "P-14",
+  "file": "art/library/props/cuckoo_clock.webp",
+  "size": [
+   411,
+   640
+  ]
+ },
+ {
+  "id": "alarm_clock_digital",
+  "sheet": "P-14",
+  "file": "art/library/props/alarm_clock_digital.webp",
+  "size": [
+   415,
+   296
+  ]
+ },
+ {
+  "id": "microscope_slide",
+  "sheet": "P-13",
+  "file": "art/library/props/microscope_slide.webp",
+  "size": [
+   640,
+   322
+  ]
+ },
+ {
+  "id": "egg",
+  "sheet": "P-13",
+  "file": "art/library/props/egg.webp",
+  "size": [
+   418,
+   513
+  ]
+ },
+ {
+  "id": "sundial",
+  "sheet": "P-13",
+  "file": "art/library/props/sundial.webp",
+  "size": [
+   612,
+   550
+  ]
+ },
+ {
+  "id": "gears",
+  "sheet": "P-13",
+  "file": "art/library/props/gears.webp",
+  "size": [
+   610,
+   525
+  ]
  }
 ]

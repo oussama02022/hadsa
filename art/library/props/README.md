@@ -15,6 +15,11 @@
 | P-08 | 12 | `wall_clock`، `hourglass`، `calendar_page`، `bell_brass`، `sun`، `rain_cloud`، `raindrop`، `mirror_standing`، `mirror_hand`، `snowflake`، `snow_globe`، `spring` |
 | P-08b | 2 | `wall_clock_running`، `wall_clock_stopped` |
 | P-09 | 4 | `elephant_side`، `elephant_front`، `mouse`، `ruler` |
+| P-10 | 6 | `coin_purse`، `weights_set`، `gavel`، `digital_scale`، `porter`، `slingshot` |
+| P-11 | 6 | `lighthouse`، `boat_small`، `paper_boat`، `cabin`، `fuse_box`، `fence_wood` |
+| P-12 | 6 | `dominoes` (6 قطع في قصاصة واحدة)، `paper_clips` (5 مشابك: 4 معدنية وواحد أصفر)، `thermometer`، `crystal`، `cork`، `seashell` (محارة مروحية لا لولبية) |
+| P-13 | 4 | `microscope_slide`، `egg`، `sundial`، `gears` (3 تروس متداخلة في قصاصة واحدة) |
+| P-14 (إضافية جاءت من ChatGPT) | 6 | `hourglass_alt`، `pocket_watch`، `wall_clock_blue` (تشير 3:00)، `sundial_flat`، `cuckoo_clock`، `alarm_clock_digital` (شاشة فارغة) |
 
 ## ملاحظات صادقة
 - **لم تُستعمل في اللعبة بعد** ولم تُرَ على هاتف. هي مادة جاهزة لوكلاء المشاهد.
@@ -25,3 +30,7 @@
 - `star_a…d` في P-04 نجوم متفرقة بأحجام مختلفة (النص يقول «a few stars»).
 - `pencil_cap` غطاء القلم الأحمر (النص: قلم أحمر بلا غطاء).
 - الحروف على `letter_blocks` هي الاستثناء الوحيد المسموح للنص (ب ت ث ج ح خ).
+- **P-10…P-14 (2026-12-23):** قُصَّت بـ `key_magenta` و`cut` من `tools/art_pipeline/library_ingest.py` مع ترتيب يدوي للصفوف؛ ورقة P-12 قُصَّت بمستطيلات يدوية لأن الدومينو والمشابك أغراض متعددة تُعدّ غرضاً واحداً. الأوراق الأصلية محفوظة في `_sheets/` (WebP جودة 85) لإعادة القصّ.
+- `paper_clips`: خمسة مشابك لا أربعة (الأمر طلب 3 معدنية + 1 بلاستيكية)، والأصفر هو البلاستيكي.
+- `sundial` و`sundial_flat` متشابهتان (ورقتان مختلفتان)؛ `sundial` أقرب لما طلبتُ، وعليها ظلّ مرسوم على اللوح.
+- لم تُرَ على هاتف.

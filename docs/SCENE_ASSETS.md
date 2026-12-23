@@ -265,3 +265,7 @@ A single sheet with 4 separate game objects, widely spaced, none touching, each 
 ```
 
 > الدروس نفسها: لا تطلب «شفافة»؛ اطلب الماجنتا. لو تداخلت الأغراض أعد التوليد بإضافة «increase spacing between objects».
+
+## تحديث (2026-12-23 ليلاً): وصلت P-10…P-13 (+ ورقة إضافية P-14)
+
+أُضيفت 28 قصاصة إلى `art/library/props/` (انظر README هناك). لم يبقَ أصل ناقص من القائمة أعلاه. معرّفات الملفات الفعلية: `coin_purse`، `weights_set`، `gavel`، `digital_scale`، `porter`، `slingshot`، `lighthouse`، `boat_small`، `paper_boat`، `cabin`، `fuse_box`، `fence_wood`، `dominoes`، `paper_clips`، `thermometer`، `crystal`، `cork`، `seashell`، `microscope_slide`، `egg`، `sundial`، `gears`، وإضافية: `hourglass_alt`، `pocket_watch`، `wall_clock_blue`، `sundial_flat`، `cuckoo_clock`، `alarm_clock_digital`.
