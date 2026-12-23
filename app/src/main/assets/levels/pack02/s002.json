@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s002",
+  "packId": "p02",
+  "order": 2,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "أسقط الكرة",
+      "instruction": "الكرة لا تتحرك وحدها. أوصلها إلى الحفرة.",
+      "hints": [
+        "ليس اللمس وحده ما يحرّك الأشياء.",
+        "جرّب أن تحرّك الهاتف نفسه.",
+        "أمِل الهاتف نحو الحفرة (أو اسحب بإصبعك في اتجاهها)."
+      ],
+      "aha": "الهاتف نفسه هو اللوحة: أمِله فتتدحرج الكرة."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "tilt_ball",
+    "params": {
+      "holeX": 0.8,
+      "holeY": 0.78,
+      "holeRadius": 0.07,
+      "startX": 0.2,
+      "startY": 0.22,
+      "ballRadius": 0.045,
+      "near": 0.6,
+      "maxFallSpeed": 1.1
+    }
+  }
+}
