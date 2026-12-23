@@ -33,7 +33,8 @@
       "holeX": 0.72,
       "holeY": 0.9,
       "holeRadius": 0.065,
-      "near": 0.4
+      "near": 0.4,
+      "bg": "bg_home_cozy"
     }
   }
 }

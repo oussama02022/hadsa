@@ -71,7 +71,7 @@ fun SceneHost(
         onExit = onExit,
     ) { boardModifier ->
         Box(boardModifier) {
-            SceneStage(level.id) {
+            SceneStage(level.id, background = SceneBackgrounds.resFor(spec.params.string("bg", ""))) {
                 if (content != null) content(ctx, spec.params)
             }
         }

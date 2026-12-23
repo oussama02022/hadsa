@@ -31,7 +31,8 @@
       "alarmX": 0.7,
       "alarmY": 0.35,
       "alarmRadius": 0.13,
-      "near": 0.7
+      "near": 0.7,
+      "bg": "bg_home_cozy"
     }
   }
 }

@@ -19,7 +19,6 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
@@ -123,8 +122,6 @@ fun AlarmPillowScene(ctx: SceneContext, params: SceneParams) {
             (AlarmPillowLogic.shakeX(t, shakeK, 0.006) * w).toFloat(),
             (AlarmPillowLogic.shakeY(t, shakeK, 0.006) * w).toFloat(),
         ) {
-            drawRect(Brush.verticalGradient(listOf(Color(0xFF3A2A5A), Color(0xFF241B3A))))
-            drawRect(Color(0xFF2B2040), Offset(0f, h * 0.88f), Size(w, h * 0.12f))
             val pc = Offset((spec.pillowX * w).toFloat(), (spec.pillowY * h).toFloat())
             sprite(pillowImg, pc, (spec.pillowRadius * w * 2.2).toFloat(), 1f)
         }

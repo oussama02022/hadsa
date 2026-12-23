@@ -1,9 +1,11 @@
 package app.hadsa.ui.scene
 
 import android.os.SystemClock
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -24,6 +26,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import app.hadsa.domain.scene.RippleBank
 import app.hadsa.ui.StarField
 
@@ -40,7 +44,12 @@ private const val ENTER_MS = 300
  * تقليل الحركة يعطّل النجوم المتحركة والموجات والتكبير ويُبقي التلاشي القصير.
  */
 @Composable
-fun SceneStage(levelKey: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun SceneStage(
+    levelKey: String,
+    modifier: Modifier = Modifier,
+    @DrawableRes background: Int? = null,
+    content: @Composable () -> Unit,
+) {
     val reduce = LocalReduceMotion.current
     val enter = remember(levelKey) { Animatable(0f) }
     LaunchedEffect(levelKey) { enter.animateTo(1f, tween(ENTER_MS)) }
@@ -63,10 +72,16 @@ fun SceneStage(levelKey: String, modifier: Modifier = Modifier, content: @Compos
             .alpha(enter.value)
             .scale(if (reduce) 1f else 0.97f + 0.03f * enter.value),
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.verticalGradient(listOf(StageTop, StageBottom)))
+        if (background != null) {
+            // خلفية الفصل (صورة المستودع) مع ستار خفيف يحفظ وضوح الأغراض.
+            Image(painterResource(background), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+            Canvas(Modifier.fillMaxSize()) { drawRect(Color(0x33000010)) }
+        } else {
+            Canvas(Modifier.fillMaxSize()) {
+                drawRect(Brush.verticalGradient(listOf(StageTop, StageBottom)))
+            }
         }
-        if (!reduce) StarField(Modifier.fillMaxSize(), count = 50, seed = levelKey.hashCode())
+        if (!reduce && background == null) StarField(Modifier.fillMaxSize(), count = 50, seed = levelKey.hashCode())
         Box(
             Modifier.fillMaxSize().pointerInput(levelKey, reduce) {
                 if (reduce) return@pointerInput
