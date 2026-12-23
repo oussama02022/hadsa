@@ -43,7 +43,7 @@
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |
 | 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | ⬜ |
 | 13 | من يتنفّس؟ | `breathing_pillow` | H | ضغط مطوّل | pillow، cat_sleep | ⬜ |
-| 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | ⬜ |
+| 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | 🔧 مدموجة عند اجتياز CI (`p02_s007`) |
 | 15 | جرس لا يُضغط | `doorbell_wait` | Q | لا (مؤقت) | door | ⬜ |
 | 16 | اقلب الغرفة | `flip_room` | R | مقلوب (تسارع) | rug_round، key_old | ⬜ |
 | 17 | الماء يعرف الطريق | `water_tilt` | X | سوائل خفيفة | faucet، glass_green، rug_round | ⬜ |
