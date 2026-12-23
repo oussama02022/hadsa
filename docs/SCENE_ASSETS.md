@@ -183,3 +183,85 @@ A single sheet with 3 separate game objects, widely spaced, none touching, each 
 
 ## حالة الإنتاج (2026-12-23)
 تم تركيب P-01…P-09 وP-03b وP-08b في `art/library/props/` (انظر `props/README.md`). **كلها ✅ مطابقة للمواصفات الحرفية** باستثناء ما ذُكر في الملف المذكور. لم تُستعمل في أي مشهد بعد (لا 📱). الأصل الجديد يُضاف هنا أولاً قبل طلبه.
+
+---
+
+## جرد الأصول الواصلة (2026-12-23) — المعرّف القديم ← الملفات الفعلية في `art/library/props/`
+
+أصول P-01…P-09 **وصلت كلها** (دفعة B، `index.json`). هذا جدول الربط لمن يبني المراحل:
+
+| المعرّف في الخطة | الملفات الفعلية |
+|---|---|
+| lamp | `lamp_on`، `lamp_off` |
+| wall_switch، pillow، alarm_clock، door، safe، barrel، tent، train، windmill، ladder، mouse، ruler، hourglass | نفس الاسم |
+| faucet_glass | `faucet`، `glass_green` |
+| window | `window_curtains` |
+| cat | `cat_sit`، `cat_sleep`، `cat_peek` |
+| fridge، tv، rug | `fridge_open`، `tv_old`، `rug_round` |
+| fruits | `apple_red`، `apple_green`، `orange`، `grapes`، `bananas`، `watermelon` |
+| crate_basket | `crate`، `basket` |
+| coin_note | `coins_pile`، `coins_pile_small`، `coin_front`، `coin_tilted`، `banknote` |
+| scale | `scale_balance` |
+| jar_pot | `jar_clay`، `teapot`، `spice_jar`، `pot_blue` |
+| lantern | `lantern_lit`، `lantern_unlit` |
+| candle | `candle_lit`، `candle_short` |
+| moon_stars | `moon_full`، `star_a…d` |
+| dog | `dog_sleep`، `dog_awake` |
+| bird | `bird_perched`، `bird_flying` |
+| old_key | `key_old` |
+| bridge_sign | `bridge_stone`، `signpost` |
+| bike_car | `bicycle`، `car_old` |
+| turtle_rabbit | `turtle`، `rabbit` |
+| books | `books_stack` |
+| pen_ink | `pencil_red`، `pencil_cap`، `quill`، `ink_bottle` |
+| magnifier_bulb | `magnifier`، `bulb_on`، `bulb_off` |
+| letters | `letter_blocks` |
+| globe_candelabra | `globe`، `candelabra` |
+| ui_buttons | `pill_yellow`، `pill_purple`، `pill_cyan`، `btn_red`، `btn_green`، `btn_blue` |
+| dialog_box | `dialog_frame` |
+| test_tube | `test_tubes_rack`، `flask`، `beaker` |
+| magnet_battery | `magnet`، `battery` |
+| balloon_flame | `balloon_red`، `torch` |
+| pendulum_ball | `pendulum`، `ball_blue` |
+| wall_clock | `wall_clock`، `wall_clock_running`، `wall_clock_stopped` |
+| calendar_bell | `calendar_page`، `bell_brass` |
+| mirror_frame | `mirror_standing`، `mirror_hand` |
+| sun_cloud | `sun`، `rain_cloud`، `raindrop`، `snowflake` |
+| snowglobe_spiral | `snow_globe`، `spring` |
+| elephant | `elephant_side`، `elephant_front` |
+| hand_point (المرحلة 27) | `art/source/hand_point.png` (موجود أصلاً) |
+
+## أصول ناقصة اكتُشفت بمراجعة نصوص المراحل (2026-12-23)
+
+بعد قراءة الـ 250 مرحلة وجدتُ أغراضاً تُذكر فيها ولا أصل لها. **ما يُرسم بالكود (أطر صور، شرائح، فقاعات، عجلة حظ، أزرار واجهة) لا يُطلب.** الباقي في أربع أوراق جديدة؛ يُستعمل فيها الأسلوب نفسه والخلفية الماجنتا الصلبة `#FF00FF`:
+
+| الورقة | الأغراض | المراحل المستفيدة |
+|---|---|---|
+| P-10 السوق | `coin_purse` كيس نقود، `weights_set` أوزان نحاسية بلا أرقام، `gavel` مطرقة منادٍ، `digital_scale` ميزان رقمي بشاشة فارغة وزر صفر، `porter` حمّال بكيس، `slingshot` مقلاع خشبي | 39، 51، 54، 58–59، 61، 63 |
+| P-11 الحارة والرحلة | `lighthouse` منارة، `boat_small` قارب صغير، `paper_boat` قارب ورقي، `cabin` كوخ بمدخنة، `fuse_box` صندوق قواطع كهرباء، `fence_wood` سياج خشبي | 23، 88، 111، 112، 118، 124، 20 |
+| P-12 المختبر | `dominoes` قطع دومينو، `paper_clips` مشابك (معدنية وواحد بلاستيكي)، `thermometer` مقياس حرارة بلا أرقام، `crystal` بلورة، `cork` فلينة، `seashell` صدفة | 181، 179، 183، 188، 193، 198 |
+| P-13 الزمن | `microscope_slide` شريحة بخلايا، `egg` بيضة، `sundial` مزولة، `gears` تروس | 196، 211، 220، 225 |
+
+### أوامر ChatGPT (بعد كتلة الأسلوب)
+
+**P-10**
+```
+A single sheet with 6 separate game objects, widely spaced, none touching, each fully visible. Solid flat pure magenta #FF00FF background everywhere, no shadows, no floor, no reflections, no text, no numbers. Objects: (1) a small drawstring coin purse, round and plump; (2) a set of 4 brass weights of increasing size with no numbers on them; (3) a wooden auctioneer gavel (small mallet) only; (4) a digital kitchen scale with a blank empty screen and a single small round button on the front; (5) a cute porter character from the side carrying a big sack on the back, simple friendly cartoon, no face details beyond dots for eyes; (6) a wooden Y-shaped slingshot with a rubber band.
+```
+
+**P-11**
+```
+A single sheet with 6 separate game objects, widely spaced, none touching, each fully visible. Solid flat pure magenta #FF00FF background everywhere, no shadows, no floor, no reflections, no text. Objects: (1) a striped lighthouse tower with a glowing lamp on top; (2) a small wooden rowing boat; (3) a folded white paper boat; (4) a small stone cabin with a chimney (no smoke) and a wooden door; (5) a gray metal electrical fuse box with its door closed and one small red lever; (6) a short section of wooden fence with 4 posts.
+```
+
+**P-12**
+```
+A single sheet with 6 separate game objects, widely spaced, none touching, each fully visible. Solid flat pure magenta #FF00FF background everywhere, no shadows, no floor, no reflections, no text, no numbers. Objects: (1) a row of 6 standing dominoes with plain dots-free faces, all upright; (2) three metal paper clips and one bright yellow plastic paper clip, clearly different material, spread apart; (3) a glass thermometer with a red liquid column and plain tick marks without numbers; (4) a faceted blue crystal with 6 clear facets; (5) a round cork stopper; (6) a spiral seashell.
+```
+
+**P-13**
+```
+A single sheet with 4 separate game objects, widely spaced, none touching, each fully visible. Solid flat pure magenta #FF00FF background everywhere, no shadows, no floor, no reflections, no text, no numbers. Objects: (1) a rectangular microscope glass slide showing a pattern of about 12 round pink cells with dark dots inside; (2) a white egg, plain; (3) a stone sundial with a triangular gnomon casting a short shadow, plain face without numbers; (4) a set of 3 interlocking brass gears of different sizes.
+```
+
+> الدروس نفسها: لا تطلب «شفافة»؛ اطلب الماجنتا. لو تداخلت الأغراض أعد التوليد بإضافة «increase spacing between objects».
