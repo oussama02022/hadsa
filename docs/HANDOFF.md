@@ -55,6 +55,13 @@
 - روابط: PR / فرع
 ```
 
+### 2026-12-23 — Claude / المسار C — S-2 إطار SceneStage
+- ما أُنجز: `ui/scene/SceneStage.kt` (خلفية متدرّجة + نجوم متحركة، موجة ذهبية عند كل لمسة دون استهلاك اللمس، دخول تلاشٍ/تكبير 300ms) ويلفّ كل مشهد داخل `SceneHost`؛ `domain/scene/RippleBank` (سعة ثابتة بلا تخصيص أثناء الرسم)؛ إعداد «تقليل الحركة» (`SettingsRepository.reduceMotion`، مفتاح في `SettingsScreen`، `LocalReduceMotion`، نصوص ar/en) يوقف النجوم والموجات والتكبير ويُبقي التلاشي، و`SceneContext.reduceMotion` يعكسه. احتفال الحل يأتي من `PuzzleScaffold` (`SolveBurst`) كما هو.
+- ما اختُبر وكيف: `RippleBankTest` و`SettingsRepositoryTest` (جديد) — لم تُشغَّل محلياً، يتحقق منها CI. لا اختبار بصري على جهاز.
+- ما لم يُختبر: سلاسة 60fps وشكل الموجات والدخول على هاتف حقيقي. انحراف عن المواصفة: لا اهتزاز تلقائي عند كل لمسة في الإطار (تجنباً لاهتزاز مزدوج مع `reportNearness`)؛ المشهد يستدعي `ctx.haptic` عند الحاجة. لا 📱 ولا ✅.
+- ما تركته للتالي: S-3 مشهد «اطفئ النور» (يحتاج حزمة/فصل مشاهد في `manifest.json`)، ثم S-4.
+- روابط: فرع `feature/scene-stage`
+
 ### 2026-12-23 — Claude / المسار C — S-1 محرّك المشاهد (النواة)
 - ما أُنجز: `LevelType.SCENE` و`SceneSpec/SceneParams` في النموذج والمحلّل (مرحلة المشهد بلا `asset`/`imageAspectRatio`، والعربية وحدها مطلوبة)؛ `domain/scene/SceneProgress.kt` (تحويل القرب 0..1 إلى `Proximity`، وحل idempotent، وتلميحات)؛ `ui/scene`: `SceneContext` و`SceneRegistry` و`SceneHost` (داخل `PuzzleScaffold`) ومشهد اختباري `tap_target`؛ `assets/scenes.json`؛ الفاحص: نوع `scene` (معرّف `pNN_sNNN`، `scene.id` يجب أن يكون في `scenes.json`، معاملات أرقام/نصوص/منطقيات فقط) وفحص `scenes.json`؛ فرع `SCENE` في `PlayScreen` و`glyph()`.
 - ما اختُبر وكيف: pytest محلياً (83 ناجحاً) والفاحص على المحتوى الحالي (سليم). كود Kotlin واختباراته (`SceneEngineTest`) **لم تُشغَّل محلياً** (لا Android SDK)؛ يتحقق منها CI فقط.

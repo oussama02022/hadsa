@@ -21,7 +21,15 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[VIBRATION] = enabled }
     }
 
+    /** تقليل الحركة (S-2): يعطّل الحركة الدائمة في المشاهد. مُوقَف افتراضياً. */
+    val reduceMotion: Flow<Boolean> = store.data.map { it[REDUCE_MOTION] ?: false }
+
+    suspend fun setReduceMotion(enabled: Boolean) {
+        store.edit { it[REDUCE_MOTION] = enabled }
+    }
+
     companion object {
+        val REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         val VIBRATION = booleanPreferencesKey("vibration_enabled")
     }
 }

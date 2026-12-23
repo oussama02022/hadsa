@@ -34,6 +34,12 @@ class SettingsRepositoryTest {
         assertTrue(repo.vibrationEnabled.first())
     }
 
+    @Test fun reduceMotionIsOffByDefaultAndStored() = runBlocking {
+        assertFalse(repo.reduceMotion.first())
+        repo.setReduceMotion(true)
+        assertTrue(repo.reduceMotion.first())
+    }
+
     @Test fun turningOffIsStored() = runBlocking {
         repo.setVibrationEnabled(false)
         assertFalse(repo.vibrationEnabled.first())

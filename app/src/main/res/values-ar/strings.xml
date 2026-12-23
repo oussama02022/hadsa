@@ -34,6 +34,8 @@
     <string name="settings_title">الإعدادات</string>
     <string name="vibration_label">الاهتزاز</string>
     <string name="vibration_hint">يشتد الاهتزاز كلما اقتربت.</string>
+    <string name="reduce_motion_label">تقليل الحركة</string>
+    <string name="reduce_motion_hint">يوقف الحركة الدائمة في المشاهد ويُبقي الأساسية.</string>
     <string name="vibration_test">جرّب الاهتزاز</string>
     <string name="tuning_title">معايرة الاهتزاز (debug)</string>
     <string name="tuning_amplitude_control">التحكم بالشدة: %1$s</string>
