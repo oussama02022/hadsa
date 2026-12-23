@@ -185,6 +185,18 @@ def cmd_export():
     print(f"المجموع: {total // 1024}KB")
 
 
+def cmd_export_props(names, maxside=512):
+    """ينسخ أغراضاً من art/library/props إلى res/drawable-nodpi باسم prop_<name>.webp (≤512px)."""
+    src = ROOT / "art" / "library" / "props"
+    RES.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        im = Image.open(src / f"{n}.webp")
+        im.thumbnail((maxside, maxside), Image.LANCZOS)
+        out = RES / f"prop_{n}.webp"
+        im.save(out, quality=90, method=6)
+        print(f"prop_{n}.webp {im.size[0]}x{im.size[1]} {out.stat().st_size // 1024}KB")
+
+
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -192,9 +204,13 @@ def main(argv):
     i.add_argument("inbox", type=Path)
     sub.add_parser("derive")
     sub.add_parser("export")
+    e = sub.add_parser("export-props")
+    e.add_argument("names", nargs="+")
     a = p.parse_args(argv)
     if a.cmd == "ingest":
         cmd_ingest(a.inbox)
+    elif a.cmd == "export-props":
+        cmd_export_props(a.names)
     elif a.cmd == "derive":
         cmd_derive()
     else:
