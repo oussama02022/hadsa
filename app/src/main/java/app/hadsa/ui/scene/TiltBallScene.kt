@@ -96,7 +96,6 @@ fun TiltBallScene(ctx: SceneContext, params: SceneParams) {
     ) {
         val w = size.width
         val h = size.height
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF2B2250), Color(0xFF15122B))))
         // الحفرة.
         val hc = Offset((spec.holeX * w).toFloat(), (spec.holeY * h).toFloat())
         val hr = (spec.holeRadius * w).toFloat()
