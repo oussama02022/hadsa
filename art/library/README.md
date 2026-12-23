@@ -10,7 +10,7 @@
 
 ## الفهرس
 **ui/** (واجهة): `icon_lock` (A-01)، `icon_check` (A-02)، `btn_back` (A-03، يشير يميناً)، `btn_hint` (A-04)، `panel_wide` (A-05)، `ribbon_empty` (A-06)، `star_filled_lavender` (A-07، نجمة بيضاء بإطار بنفسجي)، `chest_closed`/`chest_open` (A-08)، `coins_pile` (A-09)، `confetti_burst` (A-10)، `map_path` (A-12)، `badge_*` ×6 (A-13: نار، برق، عدسة بنجمة، مفتاح، تاج، قطعة بازل)، `lock_chained` (A-14)، `emblem_*` ×5 (A-21: بيت، سوق، حارة، رحلة، مكتبة؛ كلها بدقة 768 بكسل منذ 2026-12-23)، `bubble_empty` (A-22)، `btn_round_blank` (زر دائري بلا رمز).
-**mascot/** (الشخصية): `mouth_*` ×4 (A-16: ابتسامة، فم مفتوح، قلق، نعاس)، `eyebrows_set2_1..8` و`eyebrows_set3_1..16` (A-17 بنفسجي داكن) و`eyebrows_set1_colored_sheet` (ملوّنة، خارج الأسلوب)، وضعيات (A-18): `pose_idea_big`، `pose_celebrate_big`، `pose_celebrate_legs` (بحذاء)، `pose_sleep_big`، و`pose_set1..6_{celebrate,sleep,idea}` (ست نسخ بدائل، اختاروا الأكثر اتساقاً مع `art/source/brain_body.png`).
+**mascot/** (الشخصية): `mouth_*` ×4 (A-16: ابتسامة، فم مفتوح، قلق، نعاس)، `eyebrows_set2_1..8` و`eyebrows_set3_1..16` (A-17 بنفسجي داكن) ووضعيات (A-18): `pose_idea_big`، `pose_celebrate_big`، `pose_celebrate_legs` (بحذاء)، `pose_sleep_big`، و`pose_set1_{celebrate,sleep,idea}` (المجموعة المعتمدة؛ حُذفت المجموعات 2–6 والحواجب الملوّنة في 2026-12-23 بقرار المحافظة على الحجم).
 **bg/**: `bg_home_cozy` (B-01، 1024×1536)، `splash_brain_library_portrait` (شاشة عمودية للدماغ في المكتبة).
 **store/**: `app_icon_brain` (A-19)، `feature_graphic_brain_library` (A-20، 1774×887).
 
@@ -18,5 +18,4 @@
 `ui/glow_yellow|green|blue` (A-15، توهج ناعم شفاف؛ حافة الأصفر حبيبية قليلاً)، `ui/node_locked` و`ui/node_open_blue_star` و`ui/node_completed_star_check` (A-11، منفصلة وبلا أرقام؛ المفتوحة زرقاء بنجمة والمكتملة نجمة بعلامة صح، وهذا يخالف وصف النص الأصلي لكنه متسق)، `ui/star_gold_filled` (A-07)، حُذف `star_outline_gold_hollow`.
 
 ## ما تبقّى
-1. `ui/_ref_map_nodes_with_numbers.png` مرجع فقط (أرقام مخبوزة).
-2. قرار المالك: اختيار مجموعة وضعيات واحدة من الست، وحذف `eyebrows_set1_colored_sheet` (خارج الأسلوب).
+`ui/_ref_map_nodes_with_numbers.png` مرجع فقط (أرقام مخبوزة). لا توجد مشاكل أخرى في قسم A.
