@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s004",
+  "packId": "p02",
+  "order": 4,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "اخنق المنبّه",
+      "instruction": "المنبّه يرنّ ولا يتوقف. اجعله يهدأ.",
+      "hints": [
+        "اللمس وحده يزيده جنوناً.",
+        "شيء ناعم قريب يكتم الأصوات.",
+        "اسحب المنبّه إلى الوسادة."
+      ],
+      "aha": "الضجيج لا يُسكَت بالضغط على مصدره، بل بتغطيته."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "alarm_pillow",
+    "params": {
+      "pillowX": 0.25,
+      "pillowY": 0.78,
+      "pillowRadius": 0.17,
+      "alarmX": 0.7,
+      "alarmY": 0.35,
+      "alarmRadius": 0.13,
+      "near": 0.7
+    }
+  }
+}
