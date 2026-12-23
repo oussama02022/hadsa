@@ -11,7 +11,7 @@
 ## الفهرس
 **ui/** (واجهة): `icon_lock` (A-01)، `icon_check` (A-02)، `btn_back` (A-03، يشير يميناً)، `btn_hint` (A-04)، `panel_wide` (A-05)، `ribbon_empty` (A-06)، `star_filled_lavender` (A-07، نجمة بيضاء بإطار بنفسجي)، `chest_closed`/`chest_open` (A-08)، `coins_pile` (A-09)، `confetti_burst` (A-10)، `map_path` (A-12)، `badge_*` ×6 (A-13: نار، برق، عدسة بنجمة، مفتاح، تاج، قطعة بازل)، `lock_chained` (A-14)، `emblem_*` ×5 (A-21: بيت، سوق، حارة، رحلة، مكتبة؛ كلها بدقة 768 بكسل منذ 2026-12-23)، `bubble_empty` (A-22)، `btn_round_blank` (زر دائري بلا رمز).
 **mascot/** (الشخصية): `mouth_*` ×4 (A-16: ابتسامة، فم مفتوح، قلق، نعاس)، `eyebrows_set2_1..8` و`eyebrows_set3_1..16` (A-17 بنفسجي داكن) ووضعيات (A-18): `pose_idea_big`، `pose_celebrate_big`، `pose_celebrate_legs` (بحذاء)، `pose_sleep_big`، و`pose_set1_{celebrate,sleep,idea}` (المجموعة المعتمدة؛ حُذفت المجموعات 2–6 والحواجب الملوّنة في 2026-12-23 بقرار المحافظة على الحجم).
-**bg/**: `bg_home_cozy` (B-01، 1024×1536)، `splash_brain_library_portrait` (شاشة عمودية للدماغ في المكتبة).
+**bg/**: `bg_home_cozy` (B-01)، `bg_market_day` (B-02)، `bg_alley_night` (B-03)، `bg_journey_sunset` (B-04)، `bg_library` (B-05)، `bg_market_flags_alt` (بديل للسوق براياتٍ ملوّنة)، كلها 1024×1536، `splash_brain_library_portrait` (شاشة عمودية للدماغ في المكتبة).
 **store/**: `app_icon_brain` (A-19)، `feature_graphic_brain_library` (A-20، 1774×887).
 
 ## أُعيد توليدها وصحّت (2026-12-23)
