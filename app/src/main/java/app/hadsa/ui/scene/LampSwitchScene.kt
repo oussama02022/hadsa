@@ -16,7 +16,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import app.hadsa.R
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.SceneParams
 import app.hadsa.domain.TouchLogic
@@ -37,6 +43,9 @@ fun LampSwitchScene(ctx: SceneContext, params: SceneParams) {
     val light = remember(ctx.level.id) { Animatable(1f) }   // 1 مضاء → 0 مطفأ
     val wobble = remember(ctx.level.id) { Animatable(0f) }  // رجّة المصباح 0..1
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val lampOn = ImageBitmap.imageResource(R.drawable.prop_lamp_on)
+    val lampOff = ImageBitmap.imageResource(R.drawable.prop_lamp_off)
+    val switchImg = ImageBitmap.imageResource(R.drawable.prop_wall_switch)
 
     Canvas(
         Modifier.fillMaxSize().pointerInput(ctx.level.id) {
@@ -82,24 +91,34 @@ fun LampSwitchScene(ctx: SceneContext, params: SceneParams) {
                 radius = lr * 4f, center = lc,
             )
         }
-        // جسم المصباح مع رجّة أفقية صغيرة.
+        // رفّ صغير تحت المصباح، ثم صورة المصباح (مضاء ↔ مطفأ بمزج شفافية) مع رجّة أفقية.
         val shake = (sin(wobble.value * 24f) * wobble.value * lr * 0.12f)
-        drawCircle(lerp(Color(0xFF2A2A3A), Color(0xFFFFF3C4), l), radius = lr * 0.55f, center = lc.copy(x = lc.x + shake))
-        drawRect(Color(0xFF2A1F33), Offset(lc.x - lr * 0.08f + shake, lc.y + lr * 0.5f), Size(lr * 0.16f, h * 0.5f))
-        // المفتاح: صغير وخافت قليلاً على الجدار، ويلمع بخفة بعد إطفاء الضوء.
+        val lampW = lr * 2.0f
+        val lampH = lampW * lampOn.height / lampOn.width
+        val shelfY = lc.y + lampH * 0.5f
+        drawRoundRect(
+            lerp(Color(0xFF120E1C), Color(0xFF5A3F4A), l),
+            Offset(lc.x - lampW * 0.8f, shelfY),
+            Size(lampW * 1.6f, h * 0.025f),
+            CornerRadius(h * 0.01f),
+        )
+        fun drawSprite(img: ImageBitmap, center: Offset, width: Float, alpha: Float) {
+            val hgt = width * img.height / img.width
+            drawImage(
+                img,
+                dstOffset = IntOffset((center.x - width / 2f).toInt(), (center.y - hgt / 2f).toInt()),
+                dstSize = IntSize(width.toInt(), hgt.toInt()),
+                alpha = alpha.coerceIn(0f, 1f),
+                filterQuality = FilterQuality.High,
+            )
+        }
+        val lampC = Offset(lc.x + shake, lc.y)
+        drawSprite(lampOff, lampC, lampW, 1f)
+        drawSprite(lampOn, lampC, lampW, l)
+        // المفتاح: صورة صغيرة على الجدار، خافتة قليلاً والضوء مضاء، وتتضح بعد الإطفاء.
         val sc = Offset((spec.switchX * w).toFloat(), (spec.switchY * h).toFloat())
-        val sw = (spec.radius * w).toFloat() * 0.8f
-        drawRoundRect(
-            color = lerp(Color(0xFFB8A5C8), Color(0xFF3B3350), 1f - l).copy(alpha = 0.55f + 0.45f * (1f - l)),
-            topLeft = Offset(sc.x - sw * 0.55f, sc.y - sw * 0.8f),
-            size = Size(sw * 1.1f, sw * 1.6f),
-            cornerRadius = CornerRadius(sw * 0.2f),
-        )
-        drawRoundRect(
-            color = Color(0xFF241B30),
-            topLeft = Offset(sc.x - sw * 0.2f, sc.y - sw * (if (l > 0.5f) 0.5f else -0.1f)),
-            size = Size(sw * 0.4f, sw * 0.6f),
-            cornerRadius = CornerRadius(sw * 0.1f),
-        )
+        val swH = (spec.radius * w).toFloat() * 1.8f
+        val swW = swH * switchImg.width / switchImg.height
+        drawSprite(switchImg, sc, swW, 0.6f + 0.4f * (1f - l))
     }
 }
