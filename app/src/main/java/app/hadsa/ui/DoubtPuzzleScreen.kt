@@ -44,10 +44,9 @@ fun DoubtPuzzleScreen(
 
     val result = state.lastResult
     val message = when (result) {
-        is DoubtTap.Decoy -> level.text.nudges[result.nudge] ?: stringResource(R.string.doubt_nudge_generic)
-        DoubtTap.Miss -> stringResource(R.string.doubt_miss)
+        // ADR-020: لا نص يوجّه عند الفخ أو الخطأ؛ الحلّ وحده يُحتفى به.
         DoubtTap.Answer -> stringResource(R.string.feedback_found)
-        null -> null
+        is DoubtTap.Decoy, DoubtTap.Miss, null -> null
     }
 
     PuzzleScaffold(

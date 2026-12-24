@@ -163,7 +163,8 @@ fun PuzzleScaffold(
             val fit = fitBoard(maxWidth.value, maxHeight.value, level.aspect)
             // الإطار المستدير والظل على الجذر نفسه فيبقى اللمس على المستطيل المرسوم (T-118).
             val frame = MaterialTheme.shapes.medium
-            val frameColor = proximity?.let { glowColor(it).copy(alpha = 0.8f) } ?: MaterialTheme.colorScheme.outline
+            // ADR-020: لا توهّج قرب ولا أي إشارة مساعدة؛ الإطار ثابت.
+            val frameColor = MaterialTheme.colorScheme.outline
             board(
                 Modifier
                     .size(fit.width.dp, fit.height.dp)
@@ -175,9 +176,10 @@ fun PuzzleScaffold(
         }
 
         Spacer(Modifier.height(12.dp))
-        val feedback = message ?: proximity?.let { stringResource(feedbackText(it)) }
+        // ADR-020: لا نص «اقتربت/ابتعدت»؛ يظهر فقط [message] الصريح (مثل «وجدتها» عند الحل).
+        val feedback = message
         if (feedback != null) {
-            val tint = proximity?.let { glowColor(it) } ?: MaterialTheme.colorScheme.primary
+            val tint = MaterialTheme.colorScheme.primary
             Surface(shape = MaterialTheme.shapes.large, color = tint.copy(alpha = 0.22f), contentColor = MaterialTheme.colorScheme.onSurface) {
                 Text(
                     feedback,
