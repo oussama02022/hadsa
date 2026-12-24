@@ -20,3 +20,4 @@
 | `art/reference/*.webp` | لقطات تصميم مرجعية من المالك (ناتجة عن ChatGPT) | للمرجع الداخلي فقط، لا تدخل التطبيق | مرجع |
 | `app/src/main/res/drawable-nodpi/art_*.webp` (35) | مصغّرات مُصدَّرة من `art/source` بـ `art_pipeline.py export` | تبعٌ لمصدرها | تدخل الـ APK |
 | `art/library/props/` — P-10…P-14 (28 قصاصة) + `_sheets/` (5 أوراق أصلية) | مولَّدة بـ ChatGPT من `docs/ART_PROMPTS_FRESH_CHAT.md` (P-14 ورقة إضافية جاءت بلا طلب)، سلّمها المالك 2026-12-23؛ قصصتُها آلياً (إزالة ماجنتا) دون تغيير الرسم | شروط OpenAI وقت التوليد؛ **المالك يتحقق قبل النشر العام** (لم أتحقق) | مُستلمة وغير مركَّبة في التطبيق |
+| `art/library/props/glass_empty.webp` + `prop_glass_empty.webp` | مشتق برمجياً من `glass_green.webp` بـ `tools/art_pipeline/derive_glass_empty.py` (يمدّد صف الزجاج فوق السائل مكان السائل الأخضر) | تبعٌ لمصدره | يدخل الـ APK (مرحلة الكأس) |
