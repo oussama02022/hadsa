@@ -21,6 +21,8 @@ object SceneRegistry {
 
     private val catOrder: SceneContent = { ctx, params -> CatOrderScene(ctx, params) }
 
+    private val catCount: SceneContent = { ctx, params -> CatCountScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "lamp_switch" to lampSwitch,
@@ -30,5 +32,6 @@ object SceneRegistry {
         "mouse_door" to mouseDoor,
         "glass_float" to glassFloat,
         "cat_order" to catOrder,
+        "cat_count" to catCount,
     )
 }
