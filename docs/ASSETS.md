@@ -21,3 +21,18 @@
 | `app/src/main/res/drawable-nodpi/art_*.webp` (35) | مصغّرات مُصدَّرة من `art/source` بـ `art_pipeline.py export` | تبعٌ لمصدرها | تدخل الـ APK |
 | `art/library/props/` — P-10…P-14 (28 قصاصة) + `_sheets/` (5 أوراق أصلية) | مولَّدة بـ ChatGPT من `docs/ART_PROMPTS_FRESH_CHAT.md` (P-14 ورقة إضافية جاءت بلا طلب)، سلّمها المالك 2026-12-23؛ قصصتُها آلياً (إزالة ماجنتا) دون تغيير الرسم | شروط OpenAI وقت التوليد؛ **المالك يتحقق قبل النشر العام** (لم أتحقق) | مُستلمة وغير مركَّبة في التطبيق |
 | `art/library/props/glass_empty.webp` + `prop_glass_empty.webp` | مشتق برمجياً من `glass_green.webp` بـ `tools/art_pipeline/derive_glass_empty.py` (يمدّد صف الزجاج فوق السائل مكان السائل الأخضر) | تبعٌ لمصدره | يدخل الـ APK (مرحلة الكأس) |
+
+
+## مكتبات جاهزة (art/library/vendor، 2026-12-24)
+
+أرسلها المالك وأُدخلت كما هي (بعد حذف الأصوات والملفات غير الصورية). التفاصيل والأعداد والرخص في `art/library/vendor/README.md`. **لا تُشحن في التطبيق**؛ يدخل فقط ما صُدِّر بـ `vendor_catalog.py export` (ملفات `vendor_*.webp`) ويُسجَّل أدناه عند أول استعمال.
+
+| الحزمة | المصدر | الرخصة | ملاحظة |
+|---|---|---|---|
+| Kenney UI Pack، Boardgame Pack، Playing Cards Pack، Game Icons، Input Prompts 1.5 | kenney.nl | CC0 | لا نسبة مطلوبة |
+| game-icons.net (SVG كاملة) | game-icons.net | CC BY 3.0 (بعضها CC0) | **تلزم نسبة المؤلفين في شاشة الشكر** |
+| Phosphor Icons core 2.0.8 (regular, fill, bold) | github.com/phosphor-icons/core | MIT | يُحفظ `LICENSE` |
+| Lorc RPG icons (789 PNG) | حزمة OpenGameArt من Lorc، وصلت بلا ملف رخصة | CC BY 3.0 (مفترضة) | **لا تُستعمل قبل أن يؤكد المالك الرخصة**؛ تلزم نسبة Lorc |
+| Cairo، Noto Naskh Arabic، Reem Kufi | Google Fonts | OFL 1.1 | ملفات OFL.txt محفوظة |
+
+**الاستعمال الفعلي حتى الآن:** لا شيء.
