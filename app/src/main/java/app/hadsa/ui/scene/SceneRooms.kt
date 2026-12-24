@@ -53,7 +53,8 @@ fun SceneRoom(sceneId: String) {
             }
             "glass_float" -> kitchen()
             "cat_order" -> {
-                room(Color(0xFF8A5A7E), Color(0xFFE0B48E), floorY = 0.56f)
+                // الأرضية عند قاعدة الثلاجة (ارتفاعها يتبع عرض اللوحة).
+                room(Color(0xFF8A5A7E), Color(0xFFE0B48E), floorY = 0.40f + 0.158f * w / h)
                 // مقعد تحت النافذة تقف عليه القطة.
                 val seat = h * 0.27f + h * 0.12f + w * 0.12f
                 legs(0.06f * w, 0.42f * w, seat, h * 0.58f)
@@ -164,8 +165,10 @@ private fun DrawScope.kitchen() {
     while (x <= w) { drawLine(Color(0x66FFFFFF), Offset(x, 0f), Offset(x, counter), 4f); x += tile }
     var y = 0f
     while (y <= counter) { drawLine(Color(0x66FFFFFF), Offset(0f, y), Offset(w, y), 4f); y += tile }
-    drawRoundRect(Color(0xFFB8C0CC), Offset(0f, h * 0.2f - w * 0.02f), Size(w * 0.40f, w * 0.04f), CornerRadius(w * 0.02f))
-    drawRect(Color(0xFF7D8596), Offset(0f, h * 0.2f - w * 0.035f), Size(w * 0.03f, w * 0.07f))
+    // الماسورة عند ارتفاع شفة تثبيت الصنبور.
+    val pipe = h * 0.2f + w * 0.046f
+    drawRoundRect(Color(0xFFB8C0CC), Offset(0f, pipe - w * 0.02f), Size(w * 0.40f, w * 0.04f), CornerRadius(w * 0.02f))
+    drawRect(Color(0xFF7D8596), Offset(0f, pipe - w * 0.035f), Size(w * 0.03f, w * 0.07f))
     drawRect(Wood, Offset(0f, counter), Size(w, h - counter))
     drawRect(Color(0xFFE9DCC6), Offset(0f, counter), Size(w, h * 0.03f))
     for (i in 0 until 3) {
