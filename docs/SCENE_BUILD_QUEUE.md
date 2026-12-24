@@ -43,14 +43,14 @@
 | 9 | المفتاح الأصغر | `tiny_key_zoom` | Z | قرص | rug_round، key_old | ⬜ |
 | 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | ⬜ |
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |
-| 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | 🔄 `scene/l012-third_shadow` (`p02_s112`، بانتظار CI) |
+| 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | 🔧 مدموجة (`p02_s112`) |
 | 13 | من يتنفّس؟ | `breathing_pillow` | H | ضغط مطوّل | pillow، cat_sleep | ⬜ |
 | 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | 🔧 مدموجة عند اجتياز CI (`p02_s007`) |
 | 15 | جرس لا يُضغط | `doorbell_wait` | Q | لا (مؤقت) | door | ⬜ |
 | 16 | اقلب الغرفة | `flip_room` | R | مقلوب (تسارع) | rug_round، key_old | ⬜ |
 | 17 | الماء يعرف الطريق | `water_tilt` | X | سوائل خفيفة | faucet، glass_green، rug_round | ⬜ |
 | 18 | باب بإصبعين | `two_finger_door` | F | إصبعان | door | ⬜ |
-| 19 | العين تتبعك | `eyes_follow` | S | لا | (يُرسم بالكود) | ⬜ |
+| 19 | العين تتبعك | `eyes_follow` | S | لا | (يُرسم بالكود) | 🔄 `scene/l019-eyes_follow` (`p02_s119`، بانتظار CI) |
 | 20 | عدّ القطط | `count_cats` | N | لا | cat_sit، fence_wood | ⬜ |
 | 21 | ارسم الباب | `draw_door` | G | رسم | door | ⬜ |
 | 22 | صغّر البيت | `pinch_numbers` | Z | قرص | safe | ⬜ |
