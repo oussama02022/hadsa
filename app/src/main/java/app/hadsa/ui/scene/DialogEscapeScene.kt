@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import app.hadsa.domain.Proximity
@@ -58,11 +57,6 @@ fun DialogEscapeScene(ctx: SceneContext, params: SceneParams) {
     ) {
         val w = size.width
         val h = size.height
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF3A5A8A), Color(0xFF1E2F4F))))
-        // محتوى الخلفية: بطاقات هادئة تظهر حين تُغلق النافذة.
-        for (i in 0 until 4) {
-            drawRoundRect(Color(0x33FFFFFF), Offset(w * 0.08f, h * (0.08f + i * 0.22f)), Size(w * 0.84f, h * 0.16f), CornerRadius(w * 0.03f))
-        }
         val o = open.value
         if (o <= 0.01f) return@Canvas
         drawRect(Color.Black.copy(alpha = 0.6f * o))

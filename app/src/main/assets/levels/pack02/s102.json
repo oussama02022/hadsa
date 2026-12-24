@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s102",
+  "packId": "p02",
+  "order": 12,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "اجذب القطة",
+      "instruction": "القطة نائمة فوق المفتاح. لا تُزعجها؛ أقنعها بأن تقوم.",
+      "hints": [
+        "ما الذي يوقظ قطة غير اللمس؟",
+        "في المطبخ شيء يضيء ويفوح منه ما تحب.",
+        "المس الثلاجة لتفتحها، ثم خذ المفتاح."
+      ],
+      "aha": "القطة لا تقوم لأنك أزعجتها، بل لأن شيئاً ألذّ ناداها."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "cat_fridge",
+    "params": {
+      "fridgeX": 0.2,
+      "fridgeY": 0.5,
+      "fridgeRadius": 0.16,
+      "catX": 0.64,
+      "catY": 0.66,
+      "catRadius": 0.14,
+      "keyX": 0.64,
+      "keyY": 0.7,
+      "keyRadius": 0.09,
+      "near": 0.6
+    }
+  }
+}

@@ -1,6 +1,8 @@
 package app.hadsa
 
 import app.hadsa.domain.LevelProgress
+import app.hadsa.domain.LevelStatus
+import app.hadsa.domain.statuses
 import app.hadsa.domain.Progress
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,6 +28,13 @@ class ProgressTest {
     }
 
     @Test fun negativeRewardIsTreatedAsZero() = assertEquals(0, Progress().complete("a", -3).coins)
+
+    @Test fun openAllOpensEveryUncompletedLevelButKeepsCompleted() {
+        val st = LevelProgress.statuses(ids, Progress().complete("a", 0), openAll = true)
+        assertEquals(LevelStatus.COMPLETED, st[0])
+        assertTrue(st.drop(1).all { it == LevelStatus.OPEN })
+        assertTrue(LevelProgress.statuses(ids, Progress()).drop(1).all { it == LevelStatus.LOCKED })
+    }
 
     @Test fun firstLevelAlwaysUnlocked() = assertTrue(LevelProgress.isUnlocked(ids, 0, Progress()))
 

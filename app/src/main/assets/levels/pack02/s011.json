@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s011",
+  "packId": "p02",
+  "order": 11,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "جرس لا يُضغط",
+      "instruction": "الباب مغلق والجرس غاضب. كيف تدخل؟",
+      "hints": [
+        "كل لمسة تزيد غضب الجرس.",
+        "ماذا يحدث لو لم تفعل شيئاً؟",
+        "لا تلمس الشاشة خمس ثوانٍ."
+      ],
+      "aha": "الضيف الذي ينتظر بهدوء يُفتح له؛ الصبر هو المفتاح."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "silent_bell",
+    "params": {
+      "waitMs": 5000,
+      "angerPerTouch": 0.25,
+      "angerDecayPerSec": 0.2,
+      "bg": "bg_home_cozy"
+    }
+  }
+}

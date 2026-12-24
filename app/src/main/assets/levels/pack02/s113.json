@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s113",
+  "packId": "p02",
+  "order": 15,
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "من يتنفّس؟",
+      "instruction": "أربع وسائد متشابهة، وتحت إحداها كائن حيّ.",
+      "hints": [
+        "المسّ الخفيف لا يكفي؛ اضغط وانتظر.",
+        "ابقِ إصبعك على كل وسادة لحظة.",
+        "الوسادة التي تهتزّ تحت إصبعك هي المطلوبة."
+      ],
+      "aha": "الأشياء الحيّة لا تصمت طويلاً؛ يكفي أن تصبر عليها."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "breathing_pillow",
+    "params": {}
+  }
+}

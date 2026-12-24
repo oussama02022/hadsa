@@ -1,7 +1,14 @@
 package app.hadsa.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -11,14 +18,15 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -41,14 +50,15 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -56,6 +66,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.hadsa.R
+import app.hadsa.ui.scene.LocalReduceMotion
 import kotlin.math.roundToInt
 
 /** صورة زخرفية من أصول `art/` (بلا وصف لقارئ الشاشة). */
@@ -64,10 +75,13 @@ fun ArtImage(@DrawableRes id: Int, modifier: Modifier = Modifier, contentScale: 
     Image(painterResource(id), contentDescription = null, modifier = modifier, contentScale = contentScale)
 }
 
-/** خلفية ملء الشاشة بقصّ من الجوانب، مع تعتيم خفيف وتدرّج أغمق في الأسفل لوضوح النصوص. */
+/**
+ * خلفية ملء الشاشة بقصّ من الجوانب، مع تعتيم خفيف وتدرّج أغمق في الأسفل لوضوح النصوص.
+ * تتمدد خارج المنطقة الآمنة (خلف القصّة/الكاميرا)، بينما يبقى المحتوى داخلها.
+ */
 @Composable
 fun ArtBackground(@DrawableRes id: Int, dim: Float = 0.25f, modifier: Modifier = Modifier.fillMaxSize()) {
-    Box(modifier) {
+    Box(modifier.bleedIntoSafeArea()) {
         Image(painterResource(id), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Box(Modifier.fillMaxSize().background(Color(0xFF0E0A2A).copy(alpha = dim)))
         Box(
@@ -75,6 +89,62 @@ fun ArtBackground(@DrawableRes id: Int, dim: Float = 0.25f, modifier: Modifier =
                 Brush.verticalGradient(0.55f to Color.Transparent, 1f to Color(0xCC0E0A2A)),
             ),
         )
+    }
+}
+
+/** يكبّر العنصر بمقدار حواف المنطقة الآمنة دون تغيير المساحة التي يحجزها في التخطيط. */
+@Composable
+private fun Modifier.bleedIntoSafeArea(): Modifier {
+    val insets = WindowInsets.safeDrawing
+    return layout { measurable, constraints ->
+        val left = insets.getLeft(this, layoutDirection)
+        val top = insets.getTop(this)
+        val right = insets.getRight(this, layoutDirection)
+        val bottom = insets.getBottom(this)
+        val width = constraints.maxWidth
+        val height = constraints.maxHeight
+        val placeable = measurable.measure(Constraints.fixed(width + left + right, height + top + bottom))
+        layout(width, height) { placeable.place(-left, -top) }
+    }
+}
+
+/** طفو هادئ لأعلى وأسفل؛ يتوقف مع «تقليل الحركة». */
+@Composable
+fun Modifier.floating(amplitude: Dp = 5.dp, delayMs: Int = 0): Modifier {
+    val still = LocalReduceMotion.current
+    val transition = rememberInfiniteTransition(label = "float")
+    val phase = transition.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+            initialStartOffset = StartOffset(delayMs),
+        ),
+        label = "floatY",
+    )
+    return if (still) this else graphicsLayer { translationY = phase.value * amplitude.toPx() }
+}
+
+/** الدماغ المفكّر وخلفه هالة ضوء ناعمة تفصله عن الخلفية. */
+@Composable
+fun HaloMascot(mascotSize: Dp) {
+    Box(
+        Modifier.drawBehind {
+            val radius = size.minDimension * 0.7f
+            drawCircle(
+                Brush.radialGradient(
+                    0f to Color(0x80FFD45A),
+                    0.55f to Color(0x407B4BFF),
+                    1f to Color.Transparent,
+                    center = center,
+                    radius = radius,
+                ),
+                radius = radius,
+            )
+        },
+    ) {
+        HadsaMascot(size = mascotSize)
     }
 }
 
@@ -156,26 +226,17 @@ fun ArtProgressBar(fraction: Float, percent: Int, modifier: Modifier = Modifier,
     }
 }
 
-/** لوحة الاسم: لوحة خشبية، الشعار، شعار اللعبة النصي، وعدسة مكبّرة عند الزاوية. */
+/** لوحة الاسم: لوحة خشبية، شعار اللعبة كبيراً في وسطها، وعدسة مكبّرة عند الزاوية. */
 @Composable
 fun TitleSign(width: Dp, modifier: Modifier = Modifier) {
     // التركيب ثابت الاتجاه (يسار/يمين) كي لا تنقلب مواضع العدسة في RTL.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(modifier.width(width).aspectRatio(1227f / 808f)) {
             ArtImage(R.drawable.art_sign_wood, Modifier.fillMaxSize(), ContentScale.FillBounds)
-            Column(
-                Modifier.align(Alignment.Center).padding(horizontal = width * 0.1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                ArtImage(R.drawable.art_logo_hadsa, Modifier.fillMaxWidth(0.9f))
-                Text(
-                    stringResource(R.string.home_slogan),
-                    style = TextStyle(fontSize = (width.value * 0.045f).sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFF3D0), textAlign = TextAlign.Center),
-                    modifier = Modifier
-                        .background(Color(0xCC3A1F08), RoundedCornerShape(20.dp))
-                        .padding(horizontal = 14.dp, vertical = 4.dp),
-                )
-            }
+            ArtImage(
+                R.drawable.art_logo_hadsa,
+                Modifier.align(Alignment.Center).fillMaxWidth().padding(horizontal = width * 0.1f),
+            )
             ArtImage(
                 R.drawable.art_magnifier,
                 Modifier.align(Alignment.TopEnd).absoluteOffset(x = width * 0.08f, y = -width * 0.08f).size(width * 0.27f).rotate(8f),
