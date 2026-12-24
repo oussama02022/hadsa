@@ -123,9 +123,7 @@ fun CatFridgeScene(ctx: SceneContext, params: SceneParams) {
         val w = size.width
         val h = size.height
         val fridgeLit = door.value
-        // الجدار والأرض.
-        drawRect(Brush.verticalGradient(listOf(Color(0xFF2A2250), Color(0xFF4A3470))))
-        drawRect(Color(0xFF2E2140), Offset(0f, h * 0.82f), Size(w, h * 0.18f))
+        // الجدار والأرضية من `SceneRooms` (مطبخ).
 
         fun sprite(img: ImageBitmap, cx: Float, cy: Float, width: Float, alpha: Float = 1f, sy: Float = 1f) {
             val hgt = width * img.height / img.width * sy
