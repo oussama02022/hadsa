@@ -4,6 +4,7 @@ import app.hadsa.domain.LevelParser
 import app.hadsa.domain.SceneParams
 import app.hadsa.domain.scene.FlipDigitsLogic
 import app.hadsa.domain.scene.FlipDigitsSpec
+import app.hadsa.domain.scene.IdleHint
 import app.hadsa.domain.scene.StopRainLogic
 import app.hadsa.domain.scene.StopRainSpec
 import app.hadsa.domain.scene.SunsetRoomLogic
@@ -19,6 +20,22 @@ class V2TricksLogicTest {
     private val rain = StopRainSpec.from(SceneParams())
     private val room = SunsetRoomSpec.from(SceneParams())
     private val flip = FlipDigitsSpec.from(SceneParams())
+
+    // ---- تلميح الخمول ----
+    @Test fun idleHintIsSilentUntilDelayThenPulsesWithinRange() {
+        assertEquals(0f, IdleHint.strength(5000, 0, 9000), 0f)
+        assertEquals(0f, IdleHint.strength(9000, 0, 9000), 0f)
+        for (t in 9100L..12000L step 97L) {
+            val v = IdleHint.strength(t, 0, 9000)
+            assertTrue("t=$t v=$v", v in 0f..1f)
+        }
+        assertTrue(IdleHint.strength(12000, 0, 9000) > 0f)
+    }
+
+    @Test fun touchingResetsIdleHint() {
+        assertTrue(IdleHint.strength(12000, 0, 9000) > 0f)
+        assertEquals(0f, IdleHint.strength(12000, 11500, 9000), 0f)
+    }
 
     // ---- أوقف المطر ----
     @Test fun rainStopsOnlyWhenWordIsFarEnough() {

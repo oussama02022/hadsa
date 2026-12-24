@@ -37,6 +37,10 @@ import app.hadsa.domain.Proximity
 import app.hadsa.domain.SceneParams
 import app.hadsa.domain.scene.FlipDigitsLogic
 import app.hadsa.domain.scene.FlipDigitsSpec
+import app.hadsa.domain.scene.IdleHint
+import app.hadsa.ui.theme.CairoFamily
+import androidx.compose.ui.graphics.Path
+import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.round
 import kotlin.math.sin
@@ -55,6 +59,7 @@ fun FlipDigitsScene(ctx: SceneContext, params: SceneParams) {
     var held by remember(ctx.level.id) { mutableStateOf(false) }
     var done by remember(ctx.level.id) { mutableStateOf(false) }
     var timeMs by remember(ctx.level.id) { mutableLongStateOf(0L) }
+    var lastAct by remember(ctx.level.id) { mutableLongStateOf(0L) }
     val glow = remember(ctx.level.id) { Animatable(0f) }
 
     LaunchedEffect(ctx.level.id, ctx.reduceMotion) {
@@ -71,6 +76,7 @@ fun FlipDigitsScene(ctx: SceneContext, params: SceneParams) {
             val reach = w * 0.45f
             awaitEachGesture {
                 val down = awaitFirstDown()
+                lastAct = timeMs
                 if (done) return@awaitEachGesture
                 if (hypot(down.position.x - cx, down.position.y - cy) > reach) return@awaitEachGesture
                 held = true
@@ -124,11 +130,30 @@ fun FlipDigitsScene(ctx: SceneContext, params: SceneParams) {
             drawRoundRect(Color(0xFFFFFFFF), Offset(cx - bw / 2f, cy - bh / 2f), Size(bw, bh), CornerRadius(w * 0.05f))
             drawRoundRect(Color(0xFF264653), Offset(cx - bw / 2f, cy - bh / 2f), Size(bw, bh), CornerRadius(w * 0.05f), style = Stroke(w * 0.012f))
             val style = TextStyle(
-                fontSize = (w * 0.22f).toSp(), fontWeight = FontWeight.Black,
+                fontSize = (w * 0.22f).toSp(), fontFamily = CairoFamily, fontWeight = FontWeight.Black,
                 color = Color(0xFF264653), textDirection = TextDirection.Ltr,
             )
             val laid = measurer.measure(spec.expr.toCharArray().joinToString(" "), style)
             drawText(measurer, spec.expr.toCharArray().joinToString(" "), Offset(cx - laid.size.width / 2f, cy - laid.size.height / 2f), style)
+        }
+        // تلميح بعد خمول: سهم دائري حول اللوحة يوحي بأنها تُدار
+        val hint = if (ctx.reduceMotion || done || held) 0f else IdleHint.strength(timeMs, lastAct, 7000L)
+        if (hint > 0f) {
+            val r = bw * 0.62f
+            val start = -150f
+            val sweep = 140f
+            val rect = androidx.compose.ui.geometry.Rect(cx - r, cy - r, cx + r, cy + r)
+            drawArc(Color(0xFFE76F51).copy(alpha = 0.85f * hint), start, sweep, false, rect.topLeft, rect.size, style = Stroke(w * 0.012f, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            val endA = Math.toRadians((start + sweep).toDouble())
+            val tip = Offset(cx + r * cos(endA).toFloat(), cy + r * sin(endA).toFloat())
+            val dir = Offset(-sin(endA).toFloat(), cos(endA).toFloat())
+            val nrm = Offset(cos(endA).toFloat(), sin(endA).toFloat())
+            val a = w * 0.035f
+            drawPath(Path().apply {
+                moveTo(tip.x + dir.x * a, tip.y + dir.y * a)
+                lineTo(tip.x + nrm.x * a * 0.7f, tip.y + nrm.y * a * 0.7f)
+                lineTo(tip.x - nrm.x * a * 0.7f, tip.y - nrm.y * a * 0.7f); close()
+            }, Color(0xFFE76F51).copy(alpha = 0.85f * hint))
         }
         if (glow.value > 0f) drawCircle(Color(0x66FFD43B).copy(alpha = 0.5f * (1f - glow.value) + 0.2f), w * 0.6f * glow.value, Offset(cx, cy))
     }

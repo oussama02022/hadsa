@@ -27,7 +27,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.SceneParams
 import app.hadsa.domain.TouchLogic
+import app.hadsa.domain.scene.IdleHint
 import app.hadsa.domain.scene.SunsetRoomLogic
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.graphics.drawscope.Stroke
+import kotlin.math.abs
+import kotlin.math.sin
 import app.hadsa.domain.scene.SunsetRoomSpec
 import kotlinx.coroutines.launch
 
@@ -45,6 +51,8 @@ fun SunsetRoomScene(ctx: SceneContext, params: SceneParams) {
     var lampOn by remember(ctx.level.id) { mutableStateOf(false) }
     var done by remember(ctx.level.id) { mutableStateOf(false) }
     val fin = remember(ctx.level.id) { Animatable(0f) }
+    var timeMs by remember(ctx.level.id) { mutableLongStateOf(0L) }
+    var lastAct by remember(ctx.level.id) { mutableLongStateOf(0L) }
 
     fun check() {
         val s = sy.toDouble()
@@ -59,7 +67,10 @@ fun SunsetRoomScene(ctx: SceneContext, params: SceneParams) {
         }
     }
 
-    LaunchedEffect(ctx.level.id) { /* يبدأ المشهد ساكناً: الحركة كلها بسبب لمس اللاعب */ }
+    LaunchedEffect(ctx.level.id, ctx.reduceMotion) {
+        if (ctx.reduceMotion) return@LaunchedEffect
+        while (!done) withFrameMillis { timeMs = it }
+    }
 
     Canvas(
         Modifier.fillMaxSize().pointerInput(ctx.level.id) {
@@ -67,6 +78,7 @@ fun SunsetRoomScene(ctx: SceneContext, params: SceneParams) {
             val h = size.height.toFloat()
             awaitEachGesture {
                 val down = awaitFirstDown()
+                lastAct = timeMs
                 if (done) return@awaitEachGesture
                 val n = TouchLogic.normalizedTouch(down.position.x, down.position.y, w, h) ?: return@awaitEachGesture
                 if (SunsetRoomLogic.hitsSun(n.first, n.second, sx.toDouble(), sy.toDouble(), spec, aspect)) {
@@ -137,6 +149,15 @@ fun SunsetRoomScene(ctx: SceneContext, params: SceneParams) {
         drawRect(curtain, Offset(wl - w * 0.07f, wt - fw), Size(w * 0.06f, wb - wt + w * 0.1f))
         drawRect(curtain, Offset(wr + w * 0.01f, wt - fw), Size(w * 0.06f, wb - wt + w * 0.1f))
 
+        // بقعة ضوء الشمس على الأرض: قرينة عادلة بأن الشمس هي مصدر الضوء، وتخفت مع غروبها
+        val patch = (1f - prog) * 0.42f
+        if (patch > 0.01f) {
+            val dx = (0.5f - sx) * w * 0.5f
+            drawPath(Path().apply {
+                moveTo(wl + dx, floorY); lineTo(wr + dx, floorY)
+                lineTo(wr + dx + w * 0.10f, h); lineTo(wl + dx + w * 0.10f, h); close()
+            }, Color(0xFFFFE9A8).copy(alpha = patch))
+        }
         // طاولة ومصباح
         val lx = (spec.lampX * w).toFloat(); val ly = (spec.lampY * h).toFloat()
         val tableTop = ly + w * 0.10f
@@ -151,6 +172,9 @@ fun SunsetRoomScene(ctx: SceneContext, params: SceneParams) {
             lineTo(lx + w * 0.032f, ly - w * 0.045f); lineTo(lx - w * 0.032f, ly - w * 0.045f); close()
         }
         drawPath(shade, if (lampOn) Color(0xFFFFE08A) else Color(0xFFD9C8A0))
+        // تلميح بعد خمول: حلقة تنبض حول الشمس
+        val hint = if (ctx.reduceMotion || done || SunsetRoomLogic.sunDown(sunY, spec)) 0f else IdleHint.strength(timeMs, lastAct, 10000L)
+        if (hint > 0f) drawCircle(Color.White.copy(alpha = 0.8f * hint), (spec.sunRadius * w).toFloat() * (1.5f + 0.35f * hint), Offset(sx * w, sy * h), style = Stroke(w * 0.006f))
         // ستار ليل فوق كل شيء عند الغروب
         drawRect(Color(0xFF050818).copy(alpha = 0.35f * night * (1f - 0.5f * fin.value)))
     }
