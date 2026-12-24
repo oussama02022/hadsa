@@ -62,6 +62,39 @@
 
 **ترتيب الأولوية المقترح:** 2 ← 5 ← 6 ← 8 ← 14 ← 20 ← 23 ← 24 (بلا مكوّنات جديدة) بينما يبني وكيل المحرّك المكوّنات `Hold` و`Pinch` و`Shake` و`Scratch`، ثم 3، 7، 9، 10، 13، 22، فالبقية.
 
+## 4-ب) طابور الفصل الثاني «المزاد والميزان» (المراحل 26–50) — للتخطيط فقط الآن
+
+> الأصول جاهزة كلها في `art/library/props` (الأسماء الحقيقية بدل أسماء الأفكار القديمة؛ جدول التحويل في `docs/SCENE_ASSETS.md`). **الحجز مفتوح فقط بعد اكتمال 1–25 أو بإذن المالك**، وكل مرحلة تحتاج غرفة مناسبة بالكود (سوق/دكان) قبل بنائها. المراحل المعتمدة على مكوّن تنتظره.
+> أول مكوّن يخدم أكثر من مرحلة هنا: **لوحة إدخال رقم** (26، 36، 40، 45) ثم الميزان القابل لإعادة الاستخدام (27، 35، 49).
+
+| # | العنوان | الآلية | مكوّن؟ | الأصول | الحالة |
+|---|---|---|---|---|---|
+| 26 | ثمن التفاحة | K | لوحة إدخال رقم | apple_red، apple_green، orange، grapes، bananas، coin_front، banknote، coins_pile | ⬜ |
+| 27 | إبهام التاجر | D | لا (سحب) | scale_balance، `art/source/hand_point.png` | ⬜ |
+| 28 | الباقي الأذكى | D | لا (سحب) | coin_front، banknote، coins_pile | ⬜ |
+| 29 | الرف المائل | X | لا (ميل) | crate، basket، coin_front، banknote، coins_pile | ⬜ |
+| 30 | تخفيض يجري | M | لا (مؤقت) | coin_front، banknote، coins_pile | ⬜ |
+| 31 | ريح الراية | Y | هزّ | apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 32 | لافتة بلا سلعة | D | لا (سحب) | crate، basket، apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 33 | الخط الصغير | Z | قرص | apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 34 | عبور النهر | D | لا (سحب) | crate، basket، apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 35 | كيلو ريش | T | لا | scale_balance | ⬜ |
+| 36 | عدّ المارّة | K | لوحة إدخال رقم | apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 37 | الورقة الصادقة | W | مسح | coin_front، banknote، coins_pile | ⬜ |
+| 38 | دكان مضيء | T | لا | jar_clay | ⬜ |
+| 39 | الكيس الذي يفرغ | H | ضغط مطوّل | coin_front، banknote، coins_pile | ⬜ |
+| 40 | أرخص ما في السوق | K | لوحة إدخال رقم | coin_front، banknote، coins_pile | ⬜ |
+| 41 | من يقف أولاً؟ | O | لا | crate، basket | ⬜ |
+| 42 | سلة بلا قاع | D | لا (سحب) | crate، basket، jar_clay، apple_red، apple_green، orange، grapes، bananas | ⬜ |
+| 43 | عملة بلا ظل | T | لا | coin_front، banknote، coins_pile | ⬜ |
+| 44 | الفاتورة المقلوبة | R | مقلوب (تسارع) | coin_front، banknote، coins_pile | ⬜ |
+| 45 | مزاد الأنماط | K | لوحة إدخال رقم | barrel | ⬜ |
+| 46 | جرس الدكان | M | لا (مؤقت) | jar_clay | ⬜ |
+| 47 | وصّل الفاكهة | G | رسم | apple_red، apple_green، orange، grapes، bananas، crate، basket | ⬜ |
+| 48 | الزبون الساكن | Q | لا (مؤقت) | — | ⬜ |
+| 49 | أوزان الميزان | D | لا (سحب) | scale_balance | ⬜ |
+| 50 | زعيم: صفقة العمر | O | لا | barrel، coin_front، banknote، coins_pile | ⬜ |
+
 ## 5) قالب وصف المرحلة (ينسخه من يكتب مشهداً)
 
 - **اللاعب يرى:** …  · **أول ما يخطر له (الفخ):** …  · **الحل:** …
