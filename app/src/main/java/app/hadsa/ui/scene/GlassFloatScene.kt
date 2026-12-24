@@ -19,7 +19,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.imageResource
@@ -45,7 +47,6 @@ fun GlassFloatScene(ctx: SceneContext, params: SceneParams) {
     val aspect = ctx.level.aspect
     val height = 1.0 / aspect
     val faucetImg = ImageBitmap.imageResource(R.drawable.prop_faucet)
-    val glassImg = ImageBitmap.imageResource(R.drawable.prop_glass_green)
     val keyImg = ImageBitmap.imageResource(R.drawable.prop_key_old)
     val scope = rememberCoroutineScope()
 
@@ -98,7 +99,15 @@ fun GlassFloatScene(ctx: SceneContext, params: SceneParams) {
         val gc = Offset((spec.glassX * w).toFloat(), (spec.glassY * h).toFloat())
         val gw = (spec.glassW * w).toFloat()
         val gh = (spec.glassH * h).toFloat()
-        // الماء داخل الكأس (قبل صورة الكأس كي تظهر حوافه الزجاجية فوقه).
+        // كأس شفاف بالكود: جسم خفيف، ثم الماء والمفتاح، ثم الحواف فوقهما.
+        val body = Path().apply {
+            moveTo(gc.x - gw * 0.48f, gc.y - gh / 2)
+            lineTo(gc.x + gw * 0.48f, gc.y - gh / 2)
+            lineTo(gc.x + gw * 0.41f, gc.y + gh / 2)
+            lineTo(gc.x - gw * 0.41f, gc.y + gh / 2)
+            close()
+        }
+        drawPath(body, Color(0x40E6F7FF))
         val innerW = gw * 0.78f
         val innerH = gh * 0.82f
         val innerBottom = gc.y + gh / 2 - gh * 0.08f
@@ -117,7 +126,9 @@ fun GlassFloatScene(ctx: SceneContext, params: SceneParams) {
         rotate(25f + 10f * lift.value, Offset(gc.x + tSlip, ky)) {
             sprite(keyImg, Offset(gc.x + tSlip, ky), kw, kh, 1f - 0.6f * lift.value)
         }
-        sprite(glassImg, gc, gw, gh, 1f)
+        drawPath(body, Color(0xFFEAF8FF), style = Stroke(gw * 0.025f))
+        drawOval(Color(0xFFEAF8FF), Offset(gc.x - gw * 0.48f, gc.y - gh / 2 - gh * 0.025f), Size(gw * 0.96f, gh * 0.05f), style = Stroke(gw * 0.02f))
+        drawRoundRect(Color(0x66FFFFFF), Offset(gc.x - gw * 0.34f, gc.y - gh * 0.38f), Size(gw * 0.06f, gh * 0.68f), CornerRadius(gw * 0.03f))
         // الصنبور وخيط الماء من فوّهته إلى سطح الماء.
         val fw = (spec.faucetW * w).toFloat()
         val fh = fw * faucetImg.height / faucetImg.width
