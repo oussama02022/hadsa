@@ -1,4 +1,4 @@
 {
   "scenesVersion": 1,
-  "scenes": ["tap_target", "lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_count", "brain_lies", "breaker"]
+  "scenes": ["tap_target", "lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_count", "brain_lies", "breaker", "silent_bell"]
 }
