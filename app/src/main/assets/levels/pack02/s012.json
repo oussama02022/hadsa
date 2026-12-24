@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s012",
+  "packId": "p02",
+  "order": 12,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "الوسادة الثقيلة",
+      "instruction": "خمس وسائد، ومفتاح مخبوء. أين هو؟",
+      "hints": [
+        "الوسائد تنزلق، إلا واحدة تعاند.",
+        "العنيدة لا تتحرك بسهولة؛ لا تستسلم.",
+        "اسحب الوسادة الوسطى سحباً طويلاً حتى تنكشف."
+      ],
+      "aha": "الشيء الذي يقاوم أكثر هو غالباً الذي يخفي شيئاً."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "heavy_pillow",
+    "params": {
+      "xs": "0.14,0.32,0.5,0.68,0.86",
+      "y": 0.55,
+      "radius": 0.09,
+      "heavy": 2,
+      "ratio": 0.3,
+      "revealDist": 0.2,
+      "keyRadius": 0.06,
+      "bg": "bg_home_cozy"
+    }
+  }
+}
