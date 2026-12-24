@@ -27,14 +27,14 @@
     "params": {
       "bg": "bg_home_cozy",
       "order": "012",
-      "windowX": 0.5,
+      "windowX": 0.27,
       "windowY": 0.27,
-      "windowW": 0.42,
-      "fridgeX": 0.8,
-      "fridgeY": 0.56,
+      "windowW": 0.3,
+      "fridgeX": 0.75,
+      "fridgeY": 0.4,
       "fridgeW": 0.26,
       "rugX": 0.5,
-      "rugY": 0.8,
+      "rugY": 0.76,
       "rugW": 0.42,
       "hitRadius": 0.14
     }
