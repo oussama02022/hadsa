@@ -18,14 +18,19 @@ val LocalVibrationEnabled = compositionLocalOf { true }
 /** جدول الاهتزاز الحالي. الافتراضي ثابت، ويتغير فقط من لوحة المعايرة في debug. */
 val LocalHapticProfile = compositionLocalOf { HapticProfile.DEFAULT }
 
-/** دالة تهتز حسب القرب وتحترم الإعداد (لا تفعل شيئاً إن كان مُوقَفاً). */
+/**
+ * دالة اهتزاز تحترم الإعداد. ADR-020: لا اهتزاز «قرب/ابتعاد» (مساعدة)؛ يهتز الجهاز عند الإصابة
+ * الصحيحة ([Proximity.HIT]) فقط احتفالاً.
+ */
 @Composable
 fun rememberHaptics(): (Proximity) -> Unit {
     val context = LocalContext.current
     val enabled = LocalVibrationEnabled.current
     val profile = LocalHapticProfile.current
     return remember(context, enabled, profile) {
-        { proximity: Proximity -> Haptics.play(context, hapticPlan(enabled, proximity, profile)) }
+        { proximity: Proximity ->
+            if (proximity == Proximity.HIT) Haptics.play(context, hapticPlan(enabled, proximity, profile))
+        }
     }
 }
 

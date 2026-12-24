@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  * المواضع نسب من اللوحة وتطابق إحداثيات ملفات المراحل في `pack02`.
  */
 object SceneRooms {
-    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order")
+    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_fridge", "third_shadow", "eyes_follow", "breathing_pillow", "dark_memory")
     fun has(sceneId: String): Boolean = sceneId in ids
 }
 
@@ -59,6 +59,52 @@ fun SceneRoom(sceneId: String) {
                 val seat = h * 0.27f + h * 0.12f + w * 0.12f
                 legs(0.06f * w, 0.42f * w, seat, h * 0.58f)
                 drawRoundRect(WoodLight, Offset(w * 0.03f, seat), Size(w * 0.42f, h * 0.022f), CornerRadius(w * 0.01f))
+            }
+            "cat_fridge" -> {
+                // مطبخ: الثلاجة ملاصقة للجدار (قاعدتها عند خط الأرض) والقطة على الأرضية أمامها.
+                val floor = 0.66f
+                drawRect(Color(0xFFBFD8D2), Offset.Zero, Size(w, h * floor))
+                val tile = w / 6f
+                var tx = 0f
+                while (tx <= w) { drawLine(Color(0x66FFFFFF), Offset(tx, 0f), Offset(tx, h * floor), 3f); tx += tile }
+                var ty = 0f
+                while (ty <= h * floor) { drawLine(Color(0x66FFFFFF), Offset(0f, ty), Offset(w, ty), 3f); ty += tile }
+                for (i in 0 until 3) {
+                    val left = w * (0.42f + i * 0.19f)
+                    drawRoundRect(WoodLight, Offset(left, h * 0.05f), Size(w * 0.17f, h * 0.15f), CornerRadius(w * 0.01f))
+                    drawCircle(Color(0xFFFFD166), w * 0.009f, Offset(left + w * 0.085f, h * 0.185f))
+                }
+                drawRect(WoodDark, Offset(0f, h * floor - h * 0.012f), Size(w, h * 0.012f))
+                drawRect(Brush.verticalGradient(listOf(Color(0xFFC9A57C), Color(0xFF9A7650)), startY = h * floor, endY = h), Offset(0f, h * floor), Size(w, h * (1f - floor)))
+                var fy = h * floor
+                var step = h * 0.04f
+                while (fy < h) { drawLine(Color(0x33301508), Offset(0f, fy), Offset(w, fy), 3f); fy += step; step *= 1.2f }
+            }
+            "third_shadow" -> {
+                // غرفة خافتة: النافذة على الجدار، والأرض تستقبل الظلال.
+                room(Color(0xFF2B2B4A), Color(0xFF55486E), floorY = 0.46f)
+                rug(0.5f, 0.70f, 0.55f, Color(0xFF7A3F5E))
+            }
+            "eyes_follow" -> {
+                // رواق لوحات: جدار عنابي بإطار خشبي أسفله.
+                room(Color(0xFF4A2234), Color(0xFF7E4152), floorY = 0.86f)
+                drawRect(Color(0x33000000), Offset(0f, h * 0.70f), Size(w, h * 0.16f))
+                drawRect(WoodDark, Offset(0f, h * 0.70f), Size(w, h * 0.012f))
+                rug(0.5f, 0.94f, 0.9f, Color(0xFF2F4B7A))
+            }
+            "breathing_pillow" -> {
+                // غرفة نوم: الوسائد الأربع على سرير كبير.
+                room(Color(0xFF2F3A6E), Color(0xFF6E6FA8), floorY = 0.90f)
+                drawRoundRect(WoodDark, Offset(w * 0.04f, h * 0.17f), Size(w * 0.92f, h * 0.14f), CornerRadius(w * 0.04f))
+                drawRoundRect(Wood, Offset(w * 0.05f, h * 0.80f), Size(w * 0.90f, h * 0.06f), CornerRadius(w * 0.02f))
+                drawRoundRect(Color(0xFFEFE6F5), Offset(w * 0.06f, h * 0.26f), Size(w * 0.88f, h * 0.56f), CornerRadius(w * 0.05f))
+                drawRoundRect(Color(0xFF6C63C7), Offset(w * 0.06f, h * 0.72f), Size(w * 0.88f, h * 0.10f), CornerRadius(w * 0.04f))
+            }
+            "dark_memory" -> {
+                // مكتب/قبو: جدار رمادي مزرق، المفتاح على الجدار والخزنة قرب الأرض.
+                room(Color(0xFF3B3F55), Color(0xFF6B6F85), floorY = 0.84f)
+                shelf(0.05f * w, h * 0.52f, 0.30f * w)
+                rug(0.62f, 0.92f, 0.6f, Color(0xFF4F3A5E))
             }
             "tilt_ball" -> tray()
             "dialog_escape" -> {
