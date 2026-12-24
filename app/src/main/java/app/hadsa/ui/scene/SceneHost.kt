@@ -9,7 +9,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import app.hadsa.ui.HadsaMascot
+import app.hadsa.domain.scene.moodFor
 import app.hadsa.domain.Level
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.scene.SceneProgress
@@ -78,6 +84,12 @@ fun SceneHost(
                 if (hasRoom) SceneRoom(spec.id)
                 if (content != null) content(ctx, spec.params)
             }
+            // رفيق صغير يتفاعل مع القرب؛ لا يلتقط اللمس فلا يتدخل في المشهد.
+            HadsaMascot(
+                Modifier.align(Alignment.BottomEnd).padding(8.dp).alpha(0.92f),
+                size = 72.dp,
+                mood = moodFor(progress.proximity, progress.solved),
+            )
         }
     }
 }
