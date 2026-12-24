@@ -61,6 +61,10 @@
 - روابط: PR / فرع
 ```
 
+### 2026-12-24 — Claude / المسار C — ردود فعل الشخصية في المراحل
+- 🔧 رفيق صغير (HadsaMascot 72dp) أسفل-يمين كل مرحلة scene يتفاعل مع القرب: هادئ ← متفاجئ (NEAR) ← متحمس (CLOSE) ← سعيد (HIT/حُلّت). لا حالة «خطأ».
+- `domain/scene/MascotMood.kt` + `MascotMoodTest`؛ `HadsaMascot(mood=)` (الافتراضي Showcase = الحركة القديمة دون تغيير). لم يُجرَّب على هاتف.
+
 ### 2026-12-24 — Claude / المسار C — المرحلة 4 «الوسادة الثقيلة» (`heavy_pillow`)
 - 🔧 خمس وسائد: أربع تنزلق مع الإصبع والوسطى ثقيلة (تتحرك بـ 0.3 من حركة الإصبع وترتدّ إن لم تُكشف). تحتها `prop_key_old`؛ لمسه بعد الكشف يحلّ المرحلة.
 - المنطق: `domain/scene/HeavyPillowLogic.kt` + `HeavyPillowLogicTest` (7 اختبارات). المشهد: `ui/scene/HeavyPillowScene.kt`. المستوى: `p02_s012`.
