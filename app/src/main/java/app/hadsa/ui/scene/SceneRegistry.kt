@@ -15,11 +15,14 @@ object SceneRegistry {
 
     private val choiceCards: SceneContent = { ctx, params -> ChoiceCardsScene(ctx, params) }
 
+    private val peepholeDoor: SceneContent = { ctx, params -> PeepholeDoorScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
         "sunset_room" to sunsetRoom,
         "flip_digits" to flipDigits,
         "choice_cards" to choiceCards,
+        "peephole_door" to peepholeDoor,
     )
 }

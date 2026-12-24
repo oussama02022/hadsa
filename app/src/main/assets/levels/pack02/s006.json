@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s006",
+  "order": 6,
+  "text": {
+    "ar": {
+      "title": "عين الباب",
+      "instruction": "الباب مقفل والمفتاح في الغرفة. كيف ترى ما خلفه؟",
+      "hints": [
+        "لا تحاول فتح المقبض؛ إنه مقفل.",
+        "جرّب أن تلمس الباب نفسه وتحرّك إصبعك عليه.",
+        "ما خلف الباب يظهر تحت إصبعك. ابحث عن شيء يلمع."
+      ],
+      "aha": "الباب لا يُفتح بالقوة؛ يكفي أن ترى ما خلفه."
+    }
+  },
+  "scene": {
+    "id": "peephole_door",
+    "params": {
+      "keyHook": 2,
+      "lightRadius": 0.17,
+      "hookRadius": 0.075,
+      "plankY": 0.36
+    }
+  }
+}
