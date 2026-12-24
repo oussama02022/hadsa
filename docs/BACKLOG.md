@@ -218,6 +218,9 @@ moja 3: جلسة اللاعبين (T-109) ثم قرار G1
 **الخطوات:** نصوص «مكتملة/مقفلة/مرحلة N» موارد بالعربية والإنجليزية وتُعيَّن كـ `contentDescription`/`stateDescription`؛ ردّ بسيط عند لمس مقفلة (نص قصير لا اهتزاز عقابي).
 **القبول:** لا نص حالة ثابت في `LevelMapScreen.kt`؛ المفاتيح متطابقة بين اللغتين.
 
+### T-V1 — شاشة «الشكر» بنسب المؤلفين (CC BY)
+قبل النشر: سطور لـ game-icons.net (المؤلفون في `art/library/vendor/game-icons-net/license.txt`) وLorc إن استُعملت. ⬜
+
 ### T-S6…T-S11 — ألغاز أرقام وكلمات وإعادة معايرة الصعوبة (ADR-020)
 خطة كاملة في `docs/DIFFICULTY_AND_VARIETY.md`: **T-S6** NumberPad، **T-S7** WordSlots، **T-S8** ChoiceCards، **T-S9** PourSim/ScaleSim، **T-S10** تحذير الفاحص لـ easy بعد المرحلة 3 وحقل tier، **T-S11** PRs `balance(scene)` لرفع صعوبة المراحل الحالية. الصور: `docs/ART_PROMPTS_ROUND3.md`. ⬜.
 
