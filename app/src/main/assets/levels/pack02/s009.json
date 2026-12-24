@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "p02_s009",
+  "packId": "p02",
+  "order": 9,
+  "type": "scene",
+  "difficulty": "easy",
+  "languageDependent": true,
+  "text": {
+    "ar": {
+      "title": "الدماغ يكذب",
+      "instruction": "الدماغ يعرف كل شيء. أو هكذا يقول.",
+      "hints": [
+        "الدماغ يحذّرك من شيء بعينه.",
+        "الأشياء العادية قد تكذب؛ فكّر لماذا يحذّرك.",
+        "اضغط الزر الأحمر."
+      ],
+      "aha": "التحذير نفسه كان الدليل: ما يخيفك الدماغ منه هو المطلوب."
+    }
+  },
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "scene": {
+    "id": "brain_lies",
+    "params": {
+      "order": "green,red,blue",
+      "target": "red",
+      "line0": "لا تضغط الزر الأحمر!",
+      "line1": "قلت لك: ليس الأحمر!",
+      "line2": "أي زر إلا الأحمر! أرجوك!",
+      "winLine": "حسناً… كنتُ أكذب!"
+    }
+  }
+}
