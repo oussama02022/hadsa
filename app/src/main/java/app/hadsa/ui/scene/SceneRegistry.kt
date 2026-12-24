@@ -13,10 +13,13 @@ object SceneRegistry {
 
     private val dialogEscape: SceneContent = { ctx, params -> DialogEscapeScene(ctx, params) }
 
+    private val catFridge: SceneContent = { ctx, params -> CatFridgeScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "lamp_switch" to lampSwitch,
         "tilt_ball" to tiltBall,
         "dialog_escape" to dialogEscape,
+        "cat_fridge" to catFridge,
     )
 }

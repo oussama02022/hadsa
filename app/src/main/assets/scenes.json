@@ -1,4 +1,1 @@
-{
-  "scenesVersion": 1,
-  "scenes": ["tap_target", "lamp_switch", "tilt_ball", "dialog_escape"]
-}
+{"scenesVersion": 1, "scenes": ["tap_target", "lamp_switch", "tilt_ball", "dialog_escape", "cat_fridge"]}
