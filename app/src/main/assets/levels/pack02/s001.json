@@ -31,7 +31,8 @@
       "near": 0.55,
       "lampX": 0.5,
       "lampY": 0.3,
-      "lampRadius": 0.16
+      "lampRadius": 0.16,
+      "bg": "bg_home_cozy"
     }
   }
 }

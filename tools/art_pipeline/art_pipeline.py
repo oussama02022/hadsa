@@ -197,6 +197,18 @@ def cmd_export_props(names, maxside=512):
         print(f"prop_{n}.webp {im.size[0]}x{im.size[1]} {out.stat().st_size // 1024}KB")
 
 
+def cmd_export_bg(names, maxside=1536):
+    """ينسخ خلفيات من art/library/bg إلى res/drawable-nodpi باسم scene_bg_<name>.webp (≤1536px)."""
+    src = ROOT / "art" / "library" / "bg"
+    RES.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        im = Image.open(src / f"{n}.webp").convert("RGB")
+        im.thumbnail((maxside, maxside), Image.LANCZOS)
+        out = RES / f"scene_{n}.webp"
+        im.save(out, quality=82, method=6)
+        print(f"scene_{n}.webp {im.size[0]}x{im.size[1]} {out.stat().st_size // 1024}KB")
+
+
 def main(argv):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -206,9 +218,13 @@ def main(argv):
     sub.add_parser("export")
     e = sub.add_parser("export-props")
     e.add_argument("names", nargs="+")
+    b = sub.add_parser("export-bg")
+    b.add_argument("names", nargs="+")
     a = p.parse_args(argv)
     if a.cmd == "ingest":
         cmd_ingest(a.inbox)
+    elif a.cmd == "export-bg":
+        cmd_export_bg(a.names)
     elif a.cmd == "export-props":
         cmd_export_props(a.names)
     elif a.cmd == "derive":

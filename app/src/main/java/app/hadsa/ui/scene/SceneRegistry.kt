@@ -14,6 +14,21 @@ object SceneRegistry {
     private val dialogEscape: SceneContent = { ctx, params -> DialogEscapeScene(ctx, params) }
 
     private val catFridge: SceneContent = { ctx, params -> CatFridgeScene(ctx, params) }
+    private val alarmPillow: SceneContent = { ctx, params -> AlarmPillowScene(ctx, params) }
+
+    private val mouseDoor: SceneContent = { ctx, params -> MouseDoorScene(ctx, params) }
+
+    private val glassFloat: SceneContent = { ctx, params -> GlassFloatScene(ctx, params) }
+
+    private val catOrder: SceneContent = { ctx, params -> CatOrderScene(ctx, params) }
+
+    private val catCount: SceneContent = { ctx, params -> CatCountScene(ctx, params) }
+
+    private val brainLies: SceneContent = { ctx, params -> BrainLiesScene(ctx, params) }
+
+    private val breaker: SceneContent = { ctx, params -> BreakerScene(ctx, params) }
+
+    private val silentBell: SceneContent = { ctx, params -> SilentBellScene(ctx, params) }
 
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
@@ -21,5 +36,13 @@ object SceneRegistry {
         "tilt_ball" to tiltBall,
         "dialog_escape" to dialogEscape,
         "cat_fridge" to catFridge,
+        "alarm_pillow" to alarmPillow,
+        "mouse_door" to mouseDoor,
+        "glass_float" to glassFloat,
+        "cat_order" to catOrder,
+        "cat_count" to catCount,
+        "brain_lies" to brainLies,
+        "breaker" to breaker,
+        "silent_bell" to silentBell,
     )
 }

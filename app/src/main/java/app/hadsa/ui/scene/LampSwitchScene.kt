@@ -74,11 +74,8 @@ fun LampSwitchScene(ctx: SceneContext, params: SceneParams) {
         val l = light.value
         val w = size.width
         val h = size.height
-        // الجدار: دافئ حين مضاء، شبه أسود حين مطفأ.
-        val wall = lerp(Color(0xFF0A0B1A), Color(0xFF6B4A7A), l)
-        drawRect(Brush.verticalGradient(listOf(lerp(Color(0xFF0A0B1A), Color(0xFF8A6090), l), wall)))
-        // الأرض.
-        drawRect(lerp(Color(0xFF07080F), Color(0xFF3A2A40), l), Offset(0f, h * 0.82f), Size(w, h * 0.18f))
+        // العتمة: طبقة داكنة فوق خلفية الغرفة تزداد كلما انطفأ الضوء.
+        drawRect(Color(0xFF05060F).copy(alpha = 0.88f * (1f - l)))
         // هالة المصباح.
         val lc = Offset((spec.lampX * w).toFloat(), (spec.lampY * h).toFloat())
         val lr = (spec.lampRadius * w).toFloat()

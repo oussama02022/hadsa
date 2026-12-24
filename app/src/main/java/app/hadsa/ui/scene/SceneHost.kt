@@ -71,7 +71,11 @@ fun SceneHost(
         onExit = onExit,
     ) { boardModifier ->
         Box(boardModifier) {
-            SceneStage(level.id) {
+            // الخلفية المرسومة بالكود تسبق صورة الفصل.
+            val hasRoom = SceneRooms.has(spec.id)
+            val image = if (hasRoom) null else SceneBackgrounds.resFor(spec.params.string("bg", ""))
+            SceneStage(level.id, background = image) {
+                if (hasRoom) SceneRoom(spec.id)
                 if (content != null) content(ctx, spec.params)
             }
         }
