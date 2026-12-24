@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import app.hadsa.BuildConfig
 import app.hadsa.R
 import app.hadsa.domain.Level
 import app.hadsa.domain.LevelProgress
@@ -47,7 +48,7 @@ fun LevelMapScreen(
     onOpen: (index: Int) -> Unit,
     onBack: () -> Unit,
 ) {
-    val statuses = LevelProgress.statuses(levels.map { it.id }, progress)
+    val statuses = LevelProgress.statuses(levels.map { it.id }, progress, openAll = BuildConfig.DEBUG)
     // T-220: لمس مقفلة يعرض سطراً قصيراً يشرح السبب (لا اهتزاز ولا عقوبة)؛ ويزول عند فتح مرحلة.
     var showLockedMessage by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
