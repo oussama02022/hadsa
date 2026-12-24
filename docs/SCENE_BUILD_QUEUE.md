@@ -43,10 +43,10 @@
 | 7 | الزجاج الضبابي | `foggy_window` | W | مسح | window_curtains | ⬜ |
 | 8 | الكأس تطفو | `glass_float` | N | لا | faucet، glass_green، key_old | 🔧 مدموجة عند اجتياز CI (`p02_s006`) |
 | 9 | المفتاح الأصغر | `tiny_key_zoom` | Z | قرص | rug_round، key_old | ⬜ |
-| 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | ⬜ |
+| 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | 🔄 `scene/l010-dark_memory` (`p02_s110`، بانتظار CI) |
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |
 | 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | 🔧 مدموجة (`p02_s112`) |
-| 13 | من يتنفّس؟ | `breathing_pillow` | H | لا (الضغط المطوّل مبنيّ داخل المشهد بمنطق نقي) | pillow، cat_sleep | 🔄 `scene/l013-breathing_pillow` (`p02_s113`، بانتظار CI) |
+| 13 | من يتنفّس؟ | `breathing_pillow` | H | لا (الضغط المطوّل مبنيّ داخل المشهد بمنطق نقي) | pillow، cat_sleep | 🔧 مدموجة (`p02_s113`) |
 | 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | 🔧 مدموجة عند اجتياز CI (`p02_s007`) |
 | 15 | جرس لا يُضغط | `doorbell_wait` | Q | لا (مؤقت) | door | ⬜ |
 | 16 | اقلب الغرفة | `flip_room` | R | مقلوب (تسارع) | rug_round، key_old | ⬜ |

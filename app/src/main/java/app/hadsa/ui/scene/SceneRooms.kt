@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  * المواضع نسب من اللوحة وتطابق إحداثيات ملفات المراحل في `pack02`.
  */
 object SceneRooms {
-    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_fridge", "third_shadow", "eyes_follow", "breathing_pillow")
+    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_fridge", "third_shadow", "eyes_follow", "breathing_pillow", "dark_memory")
     fun has(sceneId: String): Boolean = sceneId in ids
 }
 
@@ -99,6 +99,12 @@ fun SceneRoom(sceneId: String) {
                 drawRoundRect(Wood, Offset(w * 0.05f, h * 0.80f), Size(w * 0.90f, h * 0.06f), CornerRadius(w * 0.02f))
                 drawRoundRect(Color(0xFFEFE6F5), Offset(w * 0.06f, h * 0.26f), Size(w * 0.88f, h * 0.56f), CornerRadius(w * 0.05f))
                 drawRoundRect(Color(0xFF6C63C7), Offset(w * 0.06f, h * 0.72f), Size(w * 0.88f, h * 0.10f), CornerRadius(w * 0.04f))
+            }
+            "dark_memory" -> {
+                // مكتب/قبو: جدار رمادي مزرق، المفتاح على الجدار والخزنة قرب الأرض.
+                room(Color(0xFF3B3F55), Color(0xFF6B6F85), floorY = 0.84f)
+                shelf(0.05f * w, h * 0.52f, 0.30f * w)
+                rug(0.62f, 0.92f, 0.6f, Color(0xFF4F3A5E))
             }
             "tilt_ball" -> tray()
             "dialog_escape" -> {
