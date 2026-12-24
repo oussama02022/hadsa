@@ -1,4 +1,9 @@
 {
   "scenesVersion": 1,
-  "scenes": ["tap_target", "lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_count", "brain_lies", "breaker", "silent_bell", "cat_fridge", "third_shadow", "eyes_follow", "breathing_pillow", "dark_memory", "heavy_pillow"]
+  "scenes": [
+    "tap_target",
+    "stop_rain",
+    "sunset_room",
+    "flip_digits"
+  ]
 }
