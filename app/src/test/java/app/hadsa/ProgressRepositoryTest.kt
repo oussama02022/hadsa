@@ -7,9 +7,11 @@ import app.hadsa.data.ProgressRepository
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -72,7 +74,7 @@ class ProgressRepositoryTest {
         val first = ProgressRepository(PreferenceDataStoreFactory.create(scope = firstScope) { file })
         first.complete("p01_l001", 5)
         first.complete("p01_l002", 7)
-        firstScope.cancel()
+        firstScope.coroutineContext[Job]!!.cancelAndJoin() // ينتظر تحرير الملف قبل فتح المستودع الثاني
 
         val reopened = ProgressRepository(openStore()).progress.first()
         assertEquals(setOf("p01_l001", "p01_l002"), reopened.completed)
@@ -83,7 +85,7 @@ class ProgressRepositoryTest {
     @Test fun rewardIsNotRepaidAfterRestart() = runBlocking {
         val firstScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         ProgressRepository(PreferenceDataStoreFactory.create(scope = firstScope) { file }).complete("p01_l001", 5)
-        firstScope.cancel()
+        firstScope.coroutineContext[Job]!!.cancelAndJoin() // ينتظر تحرير الملف قبل فتح المستودع الثاني
 
         val repo = ProgressRepository(openStore())
         repo.complete("p01_l001", 5)
