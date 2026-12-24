@@ -32,7 +32,8 @@
 | Kenney UI Pack، Boardgame Pack، Playing Cards Pack، Game Icons، Input Prompts 1.5 | kenney.nl | CC0 | لا نسبة مطلوبة |
 | game-icons.net (SVG كاملة) | game-icons.net | CC BY 3.0 (بعضها CC0) | **تلزم نسبة المؤلفين في شاشة الشكر** |
 | Phosphor Icons core 2.0.8 (regular, fill, bold) | github.com/phosphor-icons/core | MIT | يُحفظ `LICENSE` |
-| Lorc RPG icons (789 PNG) | حزمة OpenGameArt من Lorc، وصلت بلا ملف رخصة | CC BY 3.0 (مفترضة) | **لا تُستعمل قبل أن يؤكد المالك الرخصة**؛ تلزم نسبة Lorc |
 | Cairo، Noto Naskh Arabic، Reem Kufi | Google Fonts | OFL 1.1 | ملفات OFL.txt محفوظة |
+
+حُذفت حزمة Lorc RPG (رخصة غير مثبتة) بقرار المالك 2026-12-24.
 
 **الاستعمال الفعلي حتى الآن:** لا شيء.
