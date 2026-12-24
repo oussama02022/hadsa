@@ -46,7 +46,7 @@
 | 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | ⬜ |
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |
 | 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | 🔧 مدموجة (`p02_s112`) |
-| 13 | من يتنفّس؟ | `breathing_pillow` | H | ضغط مطوّل | pillow، cat_sleep | ⬜ |
+| 13 | من يتنفّس؟ | `breathing_pillow` | H | لا (الضغط المطوّل مبنيّ داخل المشهد بمنطق نقي) | pillow، cat_sleep | 🔄 `scene/l013-breathing_pillow` (`p02_s113`، بانتظار CI) |
 | 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | 🔧 مدموجة عند اجتياز CI (`p02_s007`) |
 | 15 | جرس لا يُضغط | `doorbell_wait` | Q | لا (مؤقت) | door | ⬜ |
 | 16 | اقلب الغرفة | `flip_room` | R | مقلوب (تسارع) | rug_round، key_old | ⬜ |

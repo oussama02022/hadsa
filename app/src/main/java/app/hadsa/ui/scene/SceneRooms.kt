@@ -17,7 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
  * المواضع نسب من اللوحة وتطابق إحداثيات ملفات المراحل في `pack02`.
  */
 object SceneRooms {
-    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_fridge", "third_shadow", "eyes_follow")
+    private val ids = setOf("lamp_switch", "tilt_ball", "dialog_escape", "alarm_pillow", "mouse_door", "glass_float", "cat_order", "cat_fridge", "third_shadow", "eyes_follow", "breathing_pillow")
     fun has(sceneId: String): Boolean = sceneId in ids
 }
 
@@ -91,6 +91,14 @@ fun SceneRoom(sceneId: String) {
                 drawRect(Color(0x33000000), Offset(0f, h * 0.70f), Size(w, h * 0.16f))
                 drawRect(WoodDark, Offset(0f, h * 0.70f), Size(w, h * 0.012f))
                 rug(0.5f, 0.94f, 0.9f, Color(0xFF2F4B7A))
+            }
+            "breathing_pillow" -> {
+                // غرفة نوم: الوسائد الأربع على سرير كبير.
+                room(Color(0xFF2F3A6E), Color(0xFF6E6FA8), floorY = 0.90f)
+                drawRoundRect(WoodDark, Offset(w * 0.04f, h * 0.17f), Size(w * 0.92f, h * 0.14f), CornerRadius(w * 0.04f))
+                drawRoundRect(Wood, Offset(w * 0.05f, h * 0.80f), Size(w * 0.90f, h * 0.06f), CornerRadius(w * 0.02f))
+                drawRoundRect(Color(0xFFEFE6F5), Offset(w * 0.06f, h * 0.26f), Size(w * 0.88f, h * 0.56f), CornerRadius(w * 0.05f))
+                drawRoundRect(Color(0xFF6C63C7), Offset(w * 0.06f, h * 0.72f), Size(w * 0.88f, h * 0.10f), CornerRadius(w * 0.04f))
             }
             "tilt_ball" -> tray()
             "dialog_escape" -> {
