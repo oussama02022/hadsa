@@ -19,8 +19,8 @@ data class GlassFloatSpec(
 ) {
     /** مركز المفتاح (نسبة من الارتفاع) عند منسوب ماء [level]؛ يبدأ في القاع ويطفو مع الماء. */
     fun keyCenterY(level: Double): Double {
-        val bottom = glassY + glassH / 2 - glassH * 0.14
-        val top = glassY - glassH / 2 + glassH * 0.22
+        val bottom = glassY + glassH / 2 - glassH * 0.27
+        val top = glassY - glassH / 2 + glassH * 0.10
         return bottom - (bottom - top) * GlassFloatLogic.keyRise(level)
     }
 
