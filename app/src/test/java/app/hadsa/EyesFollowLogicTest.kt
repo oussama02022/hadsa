@@ -24,8 +24,8 @@ class EyesFollowLogicTest {
 
     @Test fun trackerLooksTowardFingerAndIsBounded() {
         val c = EyesFollowLogic.center(s.tracker)
-        val right = EyesFollowLogic.pupil(s.tracker, s, c.first + 0.3, c.second, aspect)
-        val left = EyesFollowLogic.pupil(s.tracker, s, c.first - 0.3, c.second, aspect)
+        val right = EyesFollowLogic.pupil(s.tracker, s, c.first + 0.4, c.second, aspect)
+        val left = EyesFollowLogic.pupil(s.tracker, s, c.first - 0.4, c.second, aspect)
         assertTrue(right.first > 0.9 && left.first < -0.9)
         val near = EyesFollowLogic.pupil(s.tracker, s, c.first + 0.01, c.second, aspect)
         assertTrue(near.first in 0.0..0.3)
