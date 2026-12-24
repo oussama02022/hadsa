@@ -25,6 +25,8 @@ object SceneRegistry {
 
     private val brainLies: SceneContent = { ctx, params -> BrainLiesScene(ctx, params) }
 
+    private val breaker: SceneContent = { ctx, params -> BreakerScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "lamp_switch" to lampSwitch,
@@ -36,5 +38,6 @@ object SceneRegistry {
         "cat_order" to catOrder,
         "cat_count" to catCount,
         "brain_lies" to brainLies,
+        "breaker" to breaker,
     )
 }
