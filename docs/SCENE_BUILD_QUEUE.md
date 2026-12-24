@@ -33,7 +33,7 @@
 | # | العنوان | معرّف المشهد | الآلية | مكوّن؟ | الأصول (`export-props`) | الحالة |
 |---|---|---|---|---|---|---|
 | 1 | اطفئ النور | `lamp_switch` | T | لا | lamp_on، lamp_off، wall_switch | 🔧 مدموجة |
-| 2 | اجذب القطة | `cat_fridge` | T | لا | cat_sleep، cat_sit، fridge_open، key_old | 🔄 `scene/l002-cat_fridge` (`p02_s102`، بانتظار CI) |
+| 2 | اجذب القطة | `cat_fridge` | T | لا | cat_sleep، cat_sit، fridge_open، key_old | 🔧 مدموجة (`p02_s102`) |
 | 3 | قناة الأرقام | `tv_shake` | Y | هزّ | tv_old، safe | ⬜ |
 | 4 | الوسادة الثقيلة | `heavy_pillow` | D | مقاومة سحب (صغير) | pillow، key_old | ⬜ |
 | 5 | اخنق المنبّه | `alarm_pillow` | D | لا | alarm_clock، pillow | 🔧 مدموجة عند اجتياز CI (`p02_s004`) |
@@ -43,7 +43,7 @@
 | 9 | المفتاح الأصغر | `tiny_key_zoom` | Z | قرص | rug_round، key_old | ⬜ |
 | 10 | الظلام والذاكرة | `dark_memory` | H | ضغط مطوّل | wall_switch، safe | ⬜ |
 | 11 | الساعة المتزامنة | `sync_clock` | T | اهتزاز بإيقاع | alarm_clock | ⬜ |
-| 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | ⬜ |
+| 12 | الظل الثالث | `third_shadow` | D | لا | lamp_on، window_curtains، cat_sit | 🔄 `scene/l012-third_shadow` (`p02_s112`، بانتظار CI) |
 | 13 | من يتنفّس؟ | `breathing_pillow` | H | ضغط مطوّل | pillow، cat_sleep | ⬜ |
 | 14 | ترتيب القطة | `cat_order` | O | لا | cat_sit، window_curtains، fridge_open، rug_round | 🔧 مدموجة عند اجتياز CI (`p02_s007`) |
 | 15 | جرس لا يُضغط | `doorbell_wait` | Q | لا (مؤقت) | door | ⬜ |

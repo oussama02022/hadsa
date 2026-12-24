@@ -13,6 +13,8 @@ object SceneRegistry {
 
     private val dialogEscape: SceneContent = { ctx, params -> DialogEscapeScene(ctx, params) }
 
+    private val thirdShadow: SceneContent = { ctx, params -> ThirdShadowScene(ctx, params) }
+
     private val catFridge: SceneContent = { ctx, params -> CatFridgeScene(ctx, params) }
     private val alarmPillow: SceneContent = { ctx, params -> AlarmPillowScene(ctx, params) }
 
@@ -36,6 +38,7 @@ object SceneRegistry {
         "tilt_ball" to tiltBall,
         "dialog_escape" to dialogEscape,
         "cat_fridge" to catFridge,
+        "third_shadow" to thirdShadow,
         "alarm_pillow" to alarmPillow,
         "mouse_door" to mouseDoor,
         "glass_float" to glassFloat,
