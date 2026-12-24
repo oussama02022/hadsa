@@ -36,4 +36,6 @@
 
 حُذفت حزمة Lorc RPG (رخصة غير مثبتة) بقرار المالك 2026-12-24.
 
-**الاستعمال الفعلي حتى الآن:** لا شيء.
+**الاستعمال الفعلي حتى الآن:** خط Cairo فقط (السطر الأخير).
+
+| خط Cairo (Regular/Bold/Black) | `app/src/main/res/font/cairo_*.ttf` | مصدره `art/library/vendor/fonts/Cairo` (Google Fonts) | OFL 1.1 (لا تلزم الإشارة، `OFL.txt` محفوظ في المكتبة) | واجهة كاملة + عناوين المشاهد |

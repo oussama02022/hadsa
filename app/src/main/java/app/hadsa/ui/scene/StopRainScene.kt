@@ -35,7 +35,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import app.hadsa.domain.Proximity
 import app.hadsa.domain.SceneParams
+import app.hadsa.domain.scene.IdleHint
 import app.hadsa.domain.scene.StopRainLogic
+import app.hadsa.ui.theme.CairoFamily
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import app.hadsa.domain.scene.StopRainSpec
 import kotlin.math.abs
 import kotlin.math.sin
@@ -57,6 +61,7 @@ fun StopRainScene(ctx: SceneContext, params: SceneParams) {
     var tapAt by remember(ctx.level.id) { mutableLongStateOf(-10_000L) }
     var timeMs by remember(ctx.level.id) { mutableLongStateOf(0L) }
     var done by remember(ctx.level.id) { mutableStateOf(false) }
+    var lastAct by remember(ctx.level.id) { mutableLongStateOf(0L) }
     val calm = remember(ctx.level.id) { Animatable(0f) }
     val box = remember(ctx.level.id) { FloatArray(4) } // يسار، أعلى، يمين، أسفل (بكسل) للكلمة المسحوبة
 
@@ -71,6 +76,7 @@ fun StopRainScene(ctx: SceneContext, params: SceneParams) {
             val h = size.height.toFloat()
             awaitEachGesture {
                 val down = awaitFirstDown()
+                lastAct = timeMs
                 if (done) return@awaitEachGesture
                 val p = down.position
                 val onWord = p.x in box[0]..box[2] && p.y in box[1]..box[3]
@@ -164,10 +170,15 @@ fun StopRainScene(ctx: SceneContext, params: SceneParams) {
             val x = fx * w + fy * w * 0.06f
             val y = fy * groundY
             drawLine(dropColor, Offset(x, y), Offset(x - w * 0.012f, y + h * 0.035f), strokeWidth = w * 0.006f, cap = StrokeCap.Round)
+            // رذاذ عند ارتطام القطرة بالأرض
+            if (fy > 0.93f) {
+                val sp = (fy - 0.93f) / 0.07f
+                drawCircle(dropColor.copy(alpha = 0.7f * (1f - sp)), w * (0.004f + 0.014f * sp), Offset(x, groundY + h * 0.012f), style = Stroke(w * 0.003f))
+            }
         }
         // الجملة: «أوقف» ثابتة، و«المطر» قطعة قابلة للسحب
         val fontPx = w * 0.115f
-        val style = TextStyle(fontSize = fontPx.toSp(), fontWeight = FontWeight.Black, color = Color.White)
+        val style = TextStyle(fontSize = fontPx.toSp(), fontFamily = CairoFamily, fontWeight = FontWeight.Black, color = Color.White)
         val shadow = style.copy(color = Color(0x99000000))
         val stop = measurer.measure("أوقف", style)
         val word = measurer.measure("المطر", style)
@@ -178,6 +189,7 @@ fun StopRainScene(ctx: SceneContext, params: SceneParams) {
         drawText(measurer, "أوقف", stopTL, style)
         val padX = w * 0.035f
         val padY = h * 0.012f
+        val hint = if (ctx.reduceMotion || done) 0f else IdleHint.strength(timeMs, lastAct, 9000L)
         val wc = Offset(w * 0.33f + offX * w, y0 + offY * h + bob)
         val wl = wc.x - word.size.width / 2f - padX
         val wt = wc.y - word.size.height / 2f - padY
@@ -185,8 +197,15 @@ fun StopRainScene(ctx: SceneContext, params: SceneParams) {
         val wh = word.size.height + padY * 2
         box[0] = wl; box[1] = wt; box[2] = wl + ww; box[3] = wt + wh
         val fade = 1f - 0.6f * k
-        drawRoundRect(Color(0x55000000).copy(alpha = 0.33f * fade), Offset(wl + 3f, wt + 6f), Size(ww, wh), CornerRadius(w * 0.03f))
-        drawRoundRect(Color(0xFFE76F51).copy(alpha = fade), Offset(wl, wt), Size(ww, wh), CornerRadius(w * 0.03f))
-        drawText(measurer, "المطر", Offset(wc.x - word.size.width / 2f, wc.y - word.size.height / 2f), style.copy(color = Color.White.copy(alpha = fade)))
+        // تلميح لطيف بعد خمول: القطعة تهتزّ وتتوهج حتى يلاحظ اللاعب أنها تُلمس
+        rotate(hint * 3f * sin(t * 14f), wc) {
+            if (hint > 0f) drawRoundRect(Color(0xFFFFE066).copy(alpha = 0.55f * hint), Offset(wl - w * 0.015f, wt - w * 0.015f), Size(ww + w * 0.03f, wh + w * 0.03f), CornerRadius(w * 0.04f))
+            drawRoundRect(Color(0x55000000).copy(alpha = 0.33f * fade), Offset(wl + 3f, wt + 6f), Size(ww, wh), CornerRadius(w * 0.03f))
+            drawRoundRect(Color(0xFFE76F51).copy(alpha = fade), Offset(wl, wt), Size(ww, wh), CornerRadius(w * 0.03f))
+            drawText(measurer, "المطر", Offset(wc.x - word.size.width / 2f, wc.y - word.size.height / 2f), style.copy(color = Color.White.copy(alpha = fade)))
+        }
+        // برق عند الإكثار من لمس السحابة
+        val sinceTap = timeMs - tapAt
+        if (taps >= 3 && sinceTap in 0L..140L && !ctx.reduceMotion) drawRect(Color.White.copy(alpha = 0.45f * (1f - sinceTap / 140f)))
     }
 }
