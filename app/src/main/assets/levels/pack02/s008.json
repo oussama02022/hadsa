@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s008",
+  "order": 8,
+  "text": {
+    "ar": {
+      "title": "العدسة تكذب",
+      "instruction": "المس الدائرة الأكبر.",
+      "hints": [
+        "ما تراه تحت العدسة ليس حجمه الحقيقي.",
+        "العدسة تكبّر. أبعدها عن الدائرتين.",
+        "اسحب العدسة إلى مكان فارغ ثم قارن بعينيك واختر."
+      ],
+      "aha": "العدسة تكبّر الأشياء؛ ما اختلف هو نظرتك لا الأحجام."
+    }
+  },
+  "scene": {
+    "id": "lying_lens",
+    "params": {
+      "bigX": 0.3,
+      "bigY": 0.46,
+      "bigR": 0.13,
+      "smallX": 0.7,
+      "smallY": 0.46,
+      "smallR": 0.1,
+      "magnify": 1.55,
+      "lensR": 0.17
+    }
+  }
+}
