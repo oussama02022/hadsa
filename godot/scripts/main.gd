@@ -142,7 +142,7 @@ func _build_grid() -> void:
 		p.add_theme_stylebox_override("panel", _tile_style(C_TILE))
 		var l := _label(LETTERS[i], 150, C_INK, _font_black)
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
-		l.offset_bottom = -40.0   # خط Cairo يهبط بالحرف قليلاً؛ نرفعه ليتوسط البلاطة
+		l.offset_bottom = -70.0   # خط Cairo يهبط بالحرف قليلاً؛ نرفعه ليتوسط البلاطة
 		p.add_child(l)
 		add_child(p)
 		_tiles.append(p)
@@ -171,6 +171,7 @@ func _tile_style(color: Color) -> StyleBoxFlat:
 
 func _build_mascot() -> void:
 	_mascot = Mascot.new()
+	_mascot.z_index = 20
 	_mascot.position = Vector2(200, 1745)
 	_mascot.scale = Vector2(0.85, 0.85)
 	add_child(_mascot)
