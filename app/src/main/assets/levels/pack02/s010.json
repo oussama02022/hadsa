@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s010",
+  "order": 10,
+  "text": {
+    "ar": {
+      "title": "الصندوق الخفيف",
+      "instruction": "ارفع الصندوق.",
+      "hints": [
+        "الصندوق ثقيل، لكن ما سبب ثقله؟ اقرأ الملصق.",
+        "الكلمات على الملصق يمكن سحبها.",
+        "اسحب كلمة «ثقيل» إلى السلة."
+      ],
+      "aha": "الثقل كان مجرد كلمة على الملصق؛ شِلْها وصار الصندوق خفيفاً."
+    }
+  },
+  "scene": {
+    "id": "light_box",
+    "params": {
+      "heavy": "ثقيل",
+      "very": "جداً"
+    }
+  }
+}
