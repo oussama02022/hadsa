@@ -3,8 +3,8 @@ extends Control
 
 const COLS := 3
 const ROWS := 3
-const TILE := 260.0
-const GAP := 26.0
+const TILE := 250.0
+const GAP := 24.0
 const LETTERS := ["ب", "ح", "ر", "ق", "م", "و", "ه", "ن", "ا"]
 const TARGETS := ["بحر", "قمر", "نور"]
 
@@ -111,11 +111,11 @@ func _build_header() -> void:
 		chips_root.add_child(c)
 		_chips.append(c)
 	_word_label = _label("", 130, Color("ffffff"), _font_black)
-	_word_label.position = Vector2(0, 460)
+	_word_label.position = Vector2(0, 450)
 	_word_label.size = Vector2(1080, 170)
 	add_child(_word_label)
 	_hint_label = _label("", 40, Color("ffd166"), _font_bold)
-	_hint_label.position = Vector2(0, 630)
+	_hint_label.position = Vector2(0, 625)
 	_hint_label.size = Vector2(1080, 60)
 	add_child(_hint_label)
 
@@ -126,7 +126,7 @@ func _blank(word: String) -> String:
 
 func _build_grid() -> void:
 	var cx := 540.0
-	var cy := 1080.0
+	var cy := 1160.0
 	for i in COLS * ROWS:
 		var r := i / COLS
 		var c := i % COLS
@@ -142,6 +142,7 @@ func _build_grid() -> void:
 		p.add_theme_stylebox_override("panel", _tile_style(C_TILE))
 		var l := _label(LETTERS[i], 150, C_INK, _font_black)
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
+		l.offset_bottom = -40.0   # خط Cairo يهبط بالحرف قليلاً؛ نرفعه ليتوسط البلاطة
 		p.add_child(l)
 		add_child(p)
 		_tiles.append(p)
@@ -170,7 +171,8 @@ func _tile_style(color: Color) -> StyleBoxFlat:
 
 func _build_mascot() -> void:
 	_mascot = Mascot.new()
-	_mascot.position = Vector2(180, 1690)
+	_mascot.position = Vector2(200, 1745)
+	_mascot.scale = Vector2(0.85, 0.85)
 	add_child(_mascot)
 
 
