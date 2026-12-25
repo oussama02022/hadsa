@@ -31,6 +31,8 @@ object SceneRegistry {
 
     private val catMouse: SceneContent = { ctx, params -> CatMouseScene(ctx, params) }
 
+    private val coinBalance: SceneContent = { ctx, params -> CoinBalanceScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
@@ -45,5 +47,6 @@ object SceneRegistry {
         "one_hand" to oneHand,
         "word_grid" to wordGrid,
         "cat_mouse" to catMouse,
+        "coin_balance" to coinBalance,
     )
 }

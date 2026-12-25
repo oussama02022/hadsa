@@ -10,6 +10,7 @@ import app.hadsa.R
 object SceneBackgrounds {
     val byName: Map<String, Int> = mapOf(
         "bg_home_cozy" to R.drawable.scene_bg_home_cozy,
+        "bg_market_day" to R.drawable.scene_bg_market_day,
     )
 
     @DrawableRes fun resFor(name: String?): Int? = name?.let { byName[it] }
