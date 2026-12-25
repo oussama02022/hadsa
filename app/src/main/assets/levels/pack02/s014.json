@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s014",
+  "order": 14,
+  "text": {
+    "ar": {
+      "title": "القط والفأر",
+      "instruction": "احصل على المفتاح.",
+      "hints": [
+        "القط ينام فوق المفتاح ولن يتحرك وحده.",
+        "ما الذي يجعل القط يركض؟",
+        "أمسك الفأر واسحبه بعيداً، أفلته، ثم المس المفتاح بسرعة."
+      ],
+      "aha": "لا توقظ القط بالقوة؛ أشغله بما يحبه ثم خذ المفتاح."
+    }
+  },
+  "scene": {
+    "id": "cat_mouse",
+    "params": {
+      "bg": "bg_home_cozy",
+      "keyX": 0.7,
+      "keyY": 0.76,
+      "mouseX": 0.16,
+      "mouseY": 0.89,
+      "chaseSpeed": 0.42,
+      "returnSpeed": 0.55,
+      "playSec": 2.2,
+      "guardR": 0.25
+    }
+  }
+}
