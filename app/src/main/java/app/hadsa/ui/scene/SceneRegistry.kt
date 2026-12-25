@@ -33,6 +33,8 @@ object SceneRegistry {
 
     private val coinBalance: SceneContent = { ctx, params -> CoinBalanceScene(ctx, params) }
 
+    private val mirrorClock: SceneContent = { ctx, params -> MirrorClockScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
@@ -48,5 +50,6 @@ object SceneRegistry {
         "word_grid" to wordGrid,
         "cat_mouse" to catMouse,
         "coin_balance" to coinBalance,
+        "mirror_clock" to mirrorClock,
     )
 }

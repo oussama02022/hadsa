@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "hard",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s016",
+  "order": 16,
+  "text": {
+    "ar": {
+      "title": "الساعة في المرآة",
+      "instruction": "المرآة تعكس ساعة الحائط خلفك. اضبط ساعة يدك على الوقت الحقيقي.",
+      "hints": [
+        "ما تراه في المرآة ليس الوقت الحقيقي.",
+        "المرآة تقلب اليمين باليسار.",
+        "اقلب الصورة في ذهنك: الساعة 7:35 في المرآة هي 4:25 حقيقة."
+      ],
+      "aha": "المرآة تقلب اليمين باليسار؛ لذلك يختلف الوقت الذي تراه عن الوقت الحقيقي."
+    }
+  },
+  "scene": {
+    "id": "mirror_clock",
+    "params": {
+      "bg": "bg_mirror_hall",
+      "realH": 4,
+      "realM": 25,
+      "startH": 10,
+      "startM": 10,
+      "tolerance": 1
+    }
+  }
+}
