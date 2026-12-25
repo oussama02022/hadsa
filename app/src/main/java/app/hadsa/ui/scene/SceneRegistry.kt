@@ -21,6 +21,8 @@ object SceneRegistry {
 
     private val lyingLens: SceneContent = { ctx, params -> LyingLensScene(ctx, params) }
 
+    private val brakeButton: SceneContent = { ctx, params -> BrakeButtonScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
@@ -30,5 +32,6 @@ object SceneRegistry {
         "peephole_door" to peepholeDoor,
         "painted_window" to paintedWindow,
         "lying_lens" to lyingLens,
+        "brake_button" to brakeButton,
     )
 }

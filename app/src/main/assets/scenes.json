@@ -8,6 +8,7 @@
     "choice_cards",
     "peephole_door",
     "painted_window",
-    "lying_lens"
+    "lying_lens",
+    "brake_button"
   ]
 }

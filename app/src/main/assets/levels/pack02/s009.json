@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "packId": "p02",
+  "type": "scene",
+  "difficulty": "medium",
+  "languageDependent": true,
+  "reward": {
+    "coins": 10
+  },
+  "contentVersion": 1,
+  "id": "p02_s009",
+  "order": 9,
+  "text": {
+    "ar": {
+      "title": "زر المكابح",
+      "instruction": "أوقف الكرة.",
+      "hints": [
+        "الكرة أسرع من إصبعك. ملاحقتها لا تنفع.",
+        "ابحث عن شيء يوقف الآلة بدل أن تلحق بها.",
+        "في مركز المسار زر صغير. المسه."
+      ],
+      "aha": "لا تلاحق ما يتحرك؛ ابحث عمّا يتحكم فيه."
+    }
+  },
+  "scene": {
+    "id": "brake_button",
+    "params": {
+      "cx": 0.5,
+      "cy": 0.45,
+      "orbit": 0.3,
+      "dotR": 0.06,
+      "buttonR": 0.07,
+      "omega": 7.0
+    }
+  }
+}
