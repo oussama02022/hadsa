@@ -22,7 +22,7 @@ func _initialize() -> void:
 	_check(WordLogic.step([0, 1], 2, 3) == "add", "step add")
 	_check(WordLogic.step([0, 1], 0, 3) == "back", "step back to previous")
 	_check(WordLogic.step([0, 1], 8, 3) == "none", "step far tile ignored")
-	_check(WordLogic.step([0, 1, 4], 1, 3) == "none", "no reuse of older tile")
+	_check(WordLogic.step([0, 1, 4], 0, 3) == "none", "no reuse of older tile")
 	_check(WordLogic.word_from_path(letters, [0, 1, 2]) == "بحر", "word from path")
 	for w in ["بحر", "قمر", "نور"]:
 		_check(WordLogic.findable(letters, 3, w), "level word findable: " + w)
