@@ -11,6 +11,7 @@ object SceneBackgrounds {
     val byName: Map<String, Int> = mapOf(
         "bg_home_cozy" to R.drawable.scene_bg_home_cozy,
         "bg_market_day" to R.drawable.scene_bg_market_day,
+        "bg_mirror_hall" to R.drawable.scene_bg_mirror_hall,
     )
 
     @DrawableRes fun resFor(name: String?): Int? = name?.let { byName[it] }
