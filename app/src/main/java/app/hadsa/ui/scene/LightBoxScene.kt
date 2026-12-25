@@ -203,7 +203,7 @@ fun LightBoxScene(ctx: SceneContext, params: SceneParams) {
         if (inBin) {
             val k = ((timeMs - binAt) / 500f).coerceIn(0f, 1f)
             val c0 = LightBoxLogic.CHIPS[0]
-            val sx = (c0.cx + dx) * w; val sy = (c0.cy + dy) * h
+            val sx = (c0.cx + dx).toFloat() * w; val sy = (c0.cy + dy).toFloat() * h
             val ex = bin.cx.toFloat() * w; val ey = bin.cy.toFloat() * h
             val px = sx + (ex - sx) * k
             val py = sy + (ey - sy) * k - sin(k * PI.toFloat()) * h * 0.05f
