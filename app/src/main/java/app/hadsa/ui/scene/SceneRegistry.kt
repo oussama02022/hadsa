@@ -17,6 +17,8 @@ object SceneRegistry {
 
     private val peepholeDoor: SceneContent = { ctx, params -> PeepholeDoorScene(ctx, params) }
 
+    private val paintedWindow: SceneContent = { ctx, params -> PaintedWindowScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
@@ -24,5 +26,6 @@ object SceneRegistry {
         "flip_digits" to flipDigits,
         "choice_cards" to choiceCards,
         "peephole_door" to peepholeDoor,
+        "painted_window" to paintedWindow,
     )
 }
