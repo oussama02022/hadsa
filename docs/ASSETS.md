@@ -23,6 +23,8 @@
 | `art/library/props/glass_empty.webp` + `prop_glass_empty.webp` | مشتق برمجياً من `glass_green.webp` بـ `tools/art_pipeline/derive_glass_empty.py` (يمدّد صف الزجاج فوق السائل مكان السائل الأخضر) | تبعٌ لمصدره | يدخل الـ APK (مرحلة الكأس) |
 
 
+> **أُضيفت 2026-12-25:** `twemoji` (CC BY 4.0، 1386 رمزاً: حيوانات وكتب ولوحات وأغراض). أُخذت من `jdecked/twemoji` عبر GitHub (الوحيد المتاح للوكلاء من الشبكة؛ kenney.nl وraw.githubusercontent محجوبان). تلزم الإشارة لها في شاشة «الشكر» عند أول استعمال.
+
 ## مكتبات جاهزة (art/library/vendor، 2026-12-24)
 
 أرسلها المالك وأُدخلت كما هي (بعد حذف الأصوات والملفات غير الصورية). التفاصيل والأعداد والرخص في `art/library/vendor/README.md`. **لا تُشحن في التطبيق**؛ يدخل فقط ما صُدِّر بـ `vendor_catalog.py export` (ملفات `vendor_*.webp`) ويُسجَّل أدناه عند أول استعمال.
