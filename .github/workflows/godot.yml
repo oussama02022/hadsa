@@ -1,0 +1,59 @@
+name: Godot CI
+
+on:
+  pull_request:
+    paths: ["godot/**", ".github/workflows/godot.yml"]
+  push:
+    branches: [main]
+    paths: ["godot/**", ".github/workflows/godot.yml"]
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libxcursor1 libxinerama1 libxi6 libxrandr2 libfontconfig1 unzip
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip
+          sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
+      - name: Import project
+        run: godot --headless --path godot --import || true
+
+      - name: Unit tests
+        run: godot --headless --path godot -s tests/run_tests.gd
+
+      - name: Screenshots
+        run: |
+          mkdir -p shots
+          xvfb-run -a -s "-screen 0 1080x1920x24" godot --path godot --rendering-driver opengl3 --resolution 1080x1920 -s tools/screenshot.gd -- "$PWD/shots"
+          ls -la shots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: shots
+
+      - name: Publish screenshots branch
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git config user.name "hadsa-ci"
+          git config user.email "ci@users.noreply.github.com"
+          rm -rf /tmp/shots && mkdir /tmp/shots && cp shots/*.png /tmp/shots/
+          git checkout --orphan godot-screens
+          git rm -rf -q . || true
+          mkdir -p latest && cp /tmp/shots/*.png latest/
+          git add latest
+          git commit -q -m "screenshots for ${{ github.head_ref }} @ ${{ github.sha }}"
+          git push -f origin godot-screens
