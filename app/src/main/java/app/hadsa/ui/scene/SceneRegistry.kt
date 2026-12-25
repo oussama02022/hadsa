@@ -27,6 +27,8 @@ object SceneRegistry {
 
     private val oneHand: SceneContent = { ctx, params -> OneHandScene(ctx, params) }
 
+    private val wordGrid: SceneContent = { ctx, params -> WordGridScene(ctx, params) }
+
     val scenes: Map<String, SceneContent> = mapOf(
         "tap_target" to tapTarget,
         "stop_rain" to stopRain,
@@ -39,5 +41,6 @@ object SceneRegistry {
         "brake_button" to brakeButton,
         "light_box" to lightBox,
         "one_hand" to oneHand,
+        "word_grid" to wordGrid,
     )
 }
