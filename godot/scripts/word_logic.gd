@@ -59,3 +59,28 @@ static func _dfs(letters: Array, cols: int, word: String, pos: int, idx: int, us
 		if _dfs(letters, cols, word, pos + 1, n, next_used):
 			return true
 	return false
+
+
+## أول مسار صالح لكتابة [word]، أو مصفوفة فارغة. يُستعمل في التلميح.
+static func find_path(letters: Array, cols: int, word: String) -> Array:
+	for start in letters.size():
+		var r := _path_dfs(letters, cols, word, 0, start, [])
+		if not r.is_empty():
+			return r
+	return []
+
+
+static func _path_dfs(letters: Array, cols: int, word: String, pos: int, idx: int, used: Array) -> Array:
+	if str(letters[idx]) != word.substr(pos, 1):
+		return []
+	var next_used := used.duplicate()
+	next_used.append(idx)
+	if pos == word.length() - 1:
+		return next_used
+	for n in letters.size():
+		if n in next_used or not adjacent(idx, n, cols):
+			continue
+		var r := _path_dfs(letters, cols, word, pos + 1, n, next_used)
+		if not r.is_empty():
+			return r
+	return []

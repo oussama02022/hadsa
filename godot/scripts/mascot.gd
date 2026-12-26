@@ -11,9 +11,11 @@ var _eyes: Array[Sprite2D] = []
 var _pupils: Array[Sprite2D] = []
 var _excite := 0.0   # 0 هادئ .. 1 متحمس
 var _tween: Tween
+var _base := Vector2.ONE
 
 
 func _ready() -> void:
+	_base = scale
 	_body_root = Node2D.new()
 	add_child(_body_root)
 	_spr("bulb_off", 0.5, 0.17, 0.22)
@@ -55,9 +57,9 @@ func react(kind: String) -> void:
 	match kind:
 		"happy":
 			_excite = 1.0
-			_tween.tween_property(self, "scale", Vector2(1.18, 0.88), 0.08)
-			_tween.tween_property(self, "scale", Vector2(0.92, 1.12), 0.12)
-			_tween.tween_property(self, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_tween.tween_property(self, "scale", _base * Vector2(1.18, 0.88), 0.08)
+			_tween.tween_property(self, "scale", _base * Vector2(0.92, 1.12), 0.12)
+			_tween.tween_property(self, "scale", _base, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 			_tween.parallel().tween_property(self, "_excite", 0.3, 1.2)
 		"oops":
 			_tween.tween_property(self, "rotation_degrees", -9.0, 0.08)

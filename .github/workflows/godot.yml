@@ -29,7 +29,7 @@ jobs:
           godot --version
 
       - name: Import project
-        run: godot --headless --path godot --import || true
+        run: godot --headless --path godot --import 2>&1 | tee import.log || true
 
       - name: Unit tests
         run: godot --headless --path godot -s tests/run_tests.gd
@@ -37,16 +37,18 @@ jobs:
       - name: Screenshots
         run: |
           mkdir -p shots
-          xvfb-run -a -s "-screen 0 1080x1920x24" godot --path godot --rendering-driver opengl3 --resolution 1080x1920 -s tools/screenshot.gd -- "$PWD/shots"
+          xvfb-run -a -s "-screen 0 1080x1920x24" godot --path godot --rendering-driver opengl3 --resolution 1080x1920 -s tools/screenshot.gd -- "$PWD/shots" 2>&1 | tee shots.log
           ls -la shots
+          if grep -h -E "SCRIPT ERROR|Parse Error|Compile Error" import.log shots.log; then echo "script errors found"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: screenshots
           path: shots
 
       - name: Publish screenshots branch
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
           git config user.name "hadsa-ci"
           git config user.email "ci@users.noreply.github.com"

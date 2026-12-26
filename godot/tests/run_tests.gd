@@ -24,9 +24,39 @@ func _initialize() -> void:
 	_check(WordLogic.step([0, 1], 8, 3) == "none", "step far tile ignored")
 	_check(WordLogic.step([0, 1, 4], 0, 3) == "none", "no reuse of older tile")
 	_check(WordLogic.word_from_path(letters, [0, 1, 2]) == "بحر", "word from path")
-	for w in ["بحر", "قمر", "نور"]:
-		_check(WordLogic.findable(letters, 3, w), "level word findable: " + w)
+	_check(WordLogic.findable(letters, 3, "قمر"), "findable قمر")
 	_check(not WordLogic.findable(letters, 3, "بحرق"), "non-word not findable")
 	_check(not WordLogic.findable(letters, 3, "ببر"), "no tile reuse inside a word")
+	_check(WordLogic.find_path(letters, 3, "بحر") == [0, 1, 2], "find_path بحر")
+	_check(WordLogic.find_path(letters, 3, "ببر").is_empty(), "find_path none")
+
+	# المراحل: كل كلمة يمكن كتابتها فعلاً، والأرقام متسلسلة
+	_check(LevelsDB.load_all(), "levels load")
+	var ids_ok := true
+	for i in LevelsDB.levels.size():
+		var lv: Dictionary = LevelsDB.levels[i]
+		if int(lv["id"]) != i + 1:
+			ids_ok = false
+		var cells: int = int(lv["cols"]) * int(lv["rows"])
+		_check(lv["letters"].size() == cells, "level %d cell count" % (i + 1))
+		for w in lv["targets"]:
+			_check(WordLogic.findable(lv["letters"], int(lv["cols"]), w), "level %d word %s findable" % [i + 1, w])
+	_check(ids_ok, "level ids sequential")
+	var covered := 0
+	for w in LevelsDB.worlds:
+		covered += int(w["count"])
+	_check(covered == LevelsDB.levels.size(), "worlds cover all levels")
+
+	# الحفظ
+	SaveData.set_state(1, {})
+	SaveData.record_win(1, 2, 18, false)
+	_check(SaveData.unlocked == 2 and SaveData.stars_of(1) == 2, "win unlocks next + stars")
+	SaveData.record_win(1, 1, 18, false)
+	_check(SaveData.stars_of(1) == 2, "stars never go down")
+	SaveData.record_win(18, 3, 18, false)
+	_check(SaveData.unlocked == 18, "unlocked capped at last level")
+	_check(SaveData.total_stars() == 5, "total stars")
+	_check(UI.ar_num(1205) == "١٢٠٥", "arabic digits")
+
 	print("FAILED: ", _failed)
 	quit(1 if _failed > 0 else 0)
