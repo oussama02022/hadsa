@@ -48,7 +48,7 @@ func _draw() -> void:
 		var font := UI.black()
 		draw_string(font, Vector2(0, c.y + 30), UI.ar_num(number), HORIZONTAL_ALIGNMENT_CENTER, size.x, 84, Color.WHITE)
 	# النجوم تحت العقدة
-	if state != "locked":
+	if state == "done" or stars_n > 0:
 		for i in 3:
 			var sc := Vector2(c.x + (i - 1) * 56.0, 215.0 - (14.0 if i == 1 else 0.0))
 			var got := i < stars_n

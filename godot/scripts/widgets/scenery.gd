@@ -35,13 +35,8 @@ func _draw() -> void:
 	var th: Dictionary = THEMES[world % THEMES.size()]
 	var stops: Array = th["stops"]
 	var at: Array = th["at"]
-	var bottom := band_h + extend
-	var xs := PackedFloat32Array()
-	var x := 0.0
-	while x <= W + 40.0:
-		xs.append(x)
-		x += 40.0
-	# تدرّج لوني بشرائح؛ الحافة السفلية متموّجة فتغطي العالم الذي تحته
+	var bottom := size.y if flat_bottom else band_h + extend
+	# تدرّج لوني بشرائح؛ الحافة السفلية متموّجة (أعمدة رفيعة) فتغطي العالم الذي تحتها
 	var strips := 48
 	for si in strips:
 		var y0 := bottom * si / strips
@@ -50,14 +45,14 @@ func _draw() -> void:
 		if flat_bottom or y1 < band_h - 36.0:
 			draw_rect(Rect2(0, y0, W, y1 - y0), col)
 			continue
-		var poly := PackedVector2Array()
-		for xx in xs:
-			poly.append(Vector2(xx, y0 if flat_bottom else minf(y0, _wave_y(xx, band_h))))
-		for k in range(xs.size() - 1, -1, -1):
-			poly.append(Vector2(xs[k], y1 if flat_bottom else minf(y1, _wave_y(xs[k], band_h))))
-		if not flat_bottom and y0 >= band_h + 40.0:
-			continue
-		draw_colored_polygon(poly, col)
+		if y0 > band_h + 40.0:
+			break
+		var cx := 0.0
+		while cx < W:
+			var h := minf(y1, _wave_y(cx + 4.0, band_h)) - y0
+			if h > 0.0:
+				draw_rect(Rect2(cx, y0, 9.0, h), col)
+			cx += 8.0
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 100 + world
 	match world % 3:

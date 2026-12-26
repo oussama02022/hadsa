@@ -24,7 +24,7 @@ func _ready() -> void:
 	title.add_theme_constant_override("shadow_offset_y", 10)
 	add_child(title)
 	var sub := UI.label("لعبة الكلمات والألغاز", 46, Color(1, 1, 1, 0.8), false)
-	sub.position = Vector2(0, 1200)
+	sub.position = Vector2(0, 1275)
 	sub.size = Vector2(1080, 70)
 	add_child(sub)
 	# شريط التحميل

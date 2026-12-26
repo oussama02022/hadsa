@@ -100,8 +100,8 @@ func _blank(word: String) -> String:
 
 
 func _build_grid() -> void:
-	_tile = minf(250.0, minf((1000.0 - GAP * (_cols - 1)) / _cols, (880.0 - GAP * (_rows - 1)) / _rows))
-	var cy := 1240.0 if _rows <= 3 else 1230.0
+	_tile = minf(250.0, minf((1000.0 - GAP * (_cols - 1)) / _cols, (940.0 - GAP * (_rows - 1)) / _rows))
+	var cy := 1235.0 if _rows <= 3 else 1215.0
 	for i in _cols * _rows:
 		var r := i / _cols
 		var c := i % _cols
@@ -115,10 +115,16 @@ func _build_grid() -> void:
 		p.pivot_offset = p.size / 2.0
 		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.add_theme_stylebox_override("panel", _tile_style(C_TILE))
-		var l := UI.label(str(_letters[i]), int(_tile * 0.6), UI.INK)
-		l.set_anchors_preset(Control.PRESET_FULL_RECT)
-		l.offset_bottom = -_tile * 0.28   # خط Cairo يهبط بالحرف؛ نرفعه ليتوسط البلاطة
-		p.add_child(l)
+		var face := Control.new()
+		face.size = Vector2(_tile, _tile)
+		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ch := str(_letters[i])
+		var fs := int(_tile * 0.6)
+		var tile_size := _tile
+		face.draw.connect(func():
+			# خط Cairo يهبط بالحرف؛ نرسمه بخط أساس محسوب ليتوسط البلاطة
+			face.draw_string(UI.black(), Vector2(0, tile_size * 0.5 + fs * 0.24), ch, HORIZONTAL_ALIGNMENT_CENTER, tile_size, fs, UI.INK))
+		p.add_child(face)
 		add_child(p)
 		_tiles.append(p)
 		p.scale = Vector2.ZERO
@@ -146,8 +152,8 @@ func _tile_style(color: Color) -> StyleBoxFlat:
 func _build_mascot() -> void:
 	_mascot = Mascot.new()
 	_mascot.z_index = 20
-	_mascot.position = Vector2(190, 1780)
-	_mascot.scale = Vector2(0.7, 0.7)
+	_mascot.position = Vector2(170, 1800)
+	_mascot.scale = Vector2(0.52, 0.52)
 	add_child(_mascot)
 
 
@@ -342,7 +348,7 @@ func _show_win() -> void:
 	_win_layer.visible = true
 	_win_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
-	shade.color = Color(0.1, 0.05, 0.25, 0.8)
+	shade.color = Color(0.1, 0.05, 0.25, 0.94)
 	shade.position = Vector2(-500, -500)
 	shade.size = Vector2(2080, 2920)
 	_win_layer.add_child(shade)

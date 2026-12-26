@@ -42,6 +42,14 @@ func _ready() -> void:
 		if w == 0:
 			sc.size.y = BAND + 200.0
 		_content.add_child(sc)
+	var top_theme: Dictionary = Scenery.THEMES[(nw - 1) % Scenery.THEMES.size()]
+	var cap := ColorRect.new()
+	cap.color = (top_theme["stops"] as Array)[0]
+	cap.position = Vector2(0, -800)
+	cap.size = Vector2(1080, 800 + TOP + 80)
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.add_child(cap)
+	_content.move_child(cap, 0)
 	# مواقع المراحل
 	for lv in LevelsDB.levels:
 		var w := int(lv["world"])
@@ -161,7 +169,7 @@ func _build_hud() -> void:
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.draw.connect(func():
 		for i in 14:
-			bar.draw_rect(Rect2(0, i * 15, 1080, 16), Color(0.1, 0.05, 0.25, 0.62 * (1.0 - i / 14.0))))
+			bar.draw_rect(Rect2(0, i * 15, 1080, 15), Color(0.1, 0.05, 0.25, 0.62 * (1.0 - i / 14.0))))
 	add_child(bar)
 	var home := IconBtn.new().setup("home", 120)
 	home.position = Vector2(930 - 90, 50)
