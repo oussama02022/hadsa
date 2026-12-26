@@ -19,8 +19,8 @@ func setup(initial: bool) -> ToggleSwitch:
 func _draw() -> void:
 	var track := UI.TEAL if on else Color(1, 1, 1, 0.25)
 	draw_style_box(UI.pill_style(track, 45), Rect2(Vector2.ZERO, size))
-	# المفتاح يتحرك لليسار عند التشغيل (RTL: التشغيل جهة اليمين)
-	var x := lerpf(size.x - 45.0, 45.0, 1.0 - _knob)
+	# التشغيل جهة اليمين (اتجاه عربي)
+	var x := lerpf(45.0, size.x - 45.0, _knob)
 	draw_circle(Vector2(x, 47), 34, Color(0, 0, 0, 0.25))
 	draw_circle(Vector2(x, 45), 34, UI.CREAM)
 
