@@ -5,6 +5,7 @@ config_version=5
 
 config/name="حدسة"
 run/main_scene="res://scenes/main.tscn"
+config/icon="res://assets/icon/icon.png"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]
@@ -23,3 +24,4 @@ locale/fallback="ar"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
