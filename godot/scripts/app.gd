@@ -6,6 +6,7 @@ const SCREENS := {
 	"menu": preload("res://scripts/screens/menu.gd"),
 	"map": preload("res://scripts/screens/world_map.gd"),
 	"level": preload("res://scripts/screens/level_screen.gd"),
+	"settings": preload("res://scripts/screens/settings.gd"),
 }
 
 var current: GameScreen
@@ -100,3 +101,8 @@ func _process(_delta: float) -> void:
 		_err_label.text = "ERRORS (%d)\n" % _err_count + "\n".join(_logger.lines.slice(0, 14))
 		_err_label.size.y = 10
 		_err_label.visible = true
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and current:
+		current.on_back()

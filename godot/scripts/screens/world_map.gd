@@ -276,3 +276,7 @@ func _say(text: String) -> void:
 	tw.tween_property(_toast, "modulate:a", 1.0, 0.12)
 	tw.tween_interval(1.4)
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.3)
+
+
+func on_back() -> void:
+	app.go("menu")

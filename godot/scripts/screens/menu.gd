@@ -43,6 +43,10 @@ func _ready() -> void:
 	info.size = Vector2(1080, 70)
 	add_child(info)
 	_mascot.react("calm")
+	var gear := IconBtn.new().setup("gear", 120)
+	gear.position = Vector2(60, 50)
+	gear.pressed.connect(func(): app.go("settings"))
+	add_child(gear)
 
 
 func _floating_letters() -> void:
@@ -59,3 +63,7 @@ func _floating_letters() -> void:
 		var dur := rng.randf_range(5.0, 9.0)
 		tw.tween_property(l, "position:y", l.position.y - drift, dur).set_trans(Tween.TRANS_SINE)
 		tw.tween_property(l, "position:y", l.position.y, dur).set_trans(Tween.TRANS_SINE)
+
+
+func on_back() -> void:
+	get_tree().quit()
