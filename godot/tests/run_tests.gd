@@ -64,6 +64,7 @@ func _initialize() -> void:
 	SaveData.vibrate = false
 	var saved := SaveData.save()
 	print("save ok=", saved, " path=", ProjectSettings.globalize_path(SaveData.path), " exists=", FileAccess.file_exists(SaveData.path))
+	print("file: ", FileAccess.get_file_as_string(SaveData.path))
 	SaveData.reload()
 	print("after reload unlocked=", SaveData.unlocked, " stars1=", SaveData.stars_of(1), " vib=", SaveData.vibrate)
 	_check(SaveData.unlocked == 5 and SaveData.stars_of(1) == 3 and not SaveData.vibrate, "save round trip incl. vibrate")
