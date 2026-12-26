@@ -26,6 +26,9 @@ var _mascot: Mascot
 var _hint_label: Label
 var _win_layer: Control
 var _done := false
+var _bonus: Array = []
+var _bonus_found: Array[String] = []
+var _bonus_label: Label
 
 
 func setup(args: Dictionary) -> void:
@@ -35,6 +38,7 @@ func setup(args: Dictionary) -> void:
 	_rows = int(lv["rows"])
 	_letters = lv["letters"]
 	_targets = lv["targets"]
+	_bonus = lv.get("bonus", [])
 
 
 func _ready() -> void:
@@ -85,6 +89,13 @@ func _build_header(w: int) -> void:
 	_word_label.position = Vector2(0, y_after + 10)
 	_word_label.size = Vector2(1080, 160)
 	add_child(_word_label)
+	if not _bonus.is_empty():
+		_bonus_label = UI.label("", 38, Color(1, 1, 1, 0.85), false)
+		_bonus_label.add_theme_stylebox_override("normal", UI.pill_style(Color(0, 0, 0, 0.25), 32))
+		_bonus_label.position = Vector2(60, y_after + 24)
+		_bonus_label.size = Vector2(270, 64)
+		add_child(_bonus_label)
+		_update_bonus_label()
 	_hint_label = UI.label("", 42, UI.GOLD, false)
 	_hint_label.position = Vector2(0, y_after + 165)
 	_hint_label.size = Vector2(1080, 60)
@@ -243,6 +254,8 @@ func _end() -> void:
 	var used := _path.duplicate()
 	if word in _targets and word not in _found:
 		_accept(word, used)
+	elif word in _bonus and word not in _bonus_found:
+		_accept_bonus(word, used)
 	else:
 		_reject(word, used)
 	_path = []
@@ -275,6 +288,28 @@ func _accept(word: String, used: Array) -> void:
 	_hint_label.text = ""
 	if _done:
 		_show_win()
+
+
+func _update_bonus_label() -> void:
+	_bonus_label.text = "إضافية %s/%s" % [UI.ar_num(_bonus_found.size()), UI.ar_num(_bonus.size())]
+
+
+func _accept_bonus(word: String, used: Array) -> void:
+	_bonus_found.append(word)
+	SaveData.add_bonus(not app.get("no_save"))
+	if SaveData.vibrate:
+		Input.vibrate_handheld(30)
+	_update_bonus_label()
+	_hint_label.text = "كلمة إضافية!"
+	_mascot.react("happy")
+	for i in used:
+		_style_tile(i, UI.GOLD)
+		_burst(_centers[i])
+	await get_tree().create_timer(0.6).timeout
+	for i in used:
+		_style_tile(i, C_TILE)
+	_word_label.text = ""
+	_hint_label.text = ""
 
 
 func _reject(word: String, used: Array) -> void:
@@ -379,6 +414,11 @@ func _show_win() -> void:
 		holder.scale = Vector2.ZERO
 		stars.add_child(holder)
 		create_tween().tween_property(holder, "scale", Vector2.ONE, 0.45).set_delay(0.5 + i * 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if not _bonus.is_empty():
+		var bl := UI.label("كلمات إضافية: %s من %s" % [UI.ar_num(_bonus_found.size()), UI.ar_num(_bonus.size())], 48, Color(1, 1, 1, 0.85), false)
+		bl.position = Vector2(0, 1085)
+		bl.size = Vector2(1080, 70)
+		_win_layer.add_child(bl)
 	var has_next := level_id < LevelsDB.count()
 	var y := 1240.0
 	if has_next:
@@ -401,6 +441,12 @@ func debug_swipe(path: Array) -> void:
 	for i in path:
 		_select(i)
 	_end()
+
+
+func bonus_path(i: int) -> Array:
+	if i >= _bonus.size():
+		return []
+	return WordLogic.find_path(_letters, _cols, _bonus[i])
 
 
 func target_path(i: int) -> Array:

@@ -41,6 +41,8 @@ func _initialize() -> void:
 		_check(lv["letters"].size() == cells, "level %d cell count" % (i + 1))
 		for w in lv["targets"]:
 			_check(WordLogic.findable(lv["letters"], int(lv["cols"]), w), "level %d word %s findable" % [i + 1, w])
+		for bw in lv.get("bonus", []):
+			_check(WordLogic.findable(lv["letters"], int(lv["cols"]), bw) and bw not in lv["targets"], "level %d bonus %s valid" % [i + 1, bw])
 	_check(ids_ok, "level ids sequential")
 	var covered := 0
 	for w in LevelsDB.worlds:
@@ -65,6 +67,8 @@ func _initialize() -> void:
 	SaveData.save()
 	SaveData.reload_from_disk()
 	_check(SaveData.unlocked == 5 and SaveData.stars_of(1) == 3 and not SaveData.vibrate, "save round trip incl. vibrate")
+	SaveData.add_bonus(false)
+	_check(SaveData.bonus_total == 1, "bonus counter")
 	SaveData.reset_progress(false)
 	_check(SaveData.unlocked == 1 and SaveData.total_stars() == 0, "reset progress")
 	DirAccess.remove_absolute(SaveData.path)

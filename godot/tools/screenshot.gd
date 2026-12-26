@@ -38,6 +38,12 @@ func _initialize() -> void:
 	await _frames(40)
 	await _snap(out, "06_level1")
 	var lvl: Control = _app.current
+	var bp: Array = lvl.call("bonus_path", 0)
+	if not bp.is_empty():
+		lvl.call("debug_swipe", bp)
+		await _frames(14)
+		await _snap(out, "06b_level1_bonus")
+		await _frames(50)
 	lvl.call("debug_swipe", lvl.call("target_path", 0))
 	await _frames(20)
 	await _snap(out, "07_level1_found")

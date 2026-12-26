@@ -83,6 +83,10 @@ def findable(letters, cols, rows, w):
         return any(go(pos+1, n, used+[idx]) for n in nbrs(idx, cols, rows) if n not in used and n not in [idx])
     return any(go(0, s, []) for s in range(len(letters)))
 
+SEED = [w.strip() for w in open(pathlib.Path(__file__).resolve().parent / "seed_words.txt", encoding="utf-8")
+        if w.strip() and not w.startswith("#")]
+SEED = sorted(set(w for w in SEED if 3 <= len(w) <= 5))
+
 rng = random.Random(2026)
 out = {"worlds": [], "levels": []}
 n = 0
@@ -96,8 +100,10 @@ for wi, (wname, lv) in enumerate(WORLDS):
         for w in words:
             assert findable(grid, cols, rows, w), w
         n += 1
+        bonus = [w for w in SEED if w not in words and len(w) <= len(grid) and findable(grid, cols, rows, w)]
+        bonus = bonus[:6]
         out["levels"].append({"id": n, "world": wi, "cols": cols, "rows": rows,
-                              "letters": grid, "targets": words})
+                              "letters": grid, "targets": words, "bonus": bonus})
 p = pathlib.Path(__file__).resolve().parent.parent / "data" / "levels.json"
 p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 print("levels:", n)

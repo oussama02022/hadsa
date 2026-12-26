@@ -7,6 +7,7 @@ static var unlocked := 1
 static var stars := {}   # "رقم المرحلة" -> نجوم (1..3)
 static var vibrate := true
 static var sound := true
+static var bonus_total := 0   # كل الكلمات الإضافية المكتشفة
 static var _loaded := false
 
 
@@ -23,6 +24,7 @@ static func load_data() -> void:
 		stars = d.get("stars", {})
 		vibrate = bool(d.get("vibrate", true))
 		sound = bool(d.get("sound", true))
+		bonus_total = int(d.get("bonus_total", 0))
 
 
 static func save() -> bool:
@@ -31,7 +33,7 @@ static func save() -> bool:
 	if f == null:
 		push_warning("SaveData: cannot open %s (error %d)" % [path, FileAccess.get_open_error()])
 		return false
-	f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound}))
+	f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound, "bonus_total": bonus_total}))
 	f.close()
 	return true
 
@@ -76,4 +78,11 @@ static func reload_from_disk() -> void:
 	stars = {}
 	vibrate = true
 	sound = true
+	bonus_total = 0
 	load_data()
+
+
+static func add_bonus(persist := true) -> void:
+	bonus_total += 1
+	if persist:
+		save()
