@@ -31,6 +31,13 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -a), c + Vector2(a * 1.1, -a * 0.1), c + Vector2(-a * 1.1, -a * 0.1)]), ink)
 			draw_rect(Rect2(c + Vector2(-a * 0.75, -a * 0.1), Vector2(a * 1.5, a * 1.1)), ink)
 			draw_rect(Rect2(c + Vector2(-a * 0.2, a * 0.35), Vector2(a * 0.4, a * 0.65)), UI.CREAM)
+		"gear":
+			var g := r * 0.5
+			for k in 8:
+				var a := k * TAU / 8.0
+				draw_line(c + Vector2(cos(a), sin(a)) * g * 0.8, c + Vector2(cos(a), sin(a)) * g * 1.25, ink, r * 0.2, true)
+			draw_circle(c, g, ink)
+			draw_circle(c, g * 0.45, UI.CREAM)
 		"bulb":
 			var a := r * 0.42
 			draw_circle(c + Vector2(0, -a * 0.2), a, UI.ORANGE)

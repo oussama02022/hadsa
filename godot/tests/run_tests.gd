@@ -58,5 +58,16 @@ func _initialize() -> void:
 	_check(SaveData.total_stars() == 5, "total stars")
 	_check(UI.ar_num(1205) == "١٢٠٥", "arabic digits")
 
+	# الإعدادات والحفظ على ملف
+	SaveData.path = "user://test_save.json"
+	SaveData.set_state(5, {"1": 3})
+	SaveData.vibrate = false
+	SaveData.save()
+	SaveData.reload()
+	_check(SaveData.unlocked == 5 and SaveData.stars_of(1) == 3 and not SaveData.vibrate, "save round trip incl. vibrate")
+	SaveData.reset_progress(false)
+	_check(SaveData.unlocked == 1 and SaveData.total_stars() == 0, "reset progress")
+	DirAccess.remove_absolute(SaveData.path)
+
 	print("FAILED: ", _failed)
 	quit(1 if _failed > 0 else 0)

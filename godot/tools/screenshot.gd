@@ -48,6 +48,9 @@ func _initialize() -> void:
 	await _start("level", {"id": 6})
 	await _frames(40)
 	await _snap(out, "09_level6_4x4")
+	await _start("settings")
+	await _frames(30)
+	await _snap(out, "10_settings")
 	quit(0)
 
 

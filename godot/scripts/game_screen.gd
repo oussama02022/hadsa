@@ -7,3 +7,8 @@ var app: Node
 
 func setup(_args: Dictionary) -> void:
 	pass
+
+
+## زر الرجوع في النظام (أندرويد). الشاشات تتجاوزه.
+func on_back() -> void:
+	pass

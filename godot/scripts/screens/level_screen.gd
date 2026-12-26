@@ -215,6 +215,8 @@ func _move(pos: Vector2) -> void:
 
 func _select(i: int) -> void:
 	_path.append(i)
+	if SaveData.vibrate:
+		Input.vibrate_handheld(12)
 	_style_tile(i, C_TILE_SEL)
 	var tw := create_tween()
 	tw.tween_property(_tiles[i], "scale", Vector2(1.12, 1.12), 0.08)
@@ -249,6 +251,8 @@ func _end() -> void:
 
 func _accept(word: String, used: Array) -> void:
 	_found.append(word)
+	if SaveData.vibrate:
+		Input.vibrate_handheld(45)
 	for i in used:
 		_style_tile(i, C_TILE_OK)
 		var tw := create_tween()
@@ -405,3 +409,7 @@ func target_path(i: int) -> Array:
 
 func targets_count() -> int:
 	return _targets.size()
+
+
+func on_back() -> void:
+	app.go("map", {"focus": level_id})

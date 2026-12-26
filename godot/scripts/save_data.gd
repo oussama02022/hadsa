@@ -5,6 +5,8 @@ extends RefCounted
 static var path := "user://hadsa_save.json"
 static var unlocked := 1
 static var stars := {}   # "رقم المرحلة" -> نجوم (1..3)
+static var vibrate := true
+static var sound := true
 static var _loaded := false
 
 
@@ -19,12 +21,14 @@ static func load_data() -> void:
 	if typeof(d) == TYPE_DICTIONARY:
 		unlocked = maxi(1, int(d.get("unlocked", 1)))
 		stars = d.get("stars", {})
+		vibrate = bool(d.get("vibrate", true))
+		sound = bool(d.get("sound", true))
 
 
 static func save() -> void:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
-		f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars}))
+		f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound}))
 
 
 ## للاختبارات ولقطات الشاشة: حالة معروفة بلا ملف.
@@ -51,3 +55,20 @@ static func record_win(id: int, earned: int, total_levels: int, persist := true)
 	unlocked = mini(maxi(unlocked, id + 1), total_levels)
 	if persist:
 		save()
+
+
+static func reset_progress(persist := true) -> void:
+	unlocked = 1
+	stars = {}
+	if persist:
+		save()
+
+
+## للاختبارات: يعيد القراءة من الملف.
+static func reload() -> void:
+	_loaded = false
+	unlocked = 1
+	stars = {}
+	vibrate = true
+	sound = true
+	load_data()
