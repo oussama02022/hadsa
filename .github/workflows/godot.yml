@@ -39,7 +39,11 @@ jobs:
           mkdir -p shots
           xvfb-run -a -s "-screen 0 1080x1920x24" godot --path godot --rendering-driver opengl3 --resolution 1080x1920 -s tools/screenshot.gd -- "$PWD/shots" 2>&1 | tee shots.log
           ls -la shots
-          if grep -h -E "SCRIPT ERROR|Parse Error|Compile Error" import.log shots.log; then echo "script errors found"; exit 1; fi
+          # نفس اللقطات بلغة عربية: يكشف مشاكل اتجاه التخطيط (RTL) التي تظهر على هواتف المستخدمين
+          mkdir -p shots_rtl
+          xvfb-run -a -s "-screen 0 1080x1920x24" godot --path godot --rendering-driver opengl3 --resolution 1080x1920 --locale ar -s tools/screenshot.gd -- "$PWD/shots_rtl" 2>&1 | tee shots_rtl.log
+          for f in shots_rtl/*.png; do mv "$f" "shots/rtl_$(basename "$f")"; done
+          if grep -h -E "SCRIPT ERROR|Parse Error|Compile Error" import.log shots.log shots_rtl.log; then echo "script errors found"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
         if: always()
