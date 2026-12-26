@@ -22,6 +22,7 @@ var _err_count := 0
 
 
 func _ready() -> void:
+	layout_direction = Control.LAYOUT_DIRECTION_LTR   # التخطيط ثابت؛ النص العربي يُعرَض RTL بنفسه
 	OS.add_logger(_logger)
 	_set_boot("scene ok")
 	SaveData.load_data()
@@ -60,8 +61,11 @@ func _ready() -> void:
 
 
 func _center() -> void:
-	var vh := get_viewport_rect().size.y
-	_stage.position = Vector2(0, maxf(0.0, (vh - 1920.0) / 2.0))
+	# الإطار 1080×1920 يُلائم عرض الشاشة الفعلي (ولو لم يطبّق المحرك التمدد)، ويتوسط رأسياً
+	var vs := get_viewport_rect().size
+	var k := vs.x / 1080.0 if vs.x > 0.0 else 1.0
+	_stage.scale = Vector2(k, k)
+	_stage.position = Vector2(0, maxf(0.0, (vs.y - 1920.0 * k) / 2.0))
 
 
 func go(screen_name: String, args := {}, fade := true) -> void:

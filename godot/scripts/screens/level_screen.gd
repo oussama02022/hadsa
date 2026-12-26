@@ -254,15 +254,15 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			_begin(event.position - _stage_offset())
+			_begin(_to_local(event.position))
 		else:
 			_end()
 	elif event is InputEventMouseMotion and _dragging:
-		_move(event.position - _stage_offset())
+		_move(_to_local(event.position))
 
 
-func _stage_offset() -> Vector2:
-	return get_global_rect().position
+func _to_local(p: Vector2) -> Vector2:
+	return get_global_transform().affine_inverse() * p
 
 
 func _tile_at(pos: Vector2) -> int:
