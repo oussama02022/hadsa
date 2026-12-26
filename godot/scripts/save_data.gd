@@ -7,6 +7,7 @@ static var unlocked := 1
 static var stars := {}   # "رقم المرحلة" -> نجوم (1..3)
 static var vibrate := true
 static var sound := true
+static var coins := 40
 static var bonus_total := 0   # كل الكلمات الإضافية المكتشفة
 static var _loaded := false
 
@@ -25,6 +26,7 @@ static func load_data() -> void:
 		vibrate = bool(d.get("vibrate", true))
 		sound = bool(d.get("sound", true))
 		bonus_total = int(d.get("bonus_total", 0))
+		coins = int(d.get("coins", 40))
 
 
 static func save() -> bool:
@@ -33,7 +35,7 @@ static func save() -> bool:
 	if f == null:
 		push_warning("SaveData: cannot open %s (error %d)" % [path, FileAccess.get_open_error()])
 		return false
-	f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound, "bonus_total": bonus_total}))
+	f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound, "bonus_total": bonus_total, "coins": coins}))
 	f.close()
 	return true
 
@@ -67,6 +69,7 @@ static func record_win(id: int, earned: int, total_levels: int, persist := true)
 static func reset_progress(persist := true) -> void:
 	unlocked = 1
 	stars = {}
+	coins = 40
 	if persist:
 		save()
 
@@ -79,6 +82,7 @@ static func reload_from_disk() -> void:
 	vibrate = true
 	sound = true
 	bonus_total = 0
+	coins = 40
 	load_data()
 
 
@@ -86,3 +90,19 @@ static func add_bonus(persist := true) -> void:
 	bonus_total += 1
 	if persist:
 		save()
+
+
+static func earn(n: int, persist := true) -> void:
+	coins += n
+	if persist:
+		save()
+
+
+## يخصم إن كان الرصيد يكفي ويعيد true.
+static func spend(n: int, persist := true) -> bool:
+	if coins < n:
+		return false
+	coins -= n
+	if persist:
+		save()
+	return true

@@ -84,3 +84,25 @@ static func _path_dfs(letters: Array, cols: int, word: String, pos: int, idx: in
 		if not r.is_empty():
 			return r
 	return []
+
+
+## يخلط الحروف بحيث تبقى كل الكلمات في [required] قابلة للكتابة. فارغ إن فشل.
+static func shuffle_keeping(letters: Array, cols: int, required: Array, rng: RandomNumberGenerator) -> Array:
+	for _attempt in 400:
+		var cand := letters.duplicate()
+		# خلط فيشر-ييتس بمولّد قابل للتحكم (لاختبار حتمي)
+		for i in range(cand.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var tmp = cand[i]
+			cand[i] = cand[j]
+			cand[j] = tmp
+		if cand == letters:
+			continue
+		var ok := true
+		for w in required:
+			if not findable(cand, cols, w):
+				ok = false
+				break
+		if ok:
+			return cand
+	return []
