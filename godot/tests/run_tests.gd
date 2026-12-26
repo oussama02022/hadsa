@@ -73,5 +73,27 @@ func _initialize() -> void:
 	_check(SaveData.unlocked == 1 and SaveData.total_stars() == 0, "reset progress")
 	DirAccess.remove_absolute(SaveData.path)
 
+	# مساعدات: العملات والخلط
+	SaveData.set_state(1, {})
+	SaveData.coins = 30
+	_check(SaveData.spend(25, false) and SaveData.coins == 5, "spend coins")
+	_check(not SaveData.spend(10, false) and SaveData.coins == 5, "spend refuses when short")
+	SaveData.earn(7, false)
+	_check(SaveData.coins == 12, "earn coins")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var lv1: Dictionary = LevelsDB.levels[0]
+	var sh := WordLogic.shuffle_keeping(lv1["letters"], int(lv1["cols"]), lv1["targets"], rng)
+	_check(not sh.is_empty() and sh != lv1["letters"], "shuffle returns a different grid")
+	var all_ok := true
+	for w in lv1["targets"]:
+		all_ok = all_ok and WordLogic.findable(sh, int(lv1["cols"]), w)
+	_check(all_ok, "shuffle keeps targets findable")
+	var sorted_a: Array = lv1["letters"].duplicate()
+	var sorted_b: Array = sh.duplicate()
+	sorted_a.sort()
+	sorted_b.sort()
+	_check(sorted_a == sorted_b, "shuffle keeps the same letters")
+
 	print("FAILED: ", _failed)
 	quit(1 if _failed > 0 else 0)

@@ -29,6 +29,15 @@ var _done := false
 var _bonus: Array = []
 var _bonus_found: Array[String] = []
 var _bonus_label: Label
+var _faces: Array[Control] = []
+var _revealed: Dictionary = {}   # كلمة -> عدد الحروف المكشوفة
+var _coin_label: Label
+var _toast: Label
+var _earned_coins := 0
+var _rng := RandomNumberGenerator.new()
+const COST_HINT := 15
+const COST_REVEAL := 25
+const COST_SHUFFLE := 10
 
 
 func setup(args: Dictionary) -> void:
@@ -100,10 +109,70 @@ func _build_header(w: int) -> void:
 	_hint_label.position = Vector2(0, y_after + 165)
 	_hint_label.size = Vector2(1080, 60)
 	add_child(_hint_label)
-	var hint := IconBtn.new().setup("bulb", 130)
-	hint.position = Vector2(850, 1740)
-	hint.pressed.connect(_use_hint)
-	add_child(hint)
+	_helper("bulb", 850, COST_HINT, _use_hint)
+	_helper("reveal", 690, COST_REVEAL, _use_reveal)
+	_helper("shuffle", 530, COST_SHUFFLE, _use_shuffle)
+	var coin_pill := Control.new()
+	coin_pill.position = Vector2(60, 56)
+	coin_pill.size = Vector2(250, 100)
+	coin_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	coin_pill.draw.connect(func():
+		coin_pill.draw_style_box(UI.pill_style(Color(0, 0, 0, 0.35), 50), Rect2(Vector2.ZERO, coin_pill.size))
+		_draw_coin(coin_pill, Vector2(54, 50), 32.0))
+	add_child(coin_pill)
+	_coin_label = UI.label(UI.ar_num(SaveData.coins), 54, Color.WHITE)
+	_coin_label.position = Vector2(100, 0)
+	_coin_label.size = Vector2(140, 100)
+	_coin_label.offset_bottom = -16
+	coin_pill.add_child(_coin_label)
+	_toast = UI.label("", 42, UI.INK, false)
+	_toast.add_theme_stylebox_override("normal", UI.pill_style(UI.CREAM, 36))
+	_toast.size = Vector2(620, 80)
+	_toast.position = Vector2(230, 1640)
+	_toast.modulate.a = 0.0
+	_toast.z_index = 30
+	add_child(_toast)
+
+
+func _helper(kind: String, x: float, cost: int, cb: Callable) -> void:
+	var b := IconBtn.new().setup(kind, 130)
+	b.position = Vector2(x, 1700)
+	b.pressed.connect(cb)
+	add_child(b)
+	var tag := UI.label(UI.ar_num(cost), 34, UI.GOLD)
+	tag.position = Vector2(x, 1832)
+	tag.size = Vector2(130, 44)
+	add_child(tag)
+
+
+static func _draw_coin(ci: CanvasItem, c: Vector2, r: float) -> void:
+	ci.draw_circle(c + Vector2(0, 4), r, Color(0, 0, 0, 0.3))
+	ci.draw_circle(c, r, UI.ORANGE)
+	ci.draw_circle(c, r * 0.78, UI.GOLD)
+	ci.draw_arc(c, r * 0.5, 0.5, 2.6, 10, UI.ORANGE, 4.0, true)
+
+
+func _say(text: String) -> void:
+	_toast.text = text
+	var tw := create_tween()
+	tw.tween_property(_toast, "modulate:a", 1.0, 0.1)
+	tw.tween_interval(1.3)
+	tw.tween_property(_toast, "modulate:a", 0.0, 0.3)
+
+
+func _refresh_coins() -> void:
+	_coin_label.text = UI.ar_num(SaveData.coins)
+
+
+func _pay(cost: int) -> bool:
+	if _done:
+		return false
+	if not SaveData.spend(cost, not app.get("no_save")):
+		_say("رصيدك لا يكفي")
+		_mascot.react("oops")
+		return false
+	_refresh_coins()
+	return true
 
 
 func _blank(word: String) -> String:
@@ -129,13 +198,14 @@ func _build_grid() -> void:
 		var face := Control.new()
 		face.size = Vector2(_tile, _tile)
 		face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var ch := str(_letters[i])
+		var idx := i
 		var fs := int(_tile * 0.6)
 		var tile_size := _tile
 		face.draw.connect(func():
 			# خط Cairo يهبط بالحرف؛ نرسمه بخط أساس محسوب ليتوسط البلاطة
-			face.draw_string(UI.black(), Vector2(0, tile_size * 0.5 + fs * 0.24), ch, HORIZONTAL_ALIGNMENT_CENTER, tile_size, fs, UI.INK))
+			face.draw_string(UI.black(), Vector2(0, tile_size * 0.5 + fs * 0.24), str(_letters[idx]), HORIZONTAL_ALIGNMENT_CENTER, tile_size, fs, UI.INK))
 		p.add_child(face)
+		_faces.append(face)
 		add_child(p)
 		_tiles.append(p)
 		p.scale = Vector2.ZERO
@@ -297,6 +367,9 @@ func _update_bonus_label() -> void:
 func _accept_bonus(word: String, used: Array) -> void:
 	_bonus_found.append(word)
 	SaveData.add_bonus(not app.get("no_save"))
+	SaveData.earn(2, not app.get("no_save"))
+	_earned_coins += 2
+	_refresh_coins()
 	if SaveData.vibrate:
 		Input.vibrate_handheld(30)
 	_update_bonus_label()
@@ -330,25 +403,76 @@ func _reject(word: String, used: Array) -> void:
 		_hint_label.text = ""
 
 
+func _first_unfound() -> String:
+	for w in _targets:
+		if w not in _found:
+			return w
+	return ""
+
+
 func _use_hint() -> void:
+	var w := _first_unfound()
+	if w == "" or not _pay(COST_HINT):
+		return
+	var p := WordLogic.find_path(_letters, _cols, w)
+	if p.is_empty():
+		return
+	_hints += 1
+	_hint_label.text = "ابدأ من هنا"
+	for k in mini(2, p.size()):
+		var tile := _tiles[p[k]]
+		var tw := create_tween()
+		tw.tween_property(tile, "modulate", Color(1, 0.8, 0.3), 0.25)
+		tw.tween_property(tile, "modulate", Color.WHITE, 0.25)
+		tw.tween_property(tile, "modulate", Color(1, 0.8, 0.3), 0.25)
+		tw.tween_property(tile, "modulate", Color.WHITE, 0.4)
+
+
+## يكشف حرفاً إضافياً من أول كلمة لم تُوجد، في خانتها أعلى الشاشة.
+func _use_reveal() -> void:
+	var w := _first_unfound()
+	if w == "":
+		return
+	var shown: int = _revealed.get(w, 0)
+	if shown >= w.length() - 1:
+		_say("لا مزيد للكشف")
+		return
+	if not _pay(COST_REVEAL):
+		return
+	_hints += 2
+	_revealed[w] = shown + 1
+	var chip := _chips[_targets.find(w)]
+	var parts: Array = []
+	for i in w.length():
+		parts.append(w.substr(i, 1) if i <= shown else "○")
+	chip.text = " ".join(PackedStringArray(parts))
+	chip.add_theme_color_override("font_color", UI.GOLD)
+	_hint_label.text = "حرف مكشوف"
+
+
+func _use_shuffle() -> void:
 	if _done:
 		return
+	var need: Array = []
 	for w in _targets:
-		if w in _found:
-			continue
-		var p := WordLogic.find_path(_letters, _cols, w)
-		if p.is_empty():
-			return
-		_hints += 1
-		_hint_label.text = "ابدأ من هنا"
-		for k in mini(2, p.size()):
-			var tile := _tiles[p[k]]
-			var tw := create_tween()
-			tw.tween_property(tile, "modulate", Color(1, 0.8, 0.3), 0.25)
-			tw.tween_property(tile, "modulate", Color.WHITE, 0.25)
-			tw.tween_property(tile, "modulate", Color(1, 0.8, 0.3), 0.25)
-			tw.tween_property(tile, "modulate", Color.WHITE, 0.4)
+		if w not in _found:
+			need.append(w)
+	for w in _bonus:
+		if w not in _bonus_found:
+			need.append(w)
+	var cand := WordLogic.shuffle_keeping(_letters, _cols, need, _rng)
+	if cand.is_empty():
+		_say("تعذّر الخلط الآن")
 		return
+	if not _pay(COST_SHUFFLE):
+		return
+	_letters = cand
+	for i in _tiles.size():
+		var tile := _tiles[i]
+		var tw := create_tween()
+		tw.tween_property(tile, "scale", Vector2(0.0, 1.0), 0.12)
+		tw.tween_callback(_faces[i].queue_redraw)
+		tw.tween_property(tile, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _burst(pos: Vector2) -> void:
@@ -384,6 +508,10 @@ func _earned_stars() -> int:
 func _show_win() -> void:
 	var earned := _earned_stars()
 	SaveData.record_win(level_id, earned, LevelsDB.count(), not app.get("no_save"))
+	var reward := 8 + earned * 4
+	SaveData.earn(reward, not app.get("no_save"))
+	_earned_coins += reward
+	_refresh_coins()
 	_win_layer.visible = true
 	_win_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	var shade := ColorRect.new()
@@ -414,9 +542,13 @@ func _show_win() -> void:
 		holder.scale = Vector2.ZERO
 		stars.add_child(holder)
 		create_tween().tween_property(holder, "scale", Vector2.ONE, 0.45).set_delay(0.5 + i * 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	var cl := UI.label("+%s عملة" % UI.ar_num(_earned_coins), 52, UI.GOLD)
+	cl.position = Vector2(0, 1010)
+	cl.size = Vector2(1080, 70)
+	_win_layer.add_child(cl)
 	if not _bonus.is_empty():
 		var bl := UI.label("كلمات إضافية: %s من %s" % [UI.ar_num(_bonus_found.size()), UI.ar_num(_bonus.size())], 48, Color(1, 1, 1, 0.85), false)
-		bl.position = Vector2(0, 1085)
+		bl.position = Vector2(0, 1090)
 		bl.size = Vector2(1080, 70)
 		_win_layer.add_child(bl)
 	var has_next := level_id < LevelsDB.count()

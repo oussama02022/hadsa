@@ -38,6 +38,18 @@ func _draw() -> void:
 				draw_line(c + Vector2(cos(a), sin(a)) * g * 0.8, c + Vector2(cos(a), sin(a)) * g * 1.25, ink, r * 0.2, true)
 			draw_circle(c, g, ink)
 			draw_circle(c, g * 0.45, UI.CREAM)
+		"reveal":   # بطاقة حرف مكشوف
+			var a := r * 0.46
+			draw_style_box(UI.pill_style(ink, 10), Rect2(c - Vector2(a, a), Vector2(a * 2, a * 2)))
+			draw_style_box(UI.pill_style(UI.CREAM, 6), Rect2(c - Vector2(a * 0.7, a * 0.7), Vector2(a * 1.4, a * 1.4)))
+			draw_circle(c + Vector2(0, a * 0.1), a * 0.28, UI.ORANGE)
+		"shuffle":
+			var a := r * 0.46
+			draw_line(c + Vector2(-a, -a * 0.5), c + Vector2(a * 0.6, a * 0.5), ink, r * 0.14, true)
+			draw_line(c + Vector2(-a, a * 0.5), c + Vector2(a * 0.6, -a * 0.5), ink, r * 0.14, true)
+			for sgn in [-1.0, 1.0]:
+				var tip := c + Vector2(a, sgn * a * 0.55)
+				draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-a * 0.55, -a * 0.3), tip + Vector2(-a * 0.3, a * 0.5)]), ink)
 		"bulb":
 			var a := r * 0.42
 			draw_circle(c + Vector2(0, -a * 0.2), a, UI.ORANGE)
