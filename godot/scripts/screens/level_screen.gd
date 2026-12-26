@@ -136,11 +136,11 @@ func _build_header(w: int) -> void:
 
 func _helper(kind: String, x: float, cost: int, cb: Callable) -> void:
 	var b := IconBtn.new().setup(kind, 130)
-	b.position = Vector2(x, 1735)
+	b.position = Vector2(x, 1700)
 	b.pressed.connect(cb)
 	add_child(b)
 	var tag := UI.label(UI.ar_num(cost), 34, UI.GOLD)
-	tag.position = Vector2(x, 1868)
+	tag.position = Vector2(x, 1832)
 	tag.size = Vector2(130, 44)
 	add_child(tag)
 
