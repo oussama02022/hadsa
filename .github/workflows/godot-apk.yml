@@ -59,17 +59,22 @@ jobs:
       - name: Import project
         run: godot --headless --path godot --import 2>&1 | tee import.log || true
 
-      - name: Export debug APK
-        env:
-          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/godot/ci/debug.keystore
-          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
-          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+      - name: Export APK (unsigned)
         run: |
           mkdir -p build
-          godot --headless --path godot --export-debug "Android" "$PWD/build/hadsa.apk" 2>&1 | tee export.log
+          godot --headless --path godot --export-debug "Android" "$PWD/build/unsigned.apk" 2>&1 | tee export.log
           ls -la build
-          test -s build/hadsa.apk
-          if grep -E "SCRIPT ERROR|Parse Error|ERROR: .*export" export.log; then echo "export errors"; exit 1; fi
+          test -s build/unsigned.apk
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR: " export.log; then echo "export errors"; exit 1; fi
+
+      - name: Align and sign with the public debug key
+        run: |
+          BT="$ANDROID_HOME/build-tools/35.0.1"
+          "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
+          "$BT/apksigner" sign --ks godot/ci/debug.keystore --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out build/hadsa.apk build/aligned.apk
+          "$BT/apksigner" verify --verbose build/hadsa.apk | head -5
+          rm build/unsigned.apk build/aligned.apk
+          ls -la build
 
       - name: Verify APK contents
         run: |
