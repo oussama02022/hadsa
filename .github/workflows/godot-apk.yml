@@ -32,7 +32,7 @@ jobs:
       - name: Install Godot and export templates
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq unzip libfontconfig1
+          sudo apt-get install -y -qq unzip libfontconfig1 xvfb libgl1-mesa-dri libglx-mesa0 libxcursor1 libxinerama1 libxi6 libxrandr2
           base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
           curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
           curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
@@ -58,6 +58,14 @@ jobs:
 
       - name: Import project
         run: godot --headless --path godot --import 2>&1 | tee import.log || true
+
+      - name: Smoke test the exported pack (desktop, headless)
+        run: |
+          mkdir -p build
+          godot --headless --path godot --export-pack "Android" "$PWD/build/smoke.pck" 2>&1 | tail -5
+          xvfb-run -a godot --rendering-driver opengl3 --main-pack build/smoke.pck --quit-after 240 2>&1 | tee smoke.log || true
+          echo "---- smoke log ----"; cat smoke.log | head -60
+          rm -f build/smoke.pck
 
       - name: Export APK (unsigned)
         run: |
