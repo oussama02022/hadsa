@@ -70,7 +70,7 @@ func _grad(stops: Array, at: Array, t: float) -> Color:
 	t = clampf(t, 0.0, 1.0)
 	for i in range(at.size() - 1):
 		if t <= at[i + 1]:
-			var k := (t - at[i]) / (at[i + 1] - at[i])
+			var k: float = (float(t) - float(at[i])) / (float(at[i + 1]) - float(at[i]))
 			return (stops[i] as Color).lerp(stops[i + 1], k)
 	return stops[stops.size() - 1]
 
