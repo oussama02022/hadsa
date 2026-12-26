@@ -70,7 +70,7 @@ static func reset_progress(persist := true) -> void:
 
 
 ## للاختبارات: يعيد القراءة من الملف.
-static func reload() -> void:
+static func reload_from_disk() -> void:
 	_loaded = false
 	unlocked = 1
 	stars = {}
