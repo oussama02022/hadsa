@@ -62,8 +62,10 @@ func _initialize() -> void:
 	SaveData.path = "user://test_save.json"
 	SaveData.set_state(5, {"1": 3})
 	SaveData.vibrate = false
-	SaveData.save()
+	var saved := SaveData.save()
+	print("save ok=", saved, " path=", ProjectSettings.globalize_path(SaveData.path), " exists=", FileAccess.file_exists(SaveData.path))
 	SaveData.reload()
+	print("after reload unlocked=", SaveData.unlocked, " stars1=", SaveData.stars_of(1), " vib=", SaveData.vibrate)
 	_check(SaveData.unlocked == 5 and SaveData.stars_of(1) == 3 and not SaveData.vibrate, "save round trip incl. vibrate")
 	SaveData.reset_progress(false)
 	_check(SaveData.unlocked == 1 and SaveData.total_stars() == 0, "reset progress")

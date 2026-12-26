@@ -25,10 +25,15 @@ static func load_data() -> void:
 		sound = bool(d.get("sound", true))
 
 
-static func save() -> void:
+static func save() -> bool:
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound}))
+	if f == null:
+		push_warning("SaveData: cannot open %s (error %d)" % [path, FileAccess.get_open_error()])
+		return false
+	f.store_string(JSON.stringify({"unlocked": unlocked, "stars": stars, "vibrate": vibrate, "sound": sound}))
+	f.close()
+	return true
 
 
 ## للاختبارات ولقطات الشاشة: حالة معروفة بلا ملف.
