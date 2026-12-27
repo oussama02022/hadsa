@@ -12,6 +12,10 @@
 
 ## السجل
 
+### 2026-12-27 — نظام الحركة (Easing/Tween/Timeline/Spring)
+- `domain/motion`: `Easings` (Linear/InQuad/OutQuad/InOutQuad/OutCubic/OutBack/OutBounce/OutElastic)، `Tween` (تأخير ومدة)، `Timeline` (then/with/wait، ومع reduceMotion تُرجع القيم النهائية فورًا)، `Spring` (خطوات ثابتة صغيرة فنتيجة حتمية). كلها Kotlin نقي بلا Compose. اختبارات `MotionTest`.
+- لم يُضف قسم في ساحة التجربة بعد (يأتي مع طبقة العرض). مبنية بـCI فقط.
+
 ### 2026-12-27 — ساحة التجربة (Playground)
 - `ui/debug/PlaygroundScreen`: قسم لكل نظام نواة (Rng بالبذرة، EventBus، الحفظ والإعدادات). تُفتح في نسخة debug: اضغط مطوّلًا على لافتة الشاشة الرئيسية ← لوحة المعايرة ← زر «ساحة التجربة».
 - كل نظام جديد يضيف قسمًا هنا قبل أن يُعتمد (خطة الأنظمة، شرط القبول).
