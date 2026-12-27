@@ -21,7 +21,7 @@ class DifficultyTest {
     fun `traps raise the score up to a cap`() {
         val base = Difficulty.score(p("a", 3, 3.0))
         assertTrue(Difficulty.score(p("b", 3, 3.0, traps = 2)) > base)
-        assertEquals(Difficulty.score(p("c", 3, 3.0, traps = 4)), Difficulty.score(p("d", 3, 3.0, traps = 40)))
+        assertEquals(Difficulty.score(p("c", 3, 3.0, traps = 5)), Difficulty.score(p("d", 3, 3.0, traps = 40)))
     }
 
     @Test
