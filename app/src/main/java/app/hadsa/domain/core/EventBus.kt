@@ -16,8 +16,9 @@ class EventBus {
 
     private val entries = mutableListOf<Entry>()
 
+    @Suppress("UNCHECKED_CAST")
     fun <E : Any> on(type: Class<E>, handler: (E) -> Unit): Subscription {
-        val e = Entry(type) { ev -> @Suppress("UNCHECKED_CAST") handler(ev as E) }
+        val e = Entry(type) { ev -> handler(ev as E) }
         entries.add(e)
         return Subscription {
             e.active = false
