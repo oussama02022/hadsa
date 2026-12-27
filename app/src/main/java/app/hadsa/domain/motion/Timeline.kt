@@ -35,7 +35,7 @@ class Timeline private constructor(private val entries: List<Entry>) {
 
         /** يبدأ بعد انتهاء كل ما سبق. */
         fun then(key: String, tween: Tween): Builder {
-            val start = list.maxOfOrNull { it.startMs + it.tween.totalMs } ?: 0L
+            val start = maxOf(cursor, list.maxOfOrNull { it.startMs + it.tween.totalMs } ?: 0L)
             list.add(Entry(key, start, tween))
             lastStart = start
             cursor = start + tween.totalMs
