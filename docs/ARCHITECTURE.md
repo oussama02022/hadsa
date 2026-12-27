@@ -1,36 +1,27 @@
-# البنية (Godot)
+# البنية (Kotlin + Jetpack Compose)
 
-```
-godot/
-  project.godot            1080x1920، keep_width، GL Compatibility
-  export_presets.cfg       Android (APK debug يُوقَّع في CI)
-  scenes/main.tscn         جذر التطبيق → scripts/app.gd
-  scripts/
-    app.gd                 مبدّل الشاشات + تجميع الأخطاء للنسخ التجريبية
-    game_screen.gd         أساس الشاشات
-    screens/               splash, menu, world_map, level_screen
-    widgets/               big_button, icon_btn, level_node, scenery
-    ui.gd                  ألوان وخطوط وأدوات رسم
-    word_logic.gd          منطق نقي: جيران، مسارات، بحث
-    levels_db.gd           قراءة data/levels.json
-    save_data.gd           التقدم المحفوظ
-    mascot.gd              الشخصية
-    boot_logger.gd         أخطاء على الشاشة (debug)
-  data/levels.json         مراحل (يُولَّد بـ tools/make_levels.py)
-  tests/run_tests.gd       اختبارات headless
-  tools/screenshot.gd      لقطات CI
-  tools/make_levels.py     مولّد مراحل مؤقت (سيحل محله مولّد P2)
-  ci/debug.keystore        مفتاح debug عام (ليس سراً)
-```
+## الموجود الآن في `app/src/main/java/app/hadsa/`
+- `domain/` منطق نقي بلا واجهة، وله اختبارات في `app/src/test/java/app/hadsa/` (مثل `domain/scene/*Logic.kt`).
+- `ui/scene/` مشاهد Compose، يسجّلها `SceneRegistry` وتُدرَج في `assets/scenes.json`.
+- `data/` قراءة المراحل (JSON) وحفظ التقدم. المراحل في `app/src/main/assets/levels/` ويفحصها `tools/validate_levels`.
+- الأصول المرسومة في `art/library` وتُصدَّر بـ`tools/art_pipeline` إلى `res/drawable-nodpi`.
 
-## المبادئ
-- **الشاشات تُبنى بالكود** (ملف `.tscn` الوحيد صغير). كل شاشة `GameScreen` فيها `setup(args)` و`app.go("اسم", {...})`.
-- **المنطق النقي** في ملفات بلا واجهة (مثل `word_logic.gd`) ويُختبر في headless.
-- **البيانات** في JSON، تُقرأ عبر `LevelsDB`. صيغة المرحلة الحالية: `{id, world, cols, rows, letters[], targets[]}`. سيتوسّع في P2 (كلمات إضافية، قيود، نوع المرحلة `kind`).
-- **الإطار 1080×1920 ثابت** يتوسط الشاشة الأطول. الخلفيات تمتد خارجه.
-- **اللمس:** أحداث الفأرة (محاكاة اللمس مفعّلة افتراضياً). السحب على الخريطة يميّز النقر من التمرير بعتبة 22px.
-- أخطاء `SCRIPT ERROR` تُفشل CI.
+## الهدف: وحدات قابلة لإعادة الاستعمال
+كل نظام وحدة مستقلة: واجهة صغيرة موثّقة، اختبارات، مثال استعمال، لا اعتماد على مرحلة بعينها. الاتجاه المسموح للاعتماد: `core` ← `input` ← `puzzle-api` ← `mechanics`/`words` ← `content`/`app`.
 
-## نقاط معروفة
-- خط Cairo يهبط بالحرف: حروف البلاطات تُرسم بخط أساس محسوب (`level_screen.gd`).
-- `Label` لا يتوسط الحروف العربية رأسياً بدقة، فاستعمل `draw_string` عند الحاجة لتوسّط دقيق.
+| الطبقة | ما فيها |
+|---|---|
+| core | Rng بالبذرة، Clock قابلة للإيقاف، EventBus، حفظ، إعدادات، تعريب RTL |
+| input | لمس موحّد (نقر، سحب، مسار)، اختبار إصابة بحد أدنى 48dp، مستشعرات |
+| puzzle-api | عقد الأحجية: init، onInput، update، status، hints؛ ردود الفعل؛ التلميحات؛ بوابة العدالة |
+| mechanics | سحب وإفلات، مسار شبكة، بطاقات، فيزياء خفيفة، قرص ومنزلق، عدّ، مرآة… |
+| words | تطبيع العربية، قاموس، مولّد شبكات بحل وحيد |
+| ui-kit | طبقات المشهد، Tween/Spring/Timeline، جسيمات، انتقالات، شخصية التميمة |
+| quality | مدقّق المراحل، لاعب آلي لعدالة الحل، لقطات Golden |
+
+الخطة التفصيلية بالعقود وشروط القبول عند المالك في وثيقة «خطة بناء المنصّة».
+
+## قواعد
+- المنطق النقي لا يستورد Compose ولا أندرويد.
+- الرسم والحركة في ui فقط، ويحترمان «تقليل الحركة».
+- لا يجوز لنظام أن يعرف شيئًا عن مرحلة محددة؛ السلوك كله من إعدادات JSON.
