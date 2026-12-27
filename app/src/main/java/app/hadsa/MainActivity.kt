@@ -60,6 +60,7 @@ import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
 import app.hadsa.ui.debug.LoadProblemsBanner
+import app.hadsa.ui.debug.PlaygroundScreen
 import app.hadsa.ui.debug.TuningScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -114,6 +115,7 @@ class MainActivity : AppCompatActivity() {
                         mutableStateOf(Screen.HOME)
                     }
                     var startIndex by rememberSaveable { mutableStateOf(RESUME) }
+                    var showPlayground by rememberSaveable { mutableStateOf(false) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
 
                     // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
@@ -186,11 +188,16 @@ class MainActivity : AppCompatActivity() {
                                     onBack = { screen = Screen.HOME },
                                 )
                                 Screen.TUNING -> if (BuildConfig.DEBUG) {
-                                    TuningScreen(
-                                        profile = hapticProfile,
-                                        onProfileChange = { hapticProfile = it },
-                                        onBack = { screen = Screen.HOME },
-                                    )
+                                    if (showPlayground) {
+                                        PlaygroundScreen(onBack = { showPlayground = false })
+                                    } else {
+                                        TuningScreen(
+                                            profile = hapticProfile,
+                                            onProfileChange = { hapticProfile = it },
+                                            onBack = { screen = Screen.HOME },
+                                            onOpenPlayground = { showPlayground = true },
+                                        )
+                                    }
                                 }
                                 Screen.MAP -> if (levelsLoaded) {
                                     LevelMapScreen(
