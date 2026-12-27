@@ -12,6 +12,10 @@
 
 ## السجل
 
+### 2026-12-27 — نواة الأنظمة (2): حفظ بإصدار وإعدادات
+- `KeyValueStore` (+`MemoryStore`)، `VersionedSave` (ترحيل خطوة خطوة؛ التالف أو الأحدث من التطبيق يُنقل إلى `backup.*` بلا انهيار)، `GameSettings` (قيم افتراضية وتحمّل القيم الخاطئة). اختبارات `SaveSettingsTest`.
+- لم يُربط بعد بـ`SettingsRepository`/`ProgressRepository` الحاليين (تنفيذ SharedPreferences لاحقًا).
+
 ### 2026-12-27 — نواة الأنظمة (1): Rng وClock وEventBus
 - `app/.../domain/core/`: `Rng` (SplitMix64 بالبذرة، shuffled، fork)، `Clock` (+`SystemClock`/`ManualClock`)، `EventBus` (مستمعون بنوع، إلغاء آمن أثناء التسليم)، `GameEvent`.
 - اختبارات في `CoreFoundationTest`. مبنية بـCI فقط، لم تُجرَّب على هاتف.
