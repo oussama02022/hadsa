@@ -61,4 +61,18 @@
     <string name="loading_tip_8">ليس كل ما يلفت النظر هو الجواب.</string>
     <string name="play_game">ابدأ اللعبة</string>
     <string name="exit_button">خروج</string>
+    <string name="playground_title">ساحة التجربة (debug)</string>
+    <string name="playground_open">ساحة التجربة</string>
+    <string name="playground_rng">المولّد العشوائي بالبذرة</string>
+    <string name="playground_seed">البذرة: %1$d</string>
+    <string name="playground_rng_hint">نفس البذرة تعطي نفس الأرقام والترتيب دائمًا.</string>
+    <string name="playground_bus">ناقل الأحداث</string>
+    <string name="playground_bus_counts">لمسات: %1$d · تلميحات: %2$d · مستمعون: %3$d</string>
+    <string name="playground_emit_touch">أرسل لمسة</string>
+    <string name="playground_emit_hint">أرسل تلميحًا</string>
+    <string name="playground_save">الحفظ والإعدادات</string>
+    <string name="playground_sound">الصوت</string>
+    <string name="playground_haptics">الاهتزاز</string>
+    <string name="playground_reduce">تقليل الحركة</string>
+    <string name="playground_reloaded">بعد إعادة التحميل: %1$s</string>
 </resources>

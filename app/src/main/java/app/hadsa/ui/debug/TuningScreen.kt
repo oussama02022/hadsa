@@ -34,6 +34,7 @@ fun TuningScreen(
     profile: HapticProfile,
     onProfileChange: (HapticProfile) -> Unit,
     onBack: () -> Unit,
+    onOpenPlayground: () -> Unit,
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
@@ -94,6 +95,9 @@ fun TuningScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
-        OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            OutlinedButton(onClick = onOpenPlayground) { Text(stringResource(R.string.playground_open)) }
+            OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
+        }
     }
 }
