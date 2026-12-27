@@ -4,9 +4,8 @@
 
 > **تعمل على المشروع؟ ابدأ من [`AGENTS.md`](AGENTS.md) ثم [`docs/INDEX.md`](docs/INDEX.md).**
 
-- الرؤية: [`docs/VISION.md`](docs/VISION.md)
 - الخطة: [`docs/PLAN.md`](docs/PLAN.md)
-- المهام: [`docs/BACKLOG.md`](docs/BACKLOG.md)
+- الخطة الوحيدة: [`docs/PLAN.md`](docs/PLAN.md)
 - التسليم: [`docs/HANDOFF.md`](docs/HANDOFF.md)
 - طلبات الصور: [`docs/ART_REQUESTS.md`](docs/ART_REQUESTS.md)
 
