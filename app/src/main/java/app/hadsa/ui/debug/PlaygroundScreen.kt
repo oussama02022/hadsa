@@ -51,6 +51,9 @@ fun PlaygroundScreen(onBack: () -> Unit) {
         RngSection()
         BusSection()
         SaveSection()
+        MotionSection()
+        ParticlesSection()
+        PuzzlesSection()
         OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
     }
 }
