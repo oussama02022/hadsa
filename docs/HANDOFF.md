@@ -12,6 +12,10 @@
 
 ## السجل
 
+### 2026-12-27 — نظام الإدخال (إيماءات وهدف لمس)
+- `domain/input`: `GestureRecognizer` (down/move/up/tick ← Tap وLongPress وDrag وSwipe، بزمن مُمرَّر وإصبع واحد)، `HitTest` (يوسّع الأهداف الصغيرة إلى 48dp ويختار الأقرب مركزًا عند التداخل). Kotlin نقي. اختبارات `InputTest`.
+- لم يُربط بعد بشاشة حقيقية ولا قسم ساحة التجربة؛ بـCI فقط.
+
 ### 2026-12-27 — نظام الحركة (Easing/Tween/Timeline/Spring)
 - `domain/motion`: `Easings` (Linear/InQuad/OutQuad/InOutQuad/OutCubic/OutBack/OutBounce/OutElastic)، `Tween` (تأخير ومدة)، `Timeline` (then/with/wait، ومع reduceMotion تُرجع القيم النهائية فورًا)، `Spring` (خطوات ثابتة صغيرة فنتيجة حتمية). كلها Kotlin نقي بلا Compose. اختبارات `MotionTest`.
 - لم يُضف قسم في ساحة التجربة بعد (يأتي مع طبقة العرض). مبنية بـCI فقط.
