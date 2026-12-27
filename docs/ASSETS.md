@@ -41,3 +41,10 @@
 **الاستعمال الفعلي حتى الآن:** خط Cairo فقط (السطر الأخير).
 
 | خط Cairo (Regular/Bold/Black) | `app/src/main/res/font/cairo_*.ttf` | مصدره `art/library/vendor/fonts/Cairo` (Google Fonts) | OFL 1.1 (لا تلزم الإشارة، `OFL.txt` محفوظ في المكتبة) | واجهة كاملة + عناوين المشاهد |
+
+## دفعة C من ChatGPT (2026-12-27)
+| الأصل | المسار | المصدر | الرخصة/الملكية |
+|---|---|---|---|
+| خلفيات عمودية (صحراء، واحة، سوق، غرف، فوز) | `art/library/bg/bg_desert_*`, `bg_oasis_*`, `bg_souk_*`, `bg_attic`, `bg_study_night`, `bg_kitchen`, `bg_workshop_gears`, `bg_night_path`, `bg_victory_*` | ولّدها المالك بـChatGPT | ملك المالك؛ لا تُشحن في التطبيق قبل التصدير |
+| أيقونة وصورة المتجر | `art/library/store/app_icon_lightbulb.webp`, `feature_graphic_lightbulb.webp` | ChatGPT | ملك المالك |
+| أغراض وواجهة وشخصية مقصوصة | `art/library/props_c/*` | ChatGPT | ملك المالك |
