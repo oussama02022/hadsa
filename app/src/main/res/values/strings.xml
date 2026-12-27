@@ -75,4 +75,16 @@
     <string name="playground_haptics">Haptics</string>
     <string name="playground_reduce">Reduce motion</string>
     <string name="playground_reloaded">After reload: %1$s</string>
+    <string name="playground_motion">Motion (easing)</string>
+    <string name="playground_play">Play</string>
+    <string name="playground_particles">Particles (tap the area)</string>
+    <string name="playground_particles_count">Alive: %1$d of %2$d</string>
+    <string name="playground_puzzles">Playable puzzle engines</string>
+    <string name="playground_status_playing">Playing</string>
+    <string name="playground_status_solved">Solved</string>
+    <string name="playground_status_failed">Failed</string>
+    <string name="playground_toggle">Lights 4x4 (turn all off)</string>
+    <string name="playground_slide">Slide 3x3 (order 1..8)</string>
+    <string name="playground_sequence">Sequence (find the order)</string>
+    <string name="playground_restart">Restart</string>
 </resources>
