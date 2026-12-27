@@ -1,6 +1,6 @@
 # AGENTS.md — تعليمات لأي وكيل يعمل على حدسة
 
-**حدسة | Hadsa**: لعبة كلمات عربية **كبيرة** للهواتف (سحب حروف + ألغاز حدس غريبة + ألغاز لغوية عميقة، عوالم على خريطة، مئات المراحل). المحرك: **Godot 4.7.2** في مجلد `godot/`. مشروع Kotlin القديم (`app/`) **مجمَّد** ولا يُبنى عليه.
+**حدسة | Hadsa**: لعبة كلمات عربية **كبيرة** للهواتف (سحب حروف + ألغاز حدس غريبة + ألغاز لغوية عميقة، عوالم على خريطة، مئات المراحل). المحرك: **Kotlin + Jetpack Compose** في مجلد `app/` (قرار المالك 2026-12-27، D7). مشروع Godot (`godot/`) **مجمَّد** ولا يُبنى عليه ولا يُحذف دون طلب صريح.
 
 أمر المالك (2026-12-26): **لعبة كبيرة لا أفكار أطفال**، بتصاميم كبيرة. الصور التي تلزم أي واجهة أو تصميم **تُكتب في `docs/ART_REQUESTS.md`** وأي وكيل يرسلها للمالك عند التراكم. المالك لا يبرمج ولا يثبّت شيئاً: كل شيء يُبنى ويُختبر عبر CI.
 
@@ -25,11 +25,10 @@
 
 ## أوامر مفيدة
 ```
-python3 godot/tools/make_levels.py          # يولّد godot/data/levels.json (مؤقت حتى C-04)
-git fetch origin godot-screens:refs/remotes/origin/godot-screens -f
-git archive origin/godot-screens latest | tar -x -C /tmp/shots   # لقطات CI
+python3 tools/validate_levels/validate_levels.py   # فاحص المراحل (Kotlin)
+python3 -m pytest tools/validate_levels -q
 ```
-CI: `.github/workflows/godot.yml` (اختبارات + لقطات) و`godot-apk.yml` (APK يُنشر في إصدار `apk-latest`).
+CI: `.github/workflows/android-ci.yml` (تجميع واختبارات Kotlin). مسارات Godot القديمة مجمَّدة.
 
 ## إن كنت في شك
 اقرأ `docs/INDEX.md`، اكتب سؤالاً في `HANDOFF.md`، واختر كرتاً لا يعتمد على الجواب.
