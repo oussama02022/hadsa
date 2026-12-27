@@ -1,7 +1,7 @@
 # طريقة العمل
 
 ## قبل أي عمل
-1. `AGENTS.md` ثم `docs/PLAN.md` ثم `docs/HANDOFF.md` ثم `docs/BACKLOG.md`.
+1. `AGENTS.md` ثم `docs/PLAN.md` ثم `docs/HANDOFF.md` .
 2. اختر **كرتاً واحداً** جاهزاً في مسارك واكتب في HANDOFF أنك أخذته.
 
 ## الفروع وPR

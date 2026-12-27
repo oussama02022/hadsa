@@ -11,6 +11,7 @@ captures/
 # أسرار — لا تُرفع أبداً
 *.jks
 *.keystore
+!app/debug.keystore
 keystore.properties
 google-services.json
 service-account*.json

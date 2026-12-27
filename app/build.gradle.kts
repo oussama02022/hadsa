@@ -12,8 +12,24 @@ android {
         applicationId = "app.hadsa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0-alpha"
+        // رقم تشغيل CI يرتفع في كل بناء، فيُقبل التحديث فوق النسخة السابقة ويُعرف أي بناء هذا.
+        val run = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        val sha = System.getenv("GITHUB_SHA")?.take(7) ?: "local"
+        versionCode = run
+        versionName = "0.1.0-alpha.$run"
+        buildConfigField("String", "BUILD_ID", "\"#$run · $sha\"")
+    }
+
+    // مفتاح debug ثابت (كلمة السر المعروفة «android»، لا قيمة له سوى توقيع نسخ التجربة).
+    // بدونه يولّد كل بناء CI مفتاحاً جديداً ويرفض أندرويد التحديث فوق النسخة المثبّتة.
+    // لا يُستعمل أبداً للإصدار الحقيقي.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
