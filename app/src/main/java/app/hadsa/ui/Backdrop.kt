@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.hadsa.domain.generateStars
+import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.ui.theme.HadsaColors
 import kotlin.math.PI
 import kotlin.math.sin
@@ -30,12 +31,14 @@ fun StarField(modifier: Modifier = Modifier.fillMaxSize(), count: Int = 70, seed
     val stars = remember(count, seed) { generateStars(count, seed) }
     val transition = rememberInfiniteTransition(label = "stars")
     // دورة واحدة كل 6 ثوانٍ؛ سرعات النجوم أعداد صحيحة فتتكرر الحركة بسلاسة.
-    val phase by transition.animateFloat(
+    val animatedPhase by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Restart),
         label = "starPhase",
     )
+    // «تقليل الحركة»: سماء ثابتة بلا وميض.
+    val phase = if (LocalReduceMotion.current) 0.3f else animatedPhase
     Canvas(modifier) {
         stars.forEach { s ->
             val twinkle = 0.5f + 0.5f * sin(phase * 2f * PI.toFloat() * s.speed + s.phase)
@@ -88,12 +91,13 @@ fun FloatingGlyphs(modifier: Modifier = Modifier.fillMaxSize()) {
     }
     val transition = rememberInfiniteTransition(label = "glyphs")
     // دورة 24 ثانية؛ السرعات أعداد صحيحة فتعود كل رمز إلى مكانه عند نهاية الدورة بسلاسة.
-    val t by transition.animateFloat(
+    val animatedT by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(24000, easing = LinearEasing), RepeatMode.Restart),
         label = "glyphT",
     )
+    val t = if (LocalReduceMotion.current) 0.3f else animatedT
     Canvas(modifier) {
         items.forEachIndexed { i, s ->
             val y = ((s.y - t * s.speed) % 1f + 1f) % 1f
