@@ -126,4 +126,7 @@
     <string name="playground_dialog_body">Both buttons are 64dp tall; tapping outside closes it.</string>
     <string name="playground_dialog_ok">OK</string>
     <string name="playground_dialog_cancel">Cancel</string>
+    <string name="playground_input">Input: gestures and touch targets</string>
+    <string name="playground_input_hint">Tap, long-press, drag or swipe inside the box. Try tapping near (not on) the small dots: targets grow to 48dp.</string>
+    <string name="playground_input_hit">Last target hit: %1$s</string>
 </resources>
