@@ -47,6 +47,7 @@ import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
 import app.hadsa.domain.LoadReport
 import app.hadsa.ui.ComingSoonScreen
+import app.hadsa.ui.screenTransition
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
@@ -63,6 +64,7 @@ import app.hadsa.ui.SettingsScreen
 import app.hadsa.ui.debug.LoadProblemsBanner
 import app.hadsa.ui.debug.PlaygroundScreen
 import app.hadsa.ui.debug.TuningScreen
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
@@ -164,7 +166,12 @@ class MainActivity : AppCompatActivity() {
                         LocalHapticProfile provides hapticProfile,
                     ) {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-                            when (screen) {
+                            AnimatedContent(
+                                targetState = screen,
+                                transitionSpec = { screenTransition(reduceMotion) },
+                                label = "screen",
+                            ) { target ->
+                            when (target) {
                                 Screen.PICKER -> Unit // لم يعد موجوداً: العربية فقط (يُحوَّل إلى HOME أدناه)
                                 Screen.HOME -> HomeScreen(
                                     coins = progress?.coins,
@@ -228,6 +235,7 @@ class MainActivity : AppCompatActivity() {
                                         )
                                     }
                                 }
+                            }
                             }
                             // شاشة التحميل (أقل من 5 ثوانٍ) فوق كل شيء ثم تتلاشى؛ لا تتكرر بعد تدوير الشاشة.
                             var introDone by rememberSaveable { mutableStateOf(false) }
