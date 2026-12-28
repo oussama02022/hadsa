@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.IntSize
 import app.hadsa.domain.Level
 import app.hadsa.domain.TouchLogic
 import app.hadsa.domain.TouchPuzzleState
+import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.domain.onTap
 import app.hadsa.domain.revealHint
 
@@ -39,10 +40,11 @@ fun TouchPuzzleScreen(
     val image = rememberLevelImage(level.asset)
     val pulseScale by rememberGlowPulse()
     val appear = remember { Animatable(1f) }
+    val reduceMotion = LocalReduceMotion.current
     LaunchedEffect(state.lastTap) {
         if (state.lastTap != null) {
             appear.snapTo(0.3f)
-            appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
+            if (!reduceMotion) appear.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy)) else appear.snapTo(1f)
         }
     }
 

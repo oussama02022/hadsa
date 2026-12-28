@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import app.hadsa.domain.scene.MascotLook
+import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.domain.scene.MascotMood
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -81,12 +82,14 @@ fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp, mood: MascotMo
     // التركيب بالإحداثيات المطلقة، فنثبّت الاتجاه كي لا ينقلب في RTL.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         val clock = rememberInfiniteTransition(label = "mascot")
-        val t by clock.animateFloat(
+        val animatedT by clock.animateFloat(
             initialValue = 0f,
             targetValue = 1f,
             animationSpec = infiniteRepeatable(tween(3000, easing = LinearEasing), RepeatMode.Restart),
             label = "t",
         )
+        // «تقليل الحركة»: وضعية ثابتة (لا يُقرأ الزمن فلا تُرسم إطارات متتالية).
+        val t = if (LocalReduceMotion.current) 0.25f else animatedT
         val tau = 2f * PI.toFloat()
         val bob = sin(t * tau) * 0.012f * bobK
         val glow = (0.85f + 0.15f * sin(t * tau * 2f)) * bulbK
