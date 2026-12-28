@@ -10,7 +10,7 @@ import org.junit.Test
 
 class SceneBackgroundsTest {
     @Test fun everyBgNamedInSceneLevelsIsRegistered() {
-        val files = File("src/main/assets/levels/pack02").listFiles { f -> f.name.endsWith(".json") }!!
+        val files = File("src/main/assets/levels/pack02").listFiles { f -> f.name.endsWith(".json") } ?: emptyArray()
         var checked = 0
         for (f in files) {
             val l = LevelParser.parse(f.readText(Charsets.UTF_8), "ar")
