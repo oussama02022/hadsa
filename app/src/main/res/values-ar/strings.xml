@@ -126,4 +126,7 @@
     <string name="playground_dialog_body">الزران بارتفاع 64dp، والضغط خارج الحوار يغلقه.</string>
     <string name="playground_dialog_ok">حسنًا</string>
     <string name="playground_dialog_cancel">إلغاء</string>
+    <string name="playground_input">الإدخال: الإيماءات وأهداف اللمس</string>
+    <string name="playground_input_hint">المس أو اضغط مطوّلاً أو اسحب داخل المربع. جرّب لمس ما حول النقاط الصغيرة لا عليها: الهدف يتسع إلى 48dp.</string>
+    <string name="playground_input_hit">آخر هدف أصبتَه: %1$s</string>
 </resources>
