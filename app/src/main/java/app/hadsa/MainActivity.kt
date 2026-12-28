@@ -46,6 +46,7 @@ import app.hadsa.data.SettingsRepository
 import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
 import app.hadsa.domain.LoadReport
+import app.hadsa.ui.ComingSoonScreen
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
@@ -199,7 +200,9 @@ class MainActivity : AppCompatActivity() {
                                         )
                                     }
                                 }
-                                Screen.MAP -> if (levelsLoaded) {
+                                Screen.MAP -> if (levelsLoaded && levels.isEmpty()) {
+                                    ComingSoonScreen(onBack = { screen = Screen.HOME })
+                                } else if (levelsLoaded) {
                                     LevelMapScreen(
                                         levels = levels,
                                         progress = progress ?: Progress(),
@@ -212,7 +215,9 @@ class MainActivity : AppCompatActivity() {
                                 }
                                 Screen.PLAY -> {
                                     // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
-                                    if (startIndex != RESUME && levels.isNotEmpty()) {
+                                    if (levelsLoaded && levels.isEmpty()) {
+                                        ComingSoonScreen(onBack = { screen = Screen.HOME })
+                                    } else if (startIndex != RESUME && levels.isNotEmpty()) {
                                         PlayScreen(
                                             levels = levels,
                                             startIndex = startIndex,

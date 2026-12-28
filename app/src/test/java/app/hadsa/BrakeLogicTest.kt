@@ -41,12 +41,4 @@ class BrakeLogicTest {
         assertTrue(BrakeLogic.slowdown(s, 350L) in 0.4..0.6)
     }
 
-    @Test fun realLevelParses() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s009.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("brake_button", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = BrakeSpec.from(l.scene!!.params)
-        assertTrue(sp.buttonR >= 0.055)
-        assertTrue(sp.orbit - sp.dotR * 1.4 > sp.buttonR)
-    }
 }

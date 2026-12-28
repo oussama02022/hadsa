@@ -120,9 +120,10 @@ def test_invalid_json(tmp_path):
     assert any("JSON غير صالح" in e for errs_ in report.values() for e in errs_)
 
 
-def test_no_levels(tmp_path):
+def test_no_levels_is_allowed(tmp_path):
+    # قرار المالك 2026-12-28: اللعبة بلا مراحل مؤقتًا؛ ليس خطأً.
     (tmp_path / "levels").mkdir()
-    assert v.validate_assets(tmp_path)["(levels)"]
+    assert not any(v.validate_assets(tmp_path).values())
 
 
 # ---------------------------------------------------------------- الفاحص v1.1 (T-114)

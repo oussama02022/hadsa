@@ -87,4 +87,6 @@
     <string name="playground_slide">Slide 3x3 (order 1..8)</string>
     <string name="playground_sequence">Sequence (find the order)</string>
     <string name="playground_restart">Restart</string>
+    <string name="coming_soon_title">Coming soon</string>
+    <string name="coming_soon_body">New puzzles are being built.</string>
 </resources>

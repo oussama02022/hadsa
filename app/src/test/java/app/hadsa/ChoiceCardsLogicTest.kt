@@ -75,22 +75,4 @@ class ChoiceCardsLogicTest {
         assertEquals(5, ChoiceCardsLogic.typed("مرحبا", 10_000))
     }
 
-    @Test fun realChoiceLevelsAreWellFormed() {
-        val dir = File("src/main/assets/levels/pack02")
-        val files = dir.listFiles { f -> f.name.endsWith(".json") }!!.sortedBy { it.name }
-        var found = 0
-        for (f in files) {
-            val l = LevelParser.parse(f.readText(Charsets.UTF_8), "ar")
-            if (l.scene?.id != "choice_cards") continue
-            found++
-            val s = ChoiceSpec.from(l.scene!!.params)
-            assertEquals(3, l.text.hints.size)
-            assertTrue("${f.name} فيها نص لكل خيار", s.labels.all { it.isNotBlank() })
-            assertTrue("${f.name} تعليق لكل خيار خاطئ",
-                s.reactions.withIndex().all { (i, r) -> i == s.correct || r.isNotBlank() })
-            assertTrue("${f.name} تعليق فوز", s.win.isNotBlank())
-            assertEquals("أسماء الخيارات لا تتكرر", s.labels.size, s.labels.toSet().size)
-        }
-        assertTrue("لا مراحل choice_cards", found >= 2)
-    }
 }

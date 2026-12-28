@@ -79,10 +79,4 @@ class BalanceLogicTest {
         assertTrue(0 !in st.left && 0 in st.right)
     }
 
-    @Test fun realLevelParses() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s015.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("coin_balance", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        assertEquals(9, BalanceSpec.from(l.scene!!.params).coins)
-    }
 }

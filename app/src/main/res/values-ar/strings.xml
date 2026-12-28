@@ -87,4 +87,6 @@
     <string name="playground_slide">انزلاق 3×3 (رتّب 1..8)</string>
     <string name="playground_sequence">تسلسل (اعثر على الترتيب)</string>
     <string name="playground_restart">ابدأ من جديد</string>
+    <string name="coming_soon_title">قريبًا</string>
+    <string name="coming_soon_body">نبني مراحل جديدة أفضل.</string>
 </resources>

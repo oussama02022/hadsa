@@ -40,14 +40,4 @@ class LensLogicTest {
         assertFalse(LensLogic.anyCovered(lx, ly, s, a))
     }
 
-    @Test fun realLevelParsesAndIsConsistent() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s008.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("lying_lens", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = LensSpec.from(l.scene!!.params)
-        assertTrue(sp.deceives)
-        assertTrue(sp.bigR >= 0.055 && sp.smallR >= 0.055)
-        val (lx, ly) = LensLogic.clampLens(0.5, 5.0)
-        assertFalse(LensLogic.anyCovered(lx, ly, sp, l.aspect))
-    }
 }

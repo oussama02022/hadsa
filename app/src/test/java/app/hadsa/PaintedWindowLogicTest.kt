@@ -43,15 +43,4 @@ class PaintedWindowLogicTest {
         assertEquals(0f, PaintedWindowLogic.tiltDeg(0.0), 0f)
     }
 
-    @Test fun realLevelParsesAndHandleTouchable() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s007.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("painted_window", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = PaintedWindowSpec.from(l.scene!!.params)
-        assertTrue(sp.handleR >= 0.055)
-        assertTrue(sp.cx - sp.pw / 2 >= 0.0 && sp.cx + sp.pw / 2 <= 1.0)
-        // يمكن كشف المقبض داخل حدود السحب المسموحة بالاتجاهين.
-        assertTrue(PaintedWindowLogic.handleUncovered(sp, -PaintedWindowLogic.MAX_DX, 0.0, l.aspect))
-        assertTrue(PaintedWindowLogic.handleUncovered(sp, PaintedWindowLogic.MAX_DX, 0.0, l.aspect))
-    }
 }

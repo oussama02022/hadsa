@@ -92,12 +92,6 @@ class V2TricksLogicTest {
         assertEquals(null, FlipDigitsLogic.rotate180("6<7"))
     }
 
-    @Test fun realLevelTargetIsRotationOfExpression() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s003.json").readText(Charsets.UTF_8), "ar")
-        val s = FlipDigitsSpec.from(l.scene!!.params)
-        assertEquals(s.target, FlipDigitsLogic.rotate180(s.expr))
-        assertNotEquals(s.expr, s.target)
-    }
 
     private fun assertNotEquals(a: Any?, b: Any?) = assertTrue(a != b)
 

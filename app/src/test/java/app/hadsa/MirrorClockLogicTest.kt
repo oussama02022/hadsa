@@ -53,15 +53,6 @@ class MirrorClockLogicTest {
         assertTrue(hits <= 4)
     }
 
-    @Test fun realLevelIsUnambiguousAndParses() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s016.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("mirror_clock", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = MirrorClockSpec.from(l.scene!!.params)
-        assertFalse(MirrorClockLogic.isAmbiguous(sp))
-        assertFalse(MirrorClockLogic.matches(sp.startMin.toDouble(), sp.realMin, sp.tolerance))
-        assertFalse(MirrorClockLogic.matches(sp.startMin.toDouble(), MirrorClockLogic.mirror(sp.realMin), sp.tolerance))
-    }
 
     @Test fun defaultsAreUnambiguous() {
         assertFalse(MirrorClockLogic.isAmbiguous(MirrorClockSpec.from(SceneParams())))
