@@ -51,6 +51,7 @@ fun PlaygroundScreen(onBack: () -> Unit) {
         RngSection()
         BusSection()
         SaveSection()
+        ReactionsSection()
         MotionSection()
         ParticlesSection()
         PuzzlesSection()

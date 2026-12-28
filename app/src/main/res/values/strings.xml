@@ -89,4 +89,11 @@
     <string name="playground_restart">Restart</string>
     <string name="coming_soon_title">Coming soon</string>
     <string name="coming_soon_body">New puzzles are being built.</string>
+    <string name="playground_reactions">Reactions (feel it)</string>
+    <string name="playground_ev_touch">Touch</string>
+    <string name="playground_ev_hint">Hint</string>
+    <string name="playground_ev_win">Win</string>
+    <string name="playground_ev_fail">Fail</string>
+    <string name="playground_last_reaction">Last: %1$s</string>
+    <string name="playground_no_audio">Haptics are real. Sound is only logged: no audio files in the project yet.</string>
 </resources>

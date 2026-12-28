@@ -89,4 +89,11 @@
     <string name="playground_restart">ابدأ من جديد</string>
     <string name="coming_soon_title">قريبًا</string>
     <string name="coming_soon_body">نبني مراحل جديدة أفضل.</string>
+    <string name="playground_reactions">ردود الفعل (جرّب بإحساسك)</string>
+    <string name="playground_ev_touch">لمسة</string>
+    <string name="playground_ev_hint">تلميح</string>
+    <string name="playground_ev_win">فوز</string>
+    <string name="playground_ev_fail">فشل</string>
+    <string name="playground_last_reaction">آخر ما حدث: %1$s</string>
+    <string name="playground_no_audio">الاهتزاز حقيقي. الصوت يُسجَّل اسمه فقط: لا ملفات صوت في المشروع بعد.</string>
 </resources>
