@@ -61,7 +61,7 @@ private val HadsaTypography = Typography(
     bodyLarge = base.bodyLarge.copy(letterSpacing = 0.sp),
     bodyMedium = base.bodyMedium.copy(letterSpacing = 0.sp),
     labelLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, letterSpacing = 0.sp),
-)
+).withFamily(CairoFamily)
 
 /** يلفّ المحتوى بالسمة وبخلفية متدرجة تمتد تحت أشرطة النظام. */
 @Composable

@@ -1,0 +1,202 @@
+{
+ "mail": [
+  "mail_01.webp",
+  "mail_02.webp",
+  "mail_03.webp",
+  "mail_04.webp",
+  "mail_05.webp",
+  "mail_06.webp"
+ ],
+ "school": [
+  "school_01.webp",
+  "school_02.webp",
+  "school_03.webp",
+  "school_04.webp",
+  "school_05.webp",
+  "school_06.webp"
+ ],
+ "study": [
+  "study_01.webp",
+  "study_02.webp",
+  "study_03.webp",
+  "study_04.webp",
+  "study_05.webp"
+ ],
+ "frames": [
+  "frames_01.webp",
+  "frames_02.webp",
+  "frames_03.webp",
+  "frames_04.webp",
+  "frames_05.webp",
+  "frames_06.webp"
+ ],
+ "locks": [
+  "locks_01.webp",
+  "locks_02.webp",
+  "locks_03.webp",
+  "locks_04.webp",
+  "locks_05.webp",
+  "locks_06.webp"
+ ],
+ "food": [
+  "food_01.webp",
+  "food_02.webp",
+  "food_03.webp",
+  "food_04.webp",
+  "food_05.webp",
+  "food_06.webp"
+ ],
+ "writing": [
+  "writing_01.webp",
+  "writing_02.webp",
+  "writing_03.webp",
+  "writing_04.webp",
+  "writing_05.webp",
+  "writing_06.webp"
+ ],
+ "games": [
+  "games_01.webp",
+  "games_02.webp",
+  "games_03.webp",
+  "games_04.webp",
+  "games_05.webp",
+  "games_06.webp"
+ ],
+ "comics": [
+  "comics_01.webp",
+  "comics_02.webp",
+  "comics_03.webp",
+  "comics_04.webp",
+  "comics_05.webp"
+ ],
+ "writing2": [
+  "writing2_01.webp",
+  "writing2_02.webp",
+  "writing2_03.webp",
+  "writing2_04.webp",
+  "writing2_05.webp",
+  "writing2_06.webp"
+ ],
+ "uikit": [
+  "uikit_01.webp",
+  "uikit_02.webp",
+  "uikit_03.webp",
+  "uikit_04.webp",
+  "uikit_05.webp",
+  "uikit_06.webp",
+  "uikit_07.webp",
+  "uikit_08.webp",
+  "uikit_09.webp",
+  "uikit_10.webp",
+  "uikit_11.webp",
+  "uikit_12.webp",
+  "uikit_13.webp",
+  "uikit_14.webp",
+  "uikit_15.webp"
+ ],
+ "treasures": [
+  "treasures_01.webp",
+  "treasures_02.webp",
+  "treasures_03.webp",
+  "treasures_04.webp",
+  "treasures_05.webp",
+  "treasures_06.webp",
+  "treasures_07.webp",
+  "treasures_08.webp",
+  "treasures_09.webp",
+  "treasures_10.webp",
+  "treasures_11.webp",
+  "treasures_12.webp",
+  "treasures_13.webp",
+  "treasures_14.webp",
+  "treasures_15.webp",
+  "treasures_16.webp",
+  "treasures_17.webp",
+  "treasures_18.webp",
+  "treasures_19.webp",
+  "treasures_20.webp",
+  "treasures_21.webp",
+  "treasures_22.webp",
+  "treasures_23.webp",
+  "treasures_24.webp",
+  "treasures_25.webp",
+  "treasures_26.webp"
+ ],
+ "mascot_poses": [
+  "mascot_poses_01.webp",
+  "mascot_poses_02.webp",
+  "mascot_poses_03.webp",
+  "mascot_poses_04.webp",
+  "mascot_poses_05.webp",
+  "mascot_poses_06.webp",
+  "mascot_poses_07.webp",
+  "mascot_poses_08.webp"
+ ],
+ "items_tall": [
+  "items_tall_01.webp",
+  "items_tall_02.webp",
+  "items_tall_03.webp",
+  "items_tall_04.webp",
+  "items_tall_05.webp",
+  "items_tall_06.webp",
+  "items_tall_07.webp",
+  "items_tall_08.webp",
+  "items_tall_09.webp",
+  "items_tall_10.webp",
+  "items_tall_11.webp",
+  "items_tall_12.webp",
+  "items_tall_13.webp",
+  "items_tall_14.webp",
+  "items_tall_15.webp",
+  "items_tall_16.webp",
+  "items_tall_17.webp",
+  "items_tall_18.webp",
+  "items_tall_19.webp",
+  "items_tall_20.webp",
+  "items_tall_21.webp",
+  "items_tall_22.webp",
+  "items_tall_23.webp",
+  "items_tall_24.webp",
+  "items_tall_25.webp",
+  "items_tall_26.webp",
+  "items_tall_27.webp"
+ ],
+ "fg_palm_tent": [
+  "fg_palm_tent_01.webp"
+ ],
+ "fg_dunes_a": [
+  "fg_dunes_a_01.webp"
+ ],
+ "fg_dunes_b": [
+  "fg_dunes_b_01.webp"
+ ],
+ "clouds_moon": [
+  "clouds_moon_01.webp"
+ ],
+ "items_tall2": [
+  "items_tall2_01.webp",
+  "items_tall2_02.webp",
+  "items_tall2_03.webp",
+  "items_tall2_04.webp",
+  "items_tall2_05.webp",
+  "items_tall2_06.webp",
+  "items_tall2_07.webp",
+  "items_tall2_08.webp",
+  "items_tall2_09.webp",
+  "items_tall2_10.webp",
+  "items_tall2_11.webp",
+  "items_tall2_12.webp",
+  "items_tall2_13.webp",
+  "items_tall2_14.webp",
+  "items_tall2_15.webp",
+  "items_tall2_16.webp",
+  "items_tall2_17.webp",
+  "items_tall2_18.webp",
+  "items_tall2_19.webp",
+  "items_tall2_20.webp",
+  "items_tall2_21.webp",
+  "items_tall2_22.webp",
+  "items_tall2_23.webp",
+  "items_tall2_24.webp"
+ ]
+}

@@ -46,6 +46,8 @@ import app.hadsa.data.SettingsRepository
 import app.hadsa.domain.HapticProfile
 import app.hadsa.domain.Level
 import app.hadsa.domain.LoadReport
+import app.hadsa.ui.ComingSoonScreen
+import app.hadsa.ui.screenTransition
 import app.hadsa.domain.Progress
 import app.hadsa.domain.RESUME
 import app.hadsa.domain.Screen
@@ -60,7 +62,9 @@ import app.hadsa.ui.scene.LocalReduceMotion
 import app.hadsa.ui.PlayScreen
 import app.hadsa.ui.SettingsScreen
 import app.hadsa.ui.debug.LoadProblemsBanner
+import app.hadsa.ui.debug.PlaygroundScreen
 import app.hadsa.ui.debug.TuningScreen
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.tween
@@ -114,6 +118,7 @@ class MainActivity : AppCompatActivity() {
                         mutableStateOf(Screen.HOME)
                     }
                     var startIndex by rememberSaveable { mutableStateOf(RESUME) }
+                    var showPlayground by rememberSaveable { mutableStateOf(false) }
                     val progress: Progress? by progressRepository.progress.collectAsState(initial = null)
 
                     // المراحل لا تُحفظ مع الحالة؛ تُحمَّل عند دخول الخريطة أو اللعب أو تغيّر اللغة.
@@ -161,7 +166,12 @@ class MainActivity : AppCompatActivity() {
                         LocalHapticProfile provides hapticProfile,
                     ) {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-                            when (screen) {
+                            AnimatedContent(
+                                targetState = screen,
+                                transitionSpec = { screenTransition(reduceMotion) },
+                                label = "screen",
+                            ) { target ->
+                            when (target) {
                                 Screen.PICKER -> Unit // لم يعد موجوداً: العربية فقط (يُحوَّل إلى HOME أدناه)
                                 Screen.HOME -> HomeScreen(
                                     coins = progress?.coins,
@@ -186,13 +196,20 @@ class MainActivity : AppCompatActivity() {
                                     onBack = { screen = Screen.HOME },
                                 )
                                 Screen.TUNING -> if (BuildConfig.DEBUG) {
-                                    TuningScreen(
-                                        profile = hapticProfile,
-                                        onProfileChange = { hapticProfile = it },
-                                        onBack = { screen = Screen.HOME },
-                                    )
+                                    if (showPlayground) {
+                                        PlaygroundScreen(onBack = { showPlayground = false })
+                                    } else {
+                                        TuningScreen(
+                                            profile = hapticProfile,
+                                            onProfileChange = { hapticProfile = it },
+                                            onBack = { screen = Screen.HOME },
+                                            onOpenPlayground = { showPlayground = true },
+                                        )
+                                    }
                                 }
-                                Screen.MAP -> if (levelsLoaded) {
+                                Screen.MAP -> if (levelsLoaded && levels.isEmpty()) {
+                                    ComingSoonScreen(onBack = { screen = Screen.HOME })
+                                } else if (levelsLoaded) {
                                     LevelMapScreen(
                                         levels = levels,
                                         progress = progress ?: Progress(),
@@ -205,7 +222,9 @@ class MainActivity : AppCompatActivity() {
                                 }
                                 Screen.PLAY -> {
                                     // startIndex == RESUME: ننتظر المراحل والتقدم (قد يكونان قيد التحميل بعد قتل العملية).
-                                    if (startIndex != RESUME && levels.isNotEmpty()) {
+                                    if (levelsLoaded && levels.isEmpty()) {
+                                        ComingSoonScreen(onBack = { screen = Screen.HOME })
+                                    } else if (startIndex != RESUME && levels.isNotEmpty()) {
                                         PlayScreen(
                                             levels = levels,
                                             startIndex = startIndex,
@@ -216,6 +235,7 @@ class MainActivity : AppCompatActivity() {
                                         )
                                     }
                                 }
+                            }
                             }
                             // شاشة التحميل (أقل من 5 ثوانٍ) فوق كل شيء ثم تتلاشى؛ لا تتكرر بعد تدوير الشاشة.
                             var introDone by rememberSaveable { mutableStateOf(false) }

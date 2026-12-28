@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import app.hadsa.domain.scene.MascotLook
+import app.hadsa.domain.scene.MascotMood
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -69,7 +72,12 @@ private fun Sprite(
  * لمبة فكرة تتوهج، وعلامات تعجب تقفز وتتلاشى وعلامات استفهام تطفو. دورة الحركة 3 ثوانٍ.
  */
 @Composable
-fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp) {
+fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp, mood: MascotMood = MascotMood.Showcase) {
+    val look = MascotLook.of(mood)
+    val eyeScale by animateFloatAsState(look.eyeScale, tween(180), label = "eyeScale")
+    val bulbK by animateFloatAsState(look.bulb, tween(250), label = "bulbK")
+    val marksK by animateFloatAsState(look.marks, tween(200), label = "marksK")
+    val bobK by animateFloatAsState(look.bob, tween(250), label = "bobK")
     // التركيب بالإحداثيات المطلقة، فنثبّت الاتجاه كي لا ينقلب في RTL.
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         val clock = rememberInfiniteTransition(label = "mascot")
@@ -80,8 +88,8 @@ fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp) {
             label = "t",
         )
         val tau = 2f * PI.toFloat()
-        val bob = sin(t * tau) * 0.012f
-        val glow = 0.85f + 0.15f * sin(t * tau * 2f)
+        val bob = sin(t * tau) * 0.012f * bobK
+        val glow = (0.85f + 0.15f * sin(t * tau * 2f)) * bulbK
         Box(modifier.size(size)) {
             Canvas(Modifier.size(size)) {
                 val c = androidx.compose.ui.geometry.Offset(this.size.width * 0.5f, this.size.height * (0.17f + bob))
@@ -95,17 +103,19 @@ fun HadsaMascot(modifier: Modifier = Modifier, size: Dp = 260.dp) {
             val px = sin(t * tau) * 0.014f
             val py = -0.018f + sin(t * tau * 2f) * 0.004f
             for (ex in listOf(0.364f, 0.636f)) {
-                Sprite(size, R.drawable.art_eye_white_a, 1f, ex, 0.625f + bob, 0.165f)
+                Sprite(size, R.drawable.art_eye_white_a, 1f, ex, 0.625f + bob, 0.165f, scale = eyeScale)
                 Sprite(size, R.drawable.art_pupil, 1f, ex + px, 0.625f + py + bob, 0.075f)
             }
             Sprite(size, R.drawable.art_glasses, GLASSES_AR, 0.5f, 0.625f + bob, 0.60f)
             Sprite(size, R.drawable.art_hand_point, HAND_AR, 0.56f, 0.865f + bob, 0.22f, rotation = sin(t * tau) * 3f)
             Exclaims.forEachIndexed { i, (x, y) ->
+                if (i >= marksK * Exclaims.size + 0.001f) return@forEachIndexed
                 val phase = (t * 2f + i * 0.27f) % 1f
                 val pop = sin(phase * PI.toFloat())
                 Sprite(size, R.drawable.art_mark_exclaim, EXCLAIM_AR, x, y - 0.03f * pop, 0.10f, rotation = if (i % 2 == 0) -12f else 12f, scale = 0.6f + 0.5f * pop, alpha = pop.coerceIn(0f, 1f))
             }
             Questions.forEachIndexed { i, (x, y) ->
+                if (!look.questions) return@forEachIndexed
                 val sway = sin((t + i * 0.5f) * tau) * 0.015f
                 Sprite(size, R.drawable.art_mark_question, QUESTION_AR, x + sway, y + sway, 0.12f, rotation = if (i == 0) -10f else 10f)
             }

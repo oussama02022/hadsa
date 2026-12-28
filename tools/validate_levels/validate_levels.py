@@ -489,8 +489,11 @@ def validate_manifest(assets_root: Path) -> list[str]:
     if not isinstance(m, dict) or m.get("manifestVersion") != 1:
         return ["manifestVersion يجب أن يكون 1"]
     chapters = m.get("chapters")
-    if not isinstance(chapters, list) or not chapters:
-        return ["chapters يجب أن تكون قائمة غير فارغة"]
+    if not isinstance(chapters, list):
+        return ["chapters يجب أن تكون قائمة"]
+    if not chapters:
+        # لعبة بلا مراحل (قرار المالك 2026-12-28): مقبول ما دامت لا ملفات مراحل يتيمة.
+        return [f"{f.name}: ملف مرحلة غير مذكور في الفهرس" for f in _level_files(assets_root)]
     chapter_ids: set = set()
     chapter_orders: set = set()
     listed: dict[str, str] = {}
@@ -560,8 +563,7 @@ def validate_assets(assets_root: Path) -> dict[str, list[str]]:
     seen_ids: dict[str, str] = {}
     seen_orders: dict[tuple, str] = {}
     files = _level_files(assets_root)
-    if not files:
-        report["(levels)"] = ["لا توجد ملفات مراحل"]
+    # لا خطأ إن لم توجد مراحل: اللعبة بلا مراحل مؤقتًا (قرار المالك 2026-12-28).
     for f in files:
         rel = str(f.relative_to(assets_root))
         try:

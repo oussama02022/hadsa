@@ -1,6 +1,6 @@
 ---
 name: مهمة
-about: مهمة من docs/BACKLOG.md
+about: بند من docs/PLAN.md
 title: "T-xxx: "
 labels: ""
 ---

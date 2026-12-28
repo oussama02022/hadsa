@@ -23,6 +23,8 @@
 | `art/library/props/glass_empty.webp` + `prop_glass_empty.webp` | مشتق برمجياً من `glass_green.webp` بـ `tools/art_pipeline/derive_glass_empty.py` (يمدّد صف الزجاج فوق السائل مكان السائل الأخضر) | تبعٌ لمصدره | يدخل الـ APK (مرحلة الكأس) |
 
 
+> **أُضيفت 2026-12-25:** `twemoji` (CC BY 4.0، 1386 رمزاً: حيوانات وكتب ولوحات وأغراض). أُخذت من `jdecked/twemoji` عبر GitHub (الوحيد المتاح للوكلاء من الشبكة؛ kenney.nl وraw.githubusercontent محجوبان). تلزم الإشارة لها في شاشة «الشكر» عند أول استعمال.
+
 ## مكتبات جاهزة (art/library/vendor، 2026-12-24)
 
 أرسلها المالك وأُدخلت كما هي (بعد حذف الأصوات والملفات غير الصورية). التفاصيل والأعداد والرخص في `art/library/vendor/README.md`. **لا تُشحن في التطبيق**؛ يدخل فقط ما صُدِّر بـ `vendor_catalog.py export` (ملفات `vendor_*.webp`) ويُسجَّل أدناه عند أول استعمال.
@@ -37,4 +39,13 @@
 
 حُذفت حزمة Lorc RPG (رخصة غير مثبتة) بقرار المالك 2026-12-24.
 
-**الاستعمال الفعلي حتى الآن:** لا شيء.
+**الاستعمال الفعلي حتى الآن:** خط Cairo فقط (السطر الأخير).
+
+| خط Cairo (Regular/Bold/Black) | `app/src/main/res/font/cairo_*.ttf` | مصدره `art/library/vendor/fonts/Cairo` (Google Fonts) | OFL 1.1 (لا تلزم الإشارة، `OFL.txt` محفوظ في المكتبة) | واجهة كاملة + عناوين المشاهد |
+
+## دفعة C من ChatGPT (2026-12-27)
+| الأصل | المسار | المصدر | الرخصة/الملكية |
+|---|---|---|---|
+| خلفيات عمودية (صحراء، واحة، سوق، غرف، فوز) | `art/library/bg/bg_desert_*`, `bg_oasis_*`, `bg_souk_*`, `bg_attic`, `bg_study_night`, `bg_kitchen`, `bg_workshop_gears`, `bg_night_path`, `bg_victory_*` | ولّدها المالك بـChatGPT | ملك المالك؛ لا تُشحن في التطبيق قبل التصدير |
+| أيقونة وصورة المتجر | `art/library/store/app_icon_lightbulb.webp`, `feature_graphic_lightbulb.webp` | ChatGPT | ملك المالك |
+| أغراض وواجهة وشخصية مقصوصة | `art/library/props_c/*` | ChatGPT | ملك المالك |

@@ -97,6 +97,13 @@ fun HomeScreen(
                     )
                 }
                 Spacer(Modifier.height(8.dp))
+                // رقم البناء لمعرفة أي نسخة على الهاتف (debug فقط).
+                if (BuildConfig.DEBUG) {
+                    Text(
+                        BuildConfig.BUILD_ID,
+                        style = TextStyle(fontSize = 11.sp, color = Color(0xCCFFFFFF)),
+                    )
+                }
             }
         }
     }
