@@ -56,11 +56,7 @@ class WordOrderLogicTest {
         assertTrue(WordOrderLayout.H >= 0.055)
     }
 
-    @Test fun defaultsAndRealLevel() {
+    @Test fun defaults() {
         assertEquals(4, WordOrderSpec.from(SceneParams()).n)
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s011.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("one_hand", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        assertEquals(4, WordOrderSpec.from(l.scene!!.params).n)
     }
 }

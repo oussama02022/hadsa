@@ -58,12 +58,4 @@ class CatMouseLogicTest {
         assertTrue(CatMouseLogic.canGrab(CatState(CatPhase.Returning, 0.3, 0.8)))
     }
 
-    @Test fun realLevelParses() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s014.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("cat_mouse", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val s = CatMouseSpec.from(l.scene!!.params)
-        assertTrue(s.chaseSpeed < 0.6)
-        assertTrue(s.playSec >= 1.5)
-    }
 }

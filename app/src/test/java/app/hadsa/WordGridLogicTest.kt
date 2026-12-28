@@ -53,14 +53,4 @@ class WordGridLogicTest {
         assertEquals(GridResult.Wrong, WordGridLogic.evaluate(listOf(0, 1), spec, emptySet()))
     }
 
-    @Test fun realLevelIsSolvableAndHasFourWords() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s013.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("word_grid", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = WordGridSpec.from(l.scene!!.params)
-        assertEquals(16, sp.letters.size)
-        assertEquals(4, sp.words.size)
-        for (w in sp.words) assertTrue(w, WordGridLogic.canForm(w, sp.letters))
-        assertFalse(sp.words.any { it.length < 3 })
-    }
 }

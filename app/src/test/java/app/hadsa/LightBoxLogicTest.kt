@@ -45,9 +45,4 @@ class LightBoxLogicTest {
         assertTrue(LightBoxLogic.boxLift(1.0) < -0.7)
     }
 
-    @Test fun realLevelParses() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s010.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("light_box", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-    }
 }

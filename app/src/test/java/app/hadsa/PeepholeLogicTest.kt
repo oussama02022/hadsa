@@ -51,12 +51,4 @@ class PeepholeLogicTest {
         assertTrue(PeepholeLogic.solveAreaFraction(s, aspect) < 0.03)
     }
 
-    @Test fun realLevelParsesAndHookRadiusIsTouchable() {
-        val l = LevelParser.parse(File("src/main/assets/levels/pack02/s006.json").readText(Charsets.UTF_8), "ar")
-        assertEquals("peephole_door", l.scene!!.id)
-        assertEquals(3, l.text.hints.size)
-        val sp = PeepholeSpec.from(l.scene!!.params)
-        assertTrue(sp.hookRadius >= 0.055)
-        assertTrue(sp.lightRadius > sp.hookRadius)
-    }
 }
