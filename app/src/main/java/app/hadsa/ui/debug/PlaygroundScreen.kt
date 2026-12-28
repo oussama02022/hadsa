@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -26,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.hadsa.R
+import app.hadsa.ui.HadsaDialog
+import app.hadsa.ui.HadsaPanel
 import app.hadsa.domain.core.EventBus
 import app.hadsa.domain.core.GameEvent
 import app.hadsa.domain.core.GameSettings
@@ -56,6 +59,7 @@ fun PlaygroundScreen(onBack: () -> Unit) {
         ParticlesSection()
         PuzzlesSection()
         EnginesSection()
+        PanelsSection()
         OutlinedButton(onClick = onBack) { Text(stringResource(R.string.back)) }
     }
 }
@@ -122,5 +126,27 @@ private fun ToggleRow(label: String, value: Boolean, onChange: (Boolean) -> Unit
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Switch(checked = value, onCheckedChange = onChange)
         Text(label)
+    }
+}
+
+@Composable
+private fun PanelsSection() {
+    var open by remember { mutableStateOf(false) }
+    var confirmed by remember { mutableIntStateOf(0) }
+    Text(stringResource(R.string.playground_panels), style = MaterialTheme.typography.titleMedium)
+    HadsaPanel(Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.playground_panel_text), color = androidx.compose.ui.graphics.Color(0xFFFFF3D6))
+        Text(stringResource(R.string.playground_panel_confirms, confirmed), color = androidx.compose.ui.graphics.Color(0xFFFFD166))
+    }
+    OutlinedButton(onClick = { open = true }) { Text(stringResource(R.string.playground_open_dialog)) }
+    if (open) {
+        HadsaDialog(
+            title = stringResource(R.string.playground_dialog_title),
+            body = stringResource(R.string.playground_dialog_body),
+            confirmText = stringResource(R.string.playground_dialog_ok),
+            dismissText = stringResource(R.string.playground_dialog_cancel),
+            onConfirm = { confirmed += 1; open = false },
+            onDismiss = { open = false },
+        )
     }
 }

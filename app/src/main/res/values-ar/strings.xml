@@ -118,4 +118,12 @@
     <string name="playground_code">كاسر الشيفرة (3 أرقام 0-4)</string>
     <string name="playground_code_help">محاولات متبقية: %1$d. النتيجة: مكان صحيح / مكان خاطئ.</string>
     <string name="playground_guess">خمّن</string>
+    <string name="playground_panels">اللوحة والحوار المشتركان</string>
+    <string name="playground_panel_text">لوحة مرسومة بالكود كلها: إطار ذهبي ونجوم ثمانية.</string>
+    <string name="playground_panel_confirms">التأكيدات: %1$d</string>
+    <string name="playground_open_dialog">افتح الحوار</string>
+    <string name="playground_dialog_title">حوار</string>
+    <string name="playground_dialog_body">الزران بارتفاع 64dp، والضغط خارج الحوار يغلقه.</string>
+    <string name="playground_dialog_ok">حسنًا</string>
+    <string name="playground_dialog_cancel">إلغاء</string>
 </resources>

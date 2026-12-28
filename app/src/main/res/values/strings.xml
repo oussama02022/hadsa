@@ -118,4 +118,12 @@
     <string name="playground_code">Code breaker (3 digits 0-4)</string>
     <string name="playground_code_help">Guesses left: %1$d. Result: right place / wrong place.</string>
     <string name="playground_guess">Guess</string>
+    <string name="playground_panels">Shared panel and dialog</string>
+    <string name="playground_panel_text">A panel drawn entirely in code: gold frame and eight-pointed stars.</string>
+    <string name="playground_panel_confirms">Confirmed: %1$d</string>
+    <string name="playground_open_dialog">Open dialog</string>
+    <string name="playground_dialog_title">Dialog</string>
+    <string name="playground_dialog_body">Both buttons are 64dp tall; tapping outside closes it.</string>
+    <string name="playground_dialog_ok">OK</string>
+    <string name="playground_dialog_cancel">Cancel</string>
 </resources>
