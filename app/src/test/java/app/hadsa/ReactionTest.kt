@@ -83,3 +83,27 @@ class ReactionTest {
         assertTrue(rec.log.isEmpty())
     }
 }
+
+class HapticPlansTest {
+    @Test
+    fun `every haptic kind has a valid plan`() {
+        for (k in app.hadsa.domain.reaction.HapticKind.values()) {
+            when (val p = app.hadsa.domain.reaction.hapticPlanFor(k)) {
+                is app.hadsa.domain.HapticPlan.OneShot -> {
+                    assertTrue(p.durationMs > 0); assertTrue(p.amplitude in 1..255)
+                }
+                is app.hadsa.domain.HapticPlan.Waveform -> {
+                    assertTrue(p.timings.size >= 2); assertTrue(p.timings.all { it >= 0 })
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `success and fail feel different`() {
+        assertTrue(
+            app.hadsa.domain.reaction.hapticPlanFor(app.hadsa.domain.reaction.HapticKind.Success) !=
+                app.hadsa.domain.reaction.hapticPlanFor(app.hadsa.domain.reaction.HapticKind.Fail),
+        )
+    }
+}
