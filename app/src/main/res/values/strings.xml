@@ -96,4 +96,26 @@
     <string name="playground_ev_fail">Fail</string>
     <string name="playground_last_reaction">Last: %1$s</string>
     <string name="playground_no_audio">Haptics are real. Sound is only logged: no audio files in the project yet.</string>
+    <string name="playground_engines">More engines (all playable)</string>
+    <string name="playground_order">Order (swap two, make 1..5)</string>
+    <string name="playground_slot">Slots</string>
+    <string name="playground_slot_help">Pick an item, then a slot. A fits 1; B or C fit 2; X is a decoy.</string>
+    <string name="playground_count">Count</string>
+    <string name="playground_count_help">How many circles are there? Marked: %1$d. One attempt.</string>
+    <string name="playground_match">Match pairs</string>
+    <string name="playground_moves">Flips: %1$d</string>
+    <string name="playground_select">Select</string>
+    <string name="playground_select_help">Find the three hidden numbers (they share a rule).</string>
+    <string name="playground_confirm">Confirm</string>
+    <string name="playground_path">Path (visit every node once)</string>
+    <string name="playground_undo">Undo</string>
+    <string name="playground_dial">Dials (all to 0)</string>
+    <string name="playground_memory">Memory</string>
+    <string name="playground_memory_show">Repeat: %1$s · lives: %2$d</string>
+    <string name="playground_balance">Balance (find the heavy one)</string>
+    <string name="playground_balance_help">Weighings left: %1$d · results: %2$s. Tap numbers to cycle none/left/right.</string>
+    <string name="playground_weigh">Weigh</string>
+    <string name="playground_code">Code breaker (3 digits 0-4)</string>
+    <string name="playground_code_help">Guesses left: %1$d. Result: right place / wrong place.</string>
+    <string name="playground_guess">Guess</string>
 </resources>
